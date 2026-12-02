@@ -215,14 +215,15 @@ body.has-bar .timers{bottom:92px}
 .al.off .age b{text-decoration:line-through;text-decoration-thickness:1.5px}
 .al .age[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
 .who{gap:10px}
-.morerec{display:flex;flex-direction:column;gap:6px;margin-top:10px;padding-top:10px;border-top:1px solid var(--line)}.morerec .mrh{margin:0;font-size:13px;color:var(--muted)}.morerec a{font-size:14px;font-weight:700;color:var(--ink);text-decoration:underline;text-underline-offset:3px;overflow-wrap:anywhere}
+.cta.kakao{background:#FEE500;color:#191919;border-color:#FEE500}.cta.kakao:hover{filter:brightness(.97)}
+.morerec{display:flex;flex-direction:column;gap:6px;margin-top:10px;padding-top:10px;border-top:1px solid var(--line)}.morerec .mrh{margin:0;font-size:13px;color:var(--muted)}.morerec a{display:flex;align-items:center;min-height:40px;font-size:14px;font-weight:700;color:var(--ink);text-decoration:underline;text-underline-offset:3px;overflow-wrap:anywhere}
 .buyopen{min-height:46px;margin-bottom:10px;font-weight:700}
 .buylink{border:0;background:none;color:var(--muted);font-size:13px;font-weight:600;text-decoration:underline;text-underline-offset:3px;white-space:nowrap;padding:8px 4px;min-height:40px}
 .ing.shop-l li.buyx{display:flex;gap:16px;justify-content:flex-end;padding:0 0 10px;border-top:0;font-size:13.5px;font-weight:700}.ing.shop-l li.buyx a{color:var(--ink);text-decoration:underline;text-underline-offset:3px}
 .qbox .qtop{display:flex;align-items:center;justify-content:space-between;gap:8px}.qbox .qtop .qhint{margin:0}
 .multi[hidden]{display:none!important}.multi{margin:8px 0 4px;padding:12px;border:1.5px solid var(--line);border-radius:14px;background:var(--surface);display:flex;flex-direction:column;gap:8px}.multi .mh{margin:0;font-weight:700;font-size:14px}.multi .mh small{color:var(--muted);font-weight:500}.mchips{display:flex;flex-wrap:wrap;gap:6px}.mchip{display:inline-flex;align-items:center;min-height:34px;padding:0 12px;border-radius:17px;background:var(--soft);border:1.5px solid var(--line);font-weight:700;font-size:14px}.mchip.new{border-style:dashed}.multi .mnote{margin:0;font-size:12.5px;color:var(--muted)}
 .mictip{margin:-4px 0 10px;font-size:13px;color:var(--muted)}
-.rcats{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin:2px 0 12px;padding-bottom:2px}.rcats::-webkit-scrollbar{display:none}.rcats button{flex:none;min-height:38px;padding:0 13px;border-radius:19px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);font-weight:700;font-size:14px;white-space:nowrap}.rcats button[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.rcats{display:flex;gap:5px;margin:2px 0 12px;flex-wrap:nowrap}.rcats button{flex:1 1 auto;min-width:0;min-height:38px;padding:0 8px;border-radius:19px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);font-weight:700;font-size:14px;white-space:nowrap}.rcats button[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
 .mtabs{display:flex;gap:6px;margin:2px 0 14px}.mtabs button{flex:1 1 0;min-width:0;min-height:40px;padding:0 6px;border-radius:20px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);font-weight:700;font-size:14px;white-space:nowrap;display:inline-flex;align-items:center;justify-content:center;gap:3px}.mtabs button[aria-selected="true"]{background:var(--ink);border-color:var(--ink);color:var(--bg)}.mtabs .n2{font-size:11px;min-width:17px;height:17px;border-radius:9px;background:var(--accent);color:#fff;display:inline-flex;align-items:center;justify-content:center;padding:0 4px}
 .whopop .xm-b{max-width:520px;max-height:86vh;overflow:auto;display:flex;flex-direction:column;gap:10px}.whopop .wpt{margin:0;font-size:18px;font-weight:800}.whopop .wps{margin:-4px 0 0;font-size:13.5px;color:var(--muted)}.whopop .alsub{margin:0}.whopop .xm-a{margin-top:6px}.whopop .xm-a .cta{flex:1}
 .whomini{padding:12px 14px;gap:8px}.wmh{margin:0;font-size:13px;color:var(--muted);font-weight:600}.wmchips{display:flex;gap:8px;flex-wrap:wrap}.wmchip{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 14px;border-radius:22px;border:1.5px solid var(--ink);background:var(--surface);font-weight:700;font-size:15px;color:var(--ink);white-space:nowrap}.wmchip i{font-style:normal;color:var(--accent);font-size:12px}.wmsub{font-size:13px;color:var(--muted)}.wm{display:flex;align-items:center;gap:10px}.wmt{flex:1;min-width:0;display:flex;flex-direction:column;line-height:1.45}.wmt b{font-size:15px;font-weight:800}.wmt small{font-size:13px;color:var(--muted)}
@@ -1735,7 +1736,7 @@ function updateCounts(){
 const MULTI_SKIP = new Set(["그리고", "또", "및", "랑", "하고", "와", "과", "있어", "있어요", "있음", "조금", "약간"]);
 function parseMulti(v){
   const out = [], seen = new Set();
-  (v || "").split(/[\s,，、·\/+&]+/).map(t => t.trim().replace(/[.!?~]+$/g, "")).filter(t => t && !MULTI_SKIP.has(t)).forEach(t => {
+  (v || "").split(/[\s,，、·]+/).map(t => t.trim().replace(/[.!?~]+$/g, "")).filter(t => t && !MULTI_SKIP.has(t)).forEach(t => {
     let n = canon(t);
     if (!KNOWN.includes(n)) { const m = t.match(/^(.+?)(이랑|랑|하고|이고|고|와|과|도|만|이|가|은|는|을|를)$/); if (m && KNOWN.includes(canon(m[1]))) n = canon(m[1]); else n = t.slice(0, 12); }
     if (!seen.has(n)) { seen.add(n); out.push({ n, known: KNOWN.includes(n) }); }
@@ -1759,6 +1760,8 @@ function multiAdd(){
   setTimeout(() => { const h = document.getElementById("hint"); if (h) h.textContent = k ? `${list.map(x => x.n).join(", ")} 중 ${k}개를 담았어요.` : "모두 이미 담겨 있어요."; }, 0);
 }
 function filterTiles(q){
+  // 여러 개를 한 번에 쓴 경우: 찾은 재료 타일만 보여 준다 (나머지 안내는 위 상자에서)
+  const multi = parseMulti(q), many = multi.length >= 2, pick = new Set(multi.filter(x => x.known).map(x => x.n));
   q = q.trim().replace(/\s+/g, "");
   let hits = 0;
   document.querySelectorAll("section[data-g]").forEach(sec => {
@@ -1766,7 +1769,7 @@ function filterTiles(q){
     sec.querySelectorAll(".tile[data-ing]").forEach(t => {
       const n = t.dataset.ing;
       // 이름에 들어 있으면 보여 주고, 다른 이름(동의어)은 그 이름의 절반 넘게 쳤을 때만 찾는다 ('양' → 양송이 때문에 버섯이 나오지 않게, '양송' → 버섯)
-      const ok = !q || n.includes(q) || Object.keys(SYN).some(a => SYN[a] === n && a.includes(q) && q.length * 2 > a.length);
+      const ok = many ? pick.has(n) : !q || n.includes(q) || Object.keys(SYN).some(a => SYN[a] === n && a.includes(q) && q.length * 2 > a.length);
       t.hidden = !ok; if (ok) vis++;
     });
     const k = sec.dataset.g;
@@ -1775,6 +1778,7 @@ function filterTiles(q){
     if (!sec.hidden && k !== "recent" && q) hits += vis;
   });
   const nh = document.getElementById("noHit"), hint = document.getElementById("hint");
+  if (many) { if (nh) nh.hidden = true; if (hint) hint.textContent = ""; const tb = document.getElementById("itabs"); if (tb) tb.hidden = true; return; }
   if (nh) { nh.hidden = !q || hits > 0; nh.textContent = `'${q}'는 목록에 없어요. '추가'를 누르면 내 재료로 넣을 수 있어요.`; }
   if (hint) hint.textContent = q ? (hits ? `'${q}' 검색 결과 ${hits}개` : "") : "찾는 재료가 목록에 없으면 '추가'를 누르세요.";
   const tb = document.getElementById("itabs"); if (tb) tb.hidden = !!q;
@@ -2068,8 +2072,8 @@ function viewExt(seq){
       <section class="block"><h3>저장·공유 <small>내 메모 포함</small></h3>
         <textarea id="shareText" class="sharetext" readonly rows="8" aria-label="공유할 레시피 글"></textarea>
         <div class="sharegrid">
-          <button type="button" class="cta sbig" data-share="copy">레시피 글 복사하기</button>
-          <button type="button" class="sbtn" data-share="native" ${canNative ? "" : "hidden"}>공유하기</button>
+          <button type="button" class="cta sbig kakao" data-share="kakao"><span aria-hidden="true">💬</span> 카카오톡으로 보내기</button>
+          <button type="button" class="sbtn" data-share="copy">레시피 글 복사하기</button>
           <button type="button" class="sbtn" data-share="save" ${canSave() ? "" : "hidden"}>파일로 저장 (.txt)</button>
           <button type="button" class="sbtn" data-fav="${key}" aria-pressed="${fav}">${fav ? "♥ 내 요리에 저장됨" : "♡ 내 요리에 저장"}</button>
         </div>
@@ -2089,7 +2093,7 @@ function viewRecipes(){
     <button type="button" class="back" data-go="ingredients">← 재료 다시 고르기</button>
     <h2 class="oneline">${ready.length ? `${state.age === 0 ? ageName() + "에 " : state.age < 4 ? AGES[state.age][0] + "에게 " : ""}지금 바로 만들 수 있는 요리 ${ready.length}가지` : "딱 맞는 요리는 아직 없어요"}</h2>
     <p class="lead">고른 재료: ${mine.length ? esc(mine.join(", ")) : "없음"}</p>
-    <div class="rcats" role="group" aria-label="요리 종류">${REC_CATS.map(([k, t]) => `<button type="button" data-reccat="${k}" aria-pressed="${recCat === k}">${t}</button>`).join("")}<button type="button" data-go="ramen" class="rc-ramen">🍜 라면</button></div>
+    <div class="rcats" role="group" aria-label="요리 종류">${REC_CATS.map(([k, t]) => `<button type="button" data-reccat="${k}" aria-pressed="${recCat === k}">${t}</button>`).join("")}<button type="button" data-go="ramen" class="rc-ramen">라면</button></div>
     ${unused.length ? `<div class="custnote">${unused.slice(0, 3).map(c => `<p data-c="${esc(c)}"><b>'${esc(c)}'</b> 요리는 아직 앱 레시피에 없어요. <a href="${yt(c + " 요리")}" target="_blank" rel="noopener">유튜브에서 '${esc(c)} 요리' 찾아보기</a></p>`).join("")}</div>` : ""}
     ${ready.length ? `<div id="randBox" class="randbox"><button type="button" class="rbtn" data-rand="1">${randName ? "다시 돌리기" : "오늘 뭐 먹지? 골라 줘"}</button>${(() => { const m = randName && ready.find(x => (x.r ? x.r.name : x.name) === randName); return m ? `<p class="note">이 요리는 어때요?</p><div class="grid one">${card(m)}</div>` : ""; })()}</div>` : ""}
     <details class="agefold"><summary>누가 먹나요? <b>${esc(state.age === 0 ? ageName() : AGES[state.age][0])}</b> <span>바꾸기</span></summary>${agePicker()}</details>
@@ -2127,7 +2131,7 @@ window.addEventListener("resize", fitOne);
 /* 짧은 이름·제목은 글자를 조금 줄여서라도 한 줄로 (최소 크기까지 줄여도 안 되면 원래대로 줄바꿈) */
 const FIT = [["#view .tile-n", 10.5], ["#view .nut b", 11], ["#view .gh .gt", 12], ["#view .days button", 9], ["#view .card-b strong", 12.5], ["#view .titlerow h2", 19], ["#view .agew .age b", 10.5], ["#view .agew .age small", 8], ["#view > h2:not(.oneline)", 19], ["#view .yt-h", 12.5], ["#view .optrow button", 12.5]];
 // 한 줄에 있어야 하는 줄(버튼 묶음): 넘치면 통째로 조금씩 줄이고(최소 50%), 그래도 넘치면 원래처럼 줄바꿈
-const ROWS = ["#topnav", "#barIn", "#view .sortbtns", "#view .who > h3", "#view .alhead", "#steps", "#view .block > h3", "#view .gh", "#view .expnote", "#view .shopsel", "#view .mtabs", "#view .wm"];
+const ROWS = ["#topnav", "#barIn", "#view .sortbtns", "#view .who > h3", "#view .alhead", "#steps", "#view .block > h3", "#view .gh", "#view .expnote", "#view .shopsel", "#view .mtabs", "#view .wm", "#view .rcats"];
 // 휴대폰 글꼴 크기 설정(앱 WebView의 글자 확대)이 있으면 지정한 px보다 크게 그려진다. 그 배율을 재서 맞춘다
 const textZoom = () => { try { const p = document.createElement("span"); p.style.cssText = "position:absolute;visibility:hidden;font-size:100px"; document.body.appendChild(p); const v = parseFloat(getComputedStyle(p).fontSize) / 100; p.remove(); return v > 0.5 && v < 4 ? v : 1; } catch(e) { return 1; } };
 const overX = el => el.scrollWidth > el.clientWidth + 1 || [...el.querySelectorAll("*")].some(c => c.scrollWidth > c.clientWidth + (getComputedStyle(c).textOverflow === "ellipsis" ? 0 : 1) && c.getClientRects().length > 0);
@@ -2266,8 +2270,8 @@ function viewRecipe(id){
       <section class="block"><h3>저장·공유 <small>${SERV[r.name] ? SERV[r.name] : state.serv + "인분"} 기준 · 내 메모 포함</small></h3>
         <textarea id="shareText" class="sharetext" readonly rows="8" aria-label="공유할 레시피 글"></textarea>
         <div class="sharegrid">
-          <button type="button" class="cta sbig" data-share="copy">레시피 글 복사하기</button>
-          <button type="button" class="sbtn" data-share="native" ${canNative ? "" : "hidden"}>공유하기</button>
+          <button type="button" class="cta sbig kakao" data-share="kakao"><span aria-hidden="true">💬</span> 카카오톡으로 보내기</button>
+          <button type="button" class="sbtn" data-share="copy">레시피 글 복사하기</button>
           <button type="button" class="sbtn" data-share="save" ${canSave() ? "" : "hidden"}>파일로 저장 (.txt)</button>
           <button type="button" class="sbtn" data-fav="${r.name}" aria-pressed="${fav}">${fav ? "♥ 내 요리에 저장됨" : "♡ 내 요리에 저장"}</button>
         </div>
@@ -2387,7 +2391,7 @@ function nutr(r){
 }
 let mealTab = "all", resetAsk = false, randName = null, recCat = "";
 // 우리 레시피 종류 나누기 (이름으로 판단)
-const REC_CATS = [["", "전체"], ["soup", "국·찌개"], ["side", "반찬·요리"], ["rice", "밥·면"], ["snack", "간식"]];
+const REC_CATS = [["", "전체"], ["soup", "국·찌개"], ["side", "반찬"], ["rice", "밥·면"], ["snack", "간식"]];
 function catOf(n){
   if (/맛탕|토스트|팬케이크|요거트볼|화채|찹쌀떡|호떡|떡꼬치|꿀차|퓨레|샌드위치|콘치즈|피자|샐러드|수프/.test(n)) return "snack";
   if (/칼국수|국수/.test(n)) return "rice";
@@ -2899,7 +2903,7 @@ function dislikeSug(q){
 document.addEventListener("input", e => {
   if (e.target.id === "dislikeInput") { dislikeSug(e.target.value); return; }
   if (e.target.id === "expQ") { expFilter(e.target.value); return; }
-  if (e.target.id === "addInput") { const many = multiPreview(e.target.value); filterTiles(many ? "" : e.target.value); }
+  if (e.target.id === "addInput") { multiPreview(e.target.value); filterTiles(e.target.value); }
   if (e.target.dataset && e.target.dataset.rmemo) {
     const n = e.target.dataset.rmemo, v = e.target.value; clearTimeout(memoT);
     memoT = setTimeout(() => { if (v.trim()) state.rmemo[n] = v; else delete state.rmemo[n]; save(); const m = document.getElementById("rmemoSaved"); if (m) m.textContent = v.trim() ? "메모를 저장했어요." : "메모를 지웠어요."; }, 400);
@@ -2964,6 +2968,15 @@ async function doShare(kind){
   try {
     if (kind === "copy") {
       shareMsg(await copyText(txt) ? "레시피를 복사했어요. 메신저나 메모에 붙여넣으세요." : "복사가 막혀 있어요. 위 글을 길게 눌러 직접 복사해 주세요.");
+    } else if (kind === "kakao") {
+      // 새 앱: 안드로이드 공유 창(카카오톡 선택) → 브라우저: 기기 공유 창 → 둘 다 안 되면 복사 후 안내
+      const t = txt.length > 3900 ? txt.slice(0, 3880) + "\n…(글이 길어 일부만 보냈어요)" : txt;
+      if (window.__APP_CAN_SHARE && toApp({ type: "share", title: r.name + " 레시피", text: t })) { shareMsg("공유 창에서 카카오톡을 골라 주세요."); return; }
+      if (canNative) {
+        try { await navigator.share({ title: r.name + " 레시피", text: txt }); shareMsg(""); return; }
+        catch(e){ if (e && e.name === "AbortError") { shareMsg(""); return; } }
+      }
+      shareMsg(await copyText(txt) ? "레시피를 복사했어요. 카카오톡 대화창에 붙여넣어 보내세요." : "복사가 막혀 있어요. 위 글을 길게 눌러 직접 복사해 주세요.");
     } else if (kind === "native") {
       try { await navigator.share({ title: r.name + " 레시피", text: txt }); shareMsg(""); }
       catch(e){ if (e && e.name === "AbortError") { shareMsg(""); return; } shareMsg(await copyText(txt) ? "공유 창을 열 수 없어 대신 복사했어요." : "공유할 수 없어요. 위 글을 직접 복사해 주세요."); }
@@ -3002,7 +3015,7 @@ async function shareShop(){
   const msg = t => { const m = document.getElementById("shopMsg"); if (m) m.textContent = t; };
   if (!state.shop.length) return;
   const txt = shopShareText(), title = "장보기 목록";
-  if (window.__APP_CAN_SHARE && toApp({ type: "share", title, text: txt })) { msg(""); return; }   // 새 앱: 공유 창(카카오톡 선택)
+  if (window.__APP_CAN_SHARE && toApp({ type: "share", title, text: txt.length > 3900 ? txt.slice(0, 3880) + "\n…" : txt })) { msg("공유 창에서 카카오톡을 골라 주세요."); return; }   // 새 앱: 공유 창(카카오톡 선택)
   if (canNative) {
     try { await navigator.share({ title, text: txt }); msg(""); return; }
     catch(e){ if (e && e.name === "AbortError") { msg(""); return; } }
@@ -3313,6 +3326,7 @@ document.addEventListener("submit", e => {
   let msg = "";
   if (!v) msg = "재료 이름을 써 주세요.";
   else if (KNOWN.includes(canon(v))) { const c = canon(v); if (!state.sel.includes(c)) state.sel.push(c); msg = c === v ? `'${v}'는 목록에 있어서 체크해 두었어요.` : `'${v}'는 '${c}'와 같은 재료라서 '${c}'를 체크해 두었어요.`; }
+  else if (v.length > 12) msg = "재료 이름은 12자까지 쓸 수 있어요. 여러 개는 띄어 써 주세요.";
   else if (state.custom.includes(v)) msg = `'${v}'는 이미 추가했어요.`;
   else { state.custom.push(v); msg = `'${v}'를 추가했어요.`; }
   state.fresh = false; save(); viewIngredients();
