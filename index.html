@@ -2556,7 +2556,7 @@ function expRow(n){
   const v = state.exp[n] || "", k = v ? dLeft(v) : null;
   return `<li class="exprow" data-exprow="${esc(n)}"><span class="tile-pic">${icon(n)}</span><span class="en">${esc(n)}${v ? `<small class="${k < 0 ? "late" : k <= 2 ? "soon" : ""}">${dLabel(v)}</small>` : `<small>기한 없음</small>`}</span>${expHint(n)}
     <input type="date" data-expd="${esc(n)}" value="${v}" aria-label="${esc(n)} 유통기한">
-    <span class="eq">${[[3, "+3일"], [7, "+1주"], [30, "+1달"]].map(([d, l]) => `<button type="button" data-expadd="${esc(n)}" data-days="${d}" aria-label="${esc(n)} 오늘부터 ${l.slice(1)}">${l}</button>`).join("")}${v ? `<button type="button" data-expclr="${esc(n)}" aria-label="${esc(n)} 유통기한 지우기">지우기</button>` : ""}</span></li>`;
+    <span class="eq">${[[3, "+3일"], [7, "+1주"], [30, "+1달"]].map(([d, l]) => `<button type="button" data-expadd="${esc(n)}" data-days="${d}" aria-label="${esc(n)} 유통기한 ${l.slice(1)} 늘리기">${l}</button>`).join("")}${v ? `<button type="button" data-expclr="${esc(n)}" aria-label="${esc(n)} 유통기한 지우기">지우기</button>` : ""}</span></li>`;
 }
 function updExpRow(n){ const li = [...document.querySelectorAll("[data-exprow]")].find(x => x.dataset.exprow === n); if (li) { li.outerHTML = expRow(n); const q = document.getElementById("expQ"); if (q && q.value) expFilter(q.value); fitSoon(); } }
 function viewExpiry(){
@@ -3013,7 +3013,7 @@ document.addEventListener("click", e => {
     return;
   }
   if (b.dataset.rectab !== undefined){ recTab = b.dataset.rectab; showRecTab(); return; }
-  if (b.dataset.expadd){ const n = b.dataset.expadd, d = +b.dataset.days || 0; state.exp[n] = addDays(todayStr(), d); save(); updExpRow(n); return; }
+  if (b.dataset.expadd){ const n = b.dataset.expadd, d = +b.dataset.days || 0; state.exp[n] = addDays(state.exp[n] || todayStr(), d); /* 날짜가 있으면 거기에 더하고(누를 때마다 늘어남), 없으면 오늘부터 */ save(); updExpRow(n); return; }
   if (b.dataset.expclr){ delete state.exp[b.dataset.expclr]; save(); updExpRow(b.dataset.expclr); return; }
   if (b.dataset.expok !== undefined){ expDecide(b.dataset.expok === "1"); return; }
   if (b.dataset.ing){
