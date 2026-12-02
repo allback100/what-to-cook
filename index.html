@@ -591,6 +591,9 @@ h2{font-family:var(--body);font-weight:800;font-size:22px;line-height:1.35;lette
 .expsearch svg{width:20px;height:20px;flex:none;fill:none;stroke:var(--muted);stroke-width:2;stroke-linecap:round}
 .expsearch input{flex:1;min-width:0;border:0;outline:0;background:transparent;font-size:15px;min-height:44px}
 .exprow[hidden]{display:none}
+.dsug{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 0}
+.dsug:empty{display:none}
+.dsg{min-height:36px;padding:0 14px;border:1.5px solid var(--line);border-radius:18px;background:var(--surface);font-size:14px;font-weight:600}
 .xmodal{position:fixed;inset:0;z-index:70;background:rgba(20,34,30,.5);display:flex;align-items:center;justify-content:center;padding:20px}
 .xm-b{background:var(--surface);border-radius:20px;padding:20px;max-width:360px;width:100%;box-shadow:0 10px 30px rgba(0,0,0,.2)}
 .xm-b p{margin:0 0 16px;font-size:16px;line-height:1.5}
@@ -2622,8 +2625,8 @@ function viewSettings(){
     <section class="block" id="taste"><h3>내 입맛 맞춤 <small>추천에 바로 반영돼요</small></h3>
       <p class="sub">싫어하는 재료 <small>이 재료가 주재료인 요리는 빼고, 식품안전나라 레시피는 들어간 요리를 빼요</small></p>
       <div class="dislikes">${state.dislike.length ? state.dislike.map(n => `<button type="button" class="dchip" data-undislike="${esc(n)}" aria-label="${esc(n)} 빼기">${esc(n)} <span aria-hidden="true">×</span></button>`).join("") : `<span class="note">아직 없어요.</span>`}</div>
-      <form class="addform" id="dislikeForm" autocomplete="off"><input id="dislikeInput" list="dislikeList" maxlength="12" placeholder="예: 오이, 가지" aria-label="싫어하는 재료"><button type="submit">추가</button></form>
-      <datalist id="dislikeList">${KNOWN.map(n => `<option value="${n}">`).join("")}</datalist>
+      <form class="addform" id="dislikeForm" autocomplete="off"><input id="dislikeInput" maxlength="12" autocomplete="off" placeholder="예: 오이, 가지" aria-label="싫어하는 재료"><button type="submit">추가</button></form>
+      <div class="dsug" id="dislikeSug" aria-live="polite"></div>
       <p class="note" id="dislikeMsg" aria-live="polite"></p>
       <p class="sub">조리 시간</p>
       <div class="optrow" role="radiogroup" aria-label="조리 시간">${[[0, "상관없음"], [15, "15분 이내"], [30, "30분 이내"], [60, "1시간 이내"]].map(([v, l]) => `<button type="button" role="radio" aria-checked="${state.tmax === v}" data-tmax="${v}">${l}</button>`).join("")}</div>
@@ -2795,7 +2798,17 @@ function cookMove(d){ if (!COOK) return; COOK.i = Math.max(0, Math.min(COOK.r.st
 document.addEventListener("keydown", e => { if (e.key === "Escape" && whoOpen) { setWho(false); return; } });
 document.addEventListener("keydown", e => { if (!COOK) return; if (e.key === "ArrowRight") cookMove(1); else if (e.key === "ArrowLeft") cookMove(-1); else if (e.key === "Escape") closeCook(); });
 let memoT = null;
+// 싫어하는 재료 추천: 폰 기본 목록(datalist)은 화면을 가리고 겹쳐 보여서, 입력칸 아래에 직접 보여 준다
+function dislikeSug(q){
+  const box = document.getElementById("dislikeSug"); if (!box) return;
+  q = (q || "").trim().replace(/\s+/g, "");
+  if (!q) { box.innerHTML = ""; return; }
+  const hit = KNOWN.filter(n => !state.dislike.includes(n) && (n.includes(q) || Object.keys(SYN).some(a => SYN[a] === n && a.includes(q) && q.length * 2 > a.length)));
+  hit.sort((a, b) => (b.startsWith(q) - a.startsWith(q)) || a.length - b.length);
+  box.innerHTML = hit.slice(0, 8).map(n => `<button type="button" class="dsg" data-dsug="${esc(n)}">${esc(n)}</button>`).join("");
+}
 document.addEventListener("input", e => {
+  if (e.target.id === "dislikeInput") { dislikeSug(e.target.value); return; }
   if (e.target.id === "expQ") { expFilter(e.target.value); return; }
   if (e.target.id === "addInput") filterTiles(e.target.value);
   if (e.target.dataset && e.target.dataset.rmemo) {
@@ -3012,6 +3025,7 @@ document.addEventListener("click", e => {
     const inp = document.getElementById("addInput"); filterTiles(inp ? inp.value : ""); fitSoon();
     return;
   }
+  if (b.dataset.dsug){ const i = document.getElementById("dislikeInput"), f = document.getElementById("dislikeForm"); if (i && f) { i.value = b.dataset.dsug; f.requestSubmit ? f.requestSubmit() : f.dispatchEvent(new Event("submit", {cancelable: true, bubbles: true})); } return; }
   if (b.dataset.rectab !== undefined){ recTab = b.dataset.rectab; showRecTab(); return; }
   if (b.dataset.expadd){ const n = b.dataset.expadd, d = +b.dataset.days || 0; state.exp[n] = addDays(state.exp[n] || todayStr(), d); /* 날짜가 있으면 거기에 더하고(누를 때마다 늘어남), 없으면 오늘부터 */ save(); updExpRow(n); return; }
   if (b.dataset.expclr){ delete state.exp[b.dataset.expclr]; save(); updExpRow(b.dataset.expclr); return; }
