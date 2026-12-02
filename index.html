@@ -1960,11 +1960,13 @@ function extMatches(){
     .map(x => scoreExt(x, mine, cus))
     .filter(m => m.got.length).sort((a, b) => b.gotC - a.gotC || mineX(b.x.s) - mineX(a.x.s) || b.got.length - a.got.length || a.need - b.need || a.x.s - b.x.s);
 }
-const extImg = x => !x.p && x.src === "mafra" ? `<span class="art pic extill" aria-hidden="true">${icon(normI(x.mi || x.i[0] || ""))}</span>` : x.p ? `<span class="art pic"><img src="${esc(x.p)}" alt="${esc(x.n)}" loading="lazy" referrerpolicy="no-referrer" onerror="this.parentNode.classList.add('extph');this.parentNode.textContent='🍽'"></span>` : `<span class="art pic extph" aria-hidden="true">🍽</span>`;
+const EXT_SRC = { mafra: ["농림수산식품교육문화정보원", "농식품공공데이터", "https://data.mafra.go.kr/"], hansik: ["한식진흥원", "한식 정밀레시피 · 공공누리 제1유형", "https://www.data.go.kr/data/15142529/fileData.do"], rda: ["농촌진흥청", "한식요리정보", "https://www.data.go.kr/"] };
+const srcName = x => x.src && EXT_SRC[x.src] ? EXT_SRC[x.src][0] + " " + EXT_SRC[x.src][1] : "식품의약품안전처 식품안전나라";
+const extImg = x => !x.p && x.src ? `<span class="art pic extill" aria-hidden="true">${icon(normI(x.mi || x.i[0] || ""))}</span>` : x.p ? `<span class="art pic"><img src="${esc(x.p)}" alt="${esc(x.n)}" loading="lazy" referrerpolicy="no-referrer" onerror="this.parentNode.classList.add('extph');this.parentNode.textContent='🍽'"></span>` : `<span class="art pic extph" aria-hidden="true">🍽</span>`;
 function extCard(m){
   const x = m.x;
   return `<button type="button" class="card" data-go="ext-${x.s}">${state.fav.includes("ext:" + x.s) ? `<span class="favmark" aria-label="즐겨찾기">♥</span>` : ""}${extImg(x)}
-    <span class="card-b"><strong>${esc(x.n)}</strong><span class="meta">${esc((x.src === "mafra" ? [x.w, x.tm] : [x.t, x.w]).filter(Boolean).join(" · ") || "공공데이터 레시피")}</span>${m.got.length ? `<span class="pill ok">${esc(m.got.slice(0, 3).join(", "))}${m.got.length > 3 ? " 외" : ""} 사용</span>` : ""}${kidAge() ? `<span class="pill agechk">연령 확인 필요</span>` : ""}</span></button>`;
+    <span class="card-b"><strong>${esc(x.n)}</strong><span class="meta">${esc((x.src ? [x.w, x.tm || x.q] : [x.t, x.w]).filter(Boolean).join(" · ") || "공공데이터 레시피")}</span>${m.got.length ? `<span class="pill ok">${esc(m.got.slice(0, 3).join(", "))}${m.got.length > 3 ? " 외" : ""} 사용</span>` : ""}${kidAge() ? `<span class="pill agechk">연령 확인 필요</span>` : ""}</span></button>`;
 }
 const SPICY_RE = /고추장|고춧가루|청양|홍고추|고추기름|베트남고추|페퍼론치노/;
 const EXT_TYPES = [["all","전체"],["반찬","반찬"],["국&찌개","국·찌개"],["밥","밥·일품"],["후식","후식"]];
@@ -1993,8 +1995,8 @@ function renderExt(){
   const ec = document.getElementById("extCnt"); if (ec) ec.textContent = list.length;
   const tabs = `<div class="xtabs" role="group" aria-label="요리 종류">${EXT_TYPES.map(([id, t]) => `<button type="button" data-exttype="${id}" aria-pressed="${extType === id}">${t}</button>`).join("")}</div>`;
   const head = `<div class="sec"><h3>더 많은 레시피</h3><span class="meta">${list.length}가지</span></div>
-    <p class="extsrc">고른 재료가 들어간 공공데이터 레시피예요(식품안전나라·농식품공공데이터). 직접 추가한 재료가 들어간 요리가 먼저 나와요.</p>${kidAge() ? `<p class="agenote"><b>연령 확인 필요</b> 이 레시피들은 연령 정보가 없어요. ${AGES[state.age][0]}에게 줄 때는 맵기·간·크기를 꼭 확인하세요.${state.age <= 2 ? " 매운 재료가 든 요리는 뺐어요." : ""}</p>` : ""}${state.tmax ? `<p class="extsrc">식품안전나라 레시피에는 조리 시간 정보가 없어서 시간 조건은 적용하지 않았어요. 단계 수를 참고하세요.</p>` : ""}${alOn().length ? `<p class="extsrc">고르신 알레르기(${alOn().join("·")}) 재료가 이름에 보이는 요리는 뺐어요. 이름으로만 거르므로 상세 화면의 재료도 확인하세요.</p>` : ""}${tabs}`;
-  const cred = `<p class="note cred">레시피·사진: 식품의약품안전처 식품안전나라 (공공데이터, 이용허락범위 제한 없음)<br>레시피: 농림수산식품교육문화정보원 농식품공공데이터 (사진 없는 레시피는 주재료 그림으로 보여 줘요)</p>`;
+    <p class="extsrc">고른 재료가 들어간 공공데이터 레시피예요(식품안전나라·농식품공공데이터·한식진흥원·농촌진흥청). 직접 추가한 재료가 들어간 요리가 먼저 나와요.</p>${kidAge() ? `<p class="agenote"><b>연령 확인 필요</b> 이 레시피들은 연령 정보가 없어요. ${AGES[state.age][0]}에게 줄 때는 맵기·간·크기를 꼭 확인하세요.${state.age <= 2 ? " 매운 재료가 든 요리는 뺐어요." : ""}</p>` : ""}${state.tmax ? `<p class="extsrc">식품안전나라 레시피에는 조리 시간 정보가 없어서 시간 조건은 적용하지 않았어요. 단계 수를 참고하세요.</p>` : ""}${alOn().length ? `<p class="extsrc">고르신 알레르기(${alOn().join("·")}) 재료가 이름에 보이는 요리는 뺐어요. 이름으로만 거르므로 상세 화면의 재료도 확인하세요.</p>` : ""}${tabs}`;
+  const cred = `<p class="note cred">레시피·사진: 식품의약품안전처 식품안전나라 (공공데이터, 이용허락범위 제한 없음)<br>레시피: 농림수산식품교육문화정보원 농식품공공데이터 · 한식진흥원 한식 정밀레시피(공공누리 제1유형) · 농촌진흥청 한식요리정보 (사진 없는 레시피는 주재료 그림으로 보여 줘요)</p>`;
   const cat = extCat && EXT_CATS.find(c => c[0] === extCat);
   if (cat) {
     const sub = list.filter(m => cat[3](m.x));
@@ -2038,8 +2040,8 @@ function viewExt(seq){
       <div class="hero">${extImg(x)}
         <div class="hero-b"><div class="titlerow"><h2>${esc(x.n)}</h2><button type="button" class="favbtn" data-fav="${key}" aria-pressed="${fav}">${fav ? "♥ 즐겨찾기" : "♡ 즐겨찾기"}</button></div>
           ${log.length ? `<span class="made">지난번 만든 날 ${md(log[log.length-1])}(${daysAgo(log[log.length-1])}) · ${log.length}번 만들었어요</span>` : ""}
-          <span class="meta">${esc((x.src === "mafra" ? [x.w, x.tm, x.q, x.lv] : [x.t, x.w]).filter(Boolean).join(" · "))}${x.m.length ? ` · ${x.m.length}단계` : ""}</span>${x.sm ? `<p class="note">${esc(x.sm)}</p>` : ""}${x.src === "mafra" ? `<p class="note cred">레시피: 농림수산식품교육문화정보원 <a href="https://data.mafra.go.kr/" target="_blank" rel="noopener">농식품공공데이터</a> · 공공데이터</p>` : ""}
-          ${x.pc ? `<p class="note cred">레시피: 식품의약품안전처 <a href="https://www.foodsafetykorea.go.kr/" target="_blank" rel="noopener">식품안전나라</a> · 공공데이터<br>사진: ${esc(x.pc[1])} · ${esc(x.pc[2])} · <a href="https://commons.wikimedia.org/wiki/File:${encodeURIComponent(x.pc[0])}" target="_blank" rel="noopener">Wikimedia Commons</a></p>` : x.src === "mafra" ? "" : `<p class="note cred">레시피·사진: 식품의약품안전처 <a href="https://www.foodsafetykorea.go.kr/" target="_blank" rel="noopener">식품안전나라</a> · 공공데이터</p>`}
+          <span class="meta">${esc((x.src ? [x.w, x.tm, x.q, x.lv] : [x.t, x.w]).filter(Boolean).join(" · "))}${x.m.length ? ` · ${x.m.length}단계` : ""}</span>${x.sm ? `<p class="note">${esc(x.sm)}</p>` : ""}${x.src && EXT_SRC[x.src] ? `<p class="note cred">레시피: ${EXT_SRC[x.src][0]} <a href="${EXT_SRC[x.src][2]}" target="_blank" rel="noopener">${EXT_SRC[x.src][1]}</a> · 공공데이터</p>` : ""}
+          ${x.pc ? `<p class="note cred">레시피: 식품의약품안전처 <a href="https://www.foodsafetykorea.go.kr/" target="_blank" rel="noopener">식품안전나라</a> · 공공데이터<br>사진: ${esc(x.pc[1])} · ${esc(x.pc[2])} · <a href="https://commons.wikimedia.org/wiki/File:${encodeURIComponent(x.pc[0])}" target="_blank" rel="noopener">Wikimedia Commons</a></p>` : x.src ? "" : `<p class="note cred">레시피·사진: 식품의약품안전처 <a href="https://www.foodsafetykorea.go.kr/" target="_blank" rel="noopener">식품안전나라</a> · 공공데이터</p>`}
           ${sc.got.length ? `<span class="pill ok">내 재료 ${esc(sc.got.slice(0, 4).join(", "))}${sc.got.length > 4 ? " 외" : ""} 사용</span>` : ""}
         </div></div>
       ${kidAge() ? `<p class="agenote"><b>연령 확인 필요</b> 이 레시피는 연령 정보가 없어요. ${AGES[state.age][0]}에게 줄 때는 맵기·간·크기와 질식 위험 재료를 꼭 확인하세요.${extSpicy(x) ? " <b>매운 재료가 들어 있어요.</b>" : ""}${state.age === 0 ? " 이유식으로는 권하지 않아요." : ""}</p>` : ""}
@@ -2940,7 +2942,7 @@ function extShareText(x){
   L.push("", "[만드는 순서]"); x.m.forEach((s, i) => L.push((i + 1) + ". " + s));
   const memo = (state.memo["ext:" + x.s] || "").trim();
   if (memo) L.push("", "[내 메모]", memo);
-  L.push("", "레시피 출처: " + (x.src === "mafra" ? "농림수산식품교육문화정보원 농식품공공데이터" : "식품의약품안전처 식품안전나라"), "- 냉장고 털기 앱");
+  L.push("", "레시피 출처: " + srcName(x), "- 냉장고 털기 앱");
   return L.join("\n");
 }
 function currentShare(){
