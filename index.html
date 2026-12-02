@@ -215,6 +215,20 @@ body.has-bar .timers{bottom:92px}
 .al.off .age b{text-decoration:line-through;text-decoration-thickness:1.5px}
 .al .age[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
 .who{gap:10px}
+.morerec{display:flex;flex-direction:column;gap:6px;margin-top:10px;padding-top:10px;border-top:1px solid var(--line)}.morerec .mrh{margin:0;font-size:13px;color:var(--muted)}.morerec a{font-size:14px;font-weight:700;color:var(--ink);text-decoration:underline;text-underline-offset:3px;overflow-wrap:anywhere}
+.buyopen{min-height:46px;margin-bottom:10px;font-weight:700}
+.buylink{border:0;background:none;color:var(--muted);font-size:13px;font-weight:600;text-decoration:underline;text-underline-offset:3px;white-space:nowrap;padding:8px 4px;min-height:40px}
+.ing.shop-l li.buyx{display:flex;gap:16px;justify-content:flex-end;padding:0 0 10px;border-top:0;font-size:13.5px;font-weight:700}.ing.shop-l li.buyx a{color:var(--ink);text-decoration:underline;text-underline-offset:3px}
+.qbox .qtop{display:flex;align-items:center;justify-content:space-between;gap:8px}.qbox .qtop .qhint{margin:0}
+.multi[hidden]{display:none!important}.multi{margin:8px 0 4px;padding:12px;border:1.5px solid var(--line);border-radius:14px;background:var(--surface);display:flex;flex-direction:column;gap:8px}.multi .mh{margin:0;font-weight:700;font-size:14px}.multi .mh small{color:var(--muted);font-weight:500}.mchips{display:flex;flex-wrap:wrap;gap:6px}.mchip{display:inline-flex;align-items:center;min-height:34px;padding:0 12px;border-radius:17px;background:var(--soft);border:1.5px solid var(--line);font-weight:700;font-size:14px}.mchip.new{border-style:dashed}.multi .mnote{margin:0;font-size:12.5px;color:var(--muted)}
+.mictip{margin:-4px 0 10px;font-size:13px;color:var(--muted)}
+.rcats{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin:2px 0 12px;padding-bottom:2px}.rcats::-webkit-scrollbar{display:none}.rcats button{flex:none;min-height:38px;padding:0 13px;border-radius:19px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);font-weight:700;font-size:14px;white-space:nowrap}.rcats button[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.mtabs{display:flex;gap:6px;margin:2px 0 14px}.mtabs button{flex:1 1 0;min-width:0;min-height:40px;padding:0 6px;border-radius:20px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);font-weight:700;font-size:14px;white-space:nowrap;display:inline-flex;align-items:center;justify-content:center;gap:3px}.mtabs button[aria-selected="true"]{background:var(--ink);border-color:var(--ink);color:var(--bg)}.mtabs .n2{font-size:11px;min-width:17px;height:17px;border-radius:9px;background:var(--accent);color:#fff;display:inline-flex;align-items:center;justify-content:center;padding:0 4px}
+.whopop .xm-b{max-width:520px;max-height:86vh;overflow:auto;display:flex;flex-direction:column;gap:10px}.whopop .wpt{margin:0;font-size:18px;font-weight:800}.whopop .wps{margin:-4px 0 0;font-size:13.5px;color:var(--muted)}.whopop .alsub{margin:0}.whopop .xm-a{margin-top:6px}.whopop .xm-a .cta{flex:1}
+.whomini{padding:12px 14px;gap:8px}.wmh{margin:0;font-size:13px;color:var(--muted);font-weight:600}.wmchips{display:flex;gap:8px;flex-wrap:wrap}.wmchip{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 14px;border-radius:22px;border:1.5px solid var(--ink);background:var(--surface);font-weight:700;font-size:15px;color:var(--ink);white-space:nowrap}.wmchip i{font-style:normal;color:var(--accent);font-size:12px}.wmsub{font-size:13px;color:var(--muted)}.wm{display:flex;align-items:center;gap:10px}.wmt{flex:1;min-width:0;display:flex;flex-direction:column;line-height:1.45}.wmt b{font-size:15px;font-weight:800}.wmt small{font-size:13px;color:var(--muted)}
+.wmbtn{flex:none;min-height:40px;padding:0 14px;border-radius:20px;border:1.5px solid var(--line);background:var(--soft);font-weight:700;font-size:14px;color:var(--ink)}
+.expmini{display:flex;align-items:center;gap:8px;width:100%;min-height:42px;padding:0 12px;border:1px solid var(--line);border-radius:12px;background:var(--surface);font-size:14px;font-weight:700;color:var(--ink);text-align:left}.expmini svg{width:20px;height:20px;flex:none;fill:none;stroke:var(--accent);stroke-width:2;stroke-linecap:round}.expmini .et{flex:1}.expmini .es{font-size:13px;font-weight:600;color:var(--muted)}.expmini .chev{color:var(--muted)}
+.whodone{margin-top:4px}
 .group.who{border:2px solid var(--ink);border-radius:16px;box-shadow:0 2px 6px rgba(20,34,30,.1)}
 .sheet-b .group.who{border:0}
 .who h3{flex-wrap:wrap;row-gap:2px}
@@ -340,6 +354,9 @@ a.fbbtn{display:block;text-align:center;text-decoration:none}
 .pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:var(--soft)}
 .hero:has(.pic.nophoto) .cred{display:none}
 .card .art{aspect-ratio:4/3}
+.art.extill{display:flex;align-items:center;justify-content:center;background:linear-gradient(160deg,var(--soft),var(--surface))}.art.extill svg{width:46%;height:auto;max-height:78%}
+/* 식품안전나라 사진: 흰 여백을 조금 잘라 내고 색감을 맞춰 카드끼리 덜 튀게 */
+.art.pic img[src*="foodsafetykorea"]{transform:scale(1.14);filter:saturate(1.08) contrast(1.04) brightness(1.01)}.art.pic{overflow:hidden;background:var(--soft)}
 .pic.extph{background:var(--soft);display:grid;place-items:center;font-size:40px}
 .mthumb .extph{font-size:20px}
 .yt-thumb .extph{font-size:28px;aspect-ratio:16/9}
@@ -493,7 +510,8 @@ dl.keep dd b{display:inline-block;font-size:12px;background:var(--soft);border:1
 .topnav{display:grid;grid-template-columns:repeat(auto-fit,minmax(42px,1fr));gap:5px;flex:1 1 100%;width:100%}
 .topnav button{position:relative;justify-content:center;padding:7px 2px;font-size:12.5px;line-height:1.2;min-width:0}
 .topnav button>span[aria-hidden]{display:none}
-.topnav button b{position:absolute;top:-7px;right:-3px;min-width:16px;height:16px;line-height:16px;font-size:10px;padding:0 4px;box-shadow:0 0 0 2px var(--bg)}
+.topnav{grid-template-columns:repeat(5,1fr)}.topnav button{font-size:15px;min-height:42px}.topnav button>span[aria-hidden]{display:inline;color:inherit}
+.topnav button b{position:absolute;top:-7px;right:3px;min-width:16px;height:16px;line-height:16px;font-size:10px;padding:0 4px;box-shadow:0 0 0 2px var(--bg)}
 @media (max-width:340px){.topnav button{font-size:12px}}
 html[data-fs="1"] .topnav,html[data-fs="2"] .topnav{grid-template-columns:repeat(3,1fr)}
 @media (min-width:600px){html[data-fs="1"] .topnav,html[data-fs="2"] .topnav{grid-template-columns:repeat(6,1fr)}}
@@ -518,12 +536,12 @@ button.rchip.lnk{cursor:pointer}
 .rcombo.no summary{opacity:.75}
 .rbadge{font-size:11px;border:1px solid var(--line);border-radius:999px;padding:1px 7px;color:var(--muted);font-weight:700}
 .rbadge.ok{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
-.topnav{grid-template-columns:repeat(7,minmax(0,1fr))!important}
-.topnav button{font-size:12px!important;padding:7px 0!important}
-@media (max-width:340px){.topnav button{font-size:11px!important}}
-@media (min-width:480px){.topnav button{font-size:13px!important}}
+.topnav{grid-template-columns:repeat(5,minmax(0,1fr))!important}
+.topnav button{font-size:14.5px!important;padding:9px 0!important;flex-wrap:nowrap!important;gap:3px!important}
+@media (max-width:340px){.topnav button{font-size:13px!important}}
+@media (min-width:480px){.topnav button{font-size:15.5px!important}}
 /* 위 메뉴 7개는 글씨를 크게 해도 한 줄 (글자는 칸에 맞게 줄어든다) */
-html[data-fs="1"] .topnav,html[data-fs="2"] .topnav{grid-template-columns:repeat(7,minmax(0,1fr))!important;gap:4px}
+html[data-fs="1"] .topnav,html[data-fs="2"] .topnav{grid-template-columns:repeat(5,minmax(0,1fr))!important;gap:4px}
 html[data-fs="1"] .topnav button,html[data-fs="2"] .topnav button{padding:7px 0!important}
 .ntab{width:100%;border-collapse:collapse;font-size:14px}
 .ntab th{text-align:left;font-weight:600;color:var(--muted);padding:6px 0;border-bottom:1px solid var(--line)}
@@ -1253,7 +1271,7 @@ const KEEP = {
 
 /* ---------- 상태 ---------- */
 const LS = "naengteol-v1";
-const DEF = { serv: 2, shop: [], fav: [], log: {}, recent: [], allergy: [], alnone: false, dislike: [], tmax: 0, often: true, isort: "", iflat: false, bst: 2, memo: {}, plan: [[],[],[],[],[],[],[]], meal: [], ramen: [], rfav: [], rmemo: {}, theme: "auto", fs: 0, fit: true, goal: 2000, expOn: true, exp: {} };
+const DEF = { serv: 2, shop: [], fav: [], log: {}, recent: [], allergy: [], alnone: false, dislike: [], tmax: 0, often: true, isort: "", iflat: false, bst: 2, memo: {}, plan: [[],[],[],[],[],[],[]], meal: [], ramen: [], rfav: [], rmemo: {}, theme: "auto", fs: 0, fit: true, goal: 2000, expOn: true, exp: {}, whoSet: false };
 const DEF_JSON = JSON.stringify(DEF);
 let state = Object.assign({ sel: [...SEASON.filter(x => !RARE_SEA.includes(x)), ...EXAMPLE], custom: [], fresh: true, age: 4 }, JSON.parse(DEF_JSON));
 // 저장된 값은 형식이 깨져 있을 수 있으니 항목마다 검사해서 쓸 수 있는 것만 살린다
@@ -1273,7 +1291,7 @@ function clean(s){
     serv: [1,2,3,4].includes(s.serv) ? s.serv : 2,
     shop: [], fav: strs(s.fav, okName), log: {}, recent: strs(s.recent, x => KNOWN.includes(x)).slice(0, 8),
     allergy: strs(s.allergy, x => x in ALLERGY), alnone: s.alnone === true, dislike: strs(s.dislike).map(x => x.slice(0, 12)).slice(0, 30), tmax: [0, 15, 30, 60].includes(s.tmax) ? s.tmax : 0, often: s.often !== false, isort: ["asc", "desc"].includes(s.isort) ? s.isort : "", iflat: s.iflat === true, bst: [1, 2, 3, 4].includes(s.bst) ? s.bst : 2, memo: {}, plan: [[],[],[],[],[],[],[]], meal: [], ramen: strs(s.ramen, x => /^[a-z]{2,12}$/.test(x)).slice(0, 40), rfav: strs(s.rfav, x => /^[a-z]{2,12}$/.test(x)).slice(0, 40), rmemo: {},
-    theme: ["auto","light","dark"].includes(s.theme) ? s.theme : "auto", fs: [0,1,2].includes(s.fs) ? s.fs : 0, fit: s.fit !== false,
+    theme: ["auto","light","dark"].includes(s.theme) ? s.theme : "auto", fs: [0,1,2].includes(s.fs) ? s.fs : 0, fit: s.fit !== false, whoSet: s.whoSet !== false,
     goal: Number.isFinite(s.goal) ? Math.min(4000, Math.max(1000, Math.round(s.goal / 100) * 100)) : 2000 };
   if (Array.isArray(s.shop)) { const seen = new Set(); s.shop.forEach(x => { if (isObj(x) && typeof x.n === "string" && x.n && !seen.has(x.n)) { seen.add(x.n); out.shop.push({ n: x.n, from: typeof x.from === "string" ? x.from : "", b: !!x.b }); } }); }
   if (isObj(s.log)) for (const [k, v] of Object.entries(s.log)) { const d = strs(v, x => /^\d{4}-\d{2}-\d{2}$/.test(x) && !isNaN(Date.parse(x + "T00:00:00Z")) && new Date(x + "T00:00:00Z").toISOString().slice(0, 10) === x).sort(); /* 형식뿐 아니라 실제 있는 날짜만 */ if (okName(k) && d.length) out.log[k] = d; }
@@ -1641,7 +1659,9 @@ const inShop = n => state.shop.some(x => x.n === n);
 function nav(){
   const t = document.getElementById("topnav"); if (!t) return;
   const h = location.hash.replace("#","");
-  t.innerHTML = `<button type="button" data-go="ingredients" ${h===""||h==="ingredients"?'aria-current="page"':""}><span aria-hidden="true">⌂</span> 메인</button><button type="button" data-go="ramen" ${h==="ramen"||h.startsWith("ramen-")?'aria-current="page"':""}>라면</button><button type="button" data-go="mine" ${h==="mine"?'aria-current="page"':""}><span aria-hidden="true">♥</span> 내 요리</button><button type="button" data-go="plan" ${h==="plan"?'aria-current="page"':""}>식단${state.plan.flat().length ? `<b class="n2">${state.plan.flat().length}</b>` : ""}</button><button type="button" data-go="meal" ${h==="meal"?'aria-current="page"':""}>칼로리${state.meal.filter(m => m.on).length ? `<b class="n2">${state.meal.filter(m => m.on).length}</b>` : ""}</button><button type="button" data-go="shop" ${h==="shop"?'aria-current="page"':""}>장보기${state.shop.length ? `<b>${state.shop.length}</b>` : ""}</button><button type="button" data-go="settings" ${h==="settings"?'aria-current="page"':""}><span aria-hidden="true">⚙</span> 설정</button>`;
+  const grp = h === "ramen" || h.startsWith("ramen-") ? "ramen" : ["mine","plan","meal"].includes(h) ? "mine" : h === "shop" ? "shop" : h === "settings" ? "settings" : "home";
+  const cur = g => grp === g ? 'aria-current="page"' : "";
+  t.innerHTML = `<button type="button" data-go="ingredients" ${cur("home")}><span aria-hidden="true">⌂</span> 냉장고</button><button type="button" data-go="ramen" ${cur("ramen")}>라면</button><button type="button" data-go="mine" ${cur("mine")}><span aria-hidden="true">♥</span> 내 요리</button><button type="button" data-go="shop" ${cur("shop")}>장보기${state.shop.length ? `<b>${state.shop.length}</b>` : ""}</button><button type="button" data-go="settings" ${cur("settings")}><span aria-hidden="true">⚙</span> 설정</button>`;
 }
 function stepTime(text){
   let m = text.match(/(\d+)\s*~\s*(\d+)\s*분/); if (m) return [+m[2]*60, m[1]+"~"+m[2]+"분"];
@@ -1687,7 +1707,7 @@ const tile = n => `<button type="button" class="tile" aria-pressed="${state.sel.
 const allergyPicker = () => `<div class="ages al${state.alnone ? " off" : ""}" id="alBox">${Object.keys(ALLERGY).map(a => `<button type="button" class="age" aria-pressed="${state.allergy.includes(a)}" data-allergy="${a}" ${state.alnone ? "disabled" : ""}><b>${a}</b></button>`).join("")}</div>`;
 // 처음 화면에는 자주 쓰는 재료만, 나머지는 분류 탭으로 하나씩 (한 화면에 다 펼치지 않게)
 const FAVS = ["계란","양파","대파","김치","두부","밥","감자","당근","돼지고기","애호박","버섯","참치캔","마늘","양배추","콩나물","어묵","스팸","닭고기","우유","라면"];
-let ingTab = "fav", whoOpen = false, recTab = "";
+let ingTab = "fav", whoOpen = false, whoEdit = false, whoPop = "", recTab = "";
 const ITAB_N = {"고기·해산물": "고기·생선", "계란·두부·유제품": "계란·두부", "밥·면·떡": "밥·면·떡", "기본 양념": "양념"};
 const gItems = k => k === "recent" ? state.recent : k === "all" ? ALL_ING : k === "fav" ? FAVS : (GROUPS[+k] || [0, []])[1];
 // 재료 나열 순서: 기본(분류 안 원래 순서) · 오름차순(ㄱ→ㅎ) · 내림차순(ㅎ→ㄱ). 한글 음절은 문자 코드 순서가 곧 가나다순이다
@@ -1711,6 +1731,33 @@ function updateCounts(){
   document.querySelectorAll('[data-gdef]').forEach(bt => { bt.disabled = COMMON_SEA.every(n => state.sel.includes(n)); });
   document.querySelectorAll('[data-gall]').forEach(bt => { bt.disabled = gItems(bt.dataset.gall).every(n => state.sel.includes(n)); });
 }
+/* 재료 여러 개 한 번에: "계란 두부, 대파랑 양파" → 계란·두부·대파·양파 */
+const MULTI_SKIP = new Set(["그리고", "또", "및", "랑", "하고", "와", "과", "있어", "있어요", "있음", "조금", "약간"]);
+function parseMulti(v){
+  const out = [], seen = new Set();
+  (v || "").split(/[\s,，、·\/+&]+/).map(t => t.trim().replace(/[.!?~]+$/g, "")).filter(t => t && !MULTI_SKIP.has(t)).forEach(t => {
+    let n = canon(t);
+    if (!KNOWN.includes(n)) { const m = t.match(/^(.+?)(이랑|랑|하고|이고|고|와|과|도|만|이|가|은|는|을|를)$/); if (m && KNOWN.includes(canon(m[1]))) n = canon(m[1]); else n = t.slice(0, 12); }
+    if (!seen.has(n)) { seen.add(n); out.push({ n, known: KNOWN.includes(n) }); }
+  });
+  return out;
+}
+function multiPreview(v){
+  const box = document.getElementById("multiBox"); if (!box) return false;
+  const list = parseMulti(v);
+  if (list.length < 2) { box.hidden = true; box.innerHTML = ""; return false; }
+  const add = list.filter(x => x.known ? !state.sel.includes(x.n) : !state.custom.includes(x.n));
+  box.hidden = false;
+  box.innerHTML = `<p class="mh">${list.length}개를 찾았어요${add.length < list.length ? ` <small>(${list.length - add.length}개는 이미 담겨 있어요)</small>` : ""}</p><div class="mchips">${list.map(x => `<span class="mchip${x.known ? "" : " new"}">${x.known ? "✓" : "+"} ${esc(x.n)}</span>`).join("")}</div>${list.some(x => !x.known) ? `<p class="mnote">+ 표시는 목록에 없어서 '직접 추가한 재료'로 들어가요.</p>` : ""}<button type="button" class="cta wide" data-multiadd ${add.length ? "" : "disabled"}>${add.length ? `${add.length}개 모두 담기` : "모두 담겨 있어요"}</button>`;
+  return true;
+}
+function multiAdd(){
+  const inp = document.getElementById("addInput"); if (!inp) return;
+  const list = parseMulti(inp.value); let k = 0;
+  list.forEach(x => { if (x.known) { if (!state.sel.includes(x.n)) { state.sel.push(x.n); k++; } } else if (!state.custom.includes(x.n)) { state.custom.push(x.n); k++; } });
+  state.fresh = false; save(); viewIngredients();
+  setTimeout(() => { const h = document.getElementById("hint"); if (h) h.textContent = k ? `${list.map(x => x.n).join(", ")} 중 ${k}개를 담았어요.` : "모두 이미 담겨 있어요."; }, 0);
+}
 function filterTiles(q){
   q = q.trim().replace(/\s+/g, "");
   let hits = 0;
@@ -1732,22 +1779,39 @@ function filterTiles(q){
   if (hint) hint.textContent = q ? (hits ? `'${q}' 검색 결과 ${hits}개` : "") : "찾는 재료가 목록에 없으면 '추가'를 누르세요.";
   const tb = document.getElementById("itabs"); if (tb) tb.hidden = !!q;
 }
+function whoMini(){
+  const a = state.age === 0 ? ageName() : AGES[state.age][0];
+  const al = state.alnone ? "알레르기 없음" : state.allergy.length ? "알레르기 " + state.allergy.length + "개 뺌" : "알레르기 확인 안 함";
+  const sub = [state.dislike.length ? `싫어하는 재료 ${state.dislike.length}개` : ""].filter(Boolean).join(" · ");
+  return `<section class="group who whomini"><p class="wmh">눌러서 바꿀 수 있어요</p><div class="wmchips"><button type="button" class="wmchip" data-whoedit="age" aria-label="누가 먹나요: ${esc(a)}. 바꾸기"><span aria-hidden="true">👤</span> ${esc(a)} <i aria-hidden="true">▾</i></button><button type="button" class="wmchip" data-whoedit="al" aria-label="${al}. 알레르기 바꾸기"><span aria-hidden="true">⚠</span> ${al} <i aria-hidden="true">▾</i></button></div>${sub ? `<small class="wmsub">${sub}</small>` : ""}${state.expOn ? `<button type="button" class="expmini" data-go="expiry"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></svg><span class="et">유통기한 입력</span>${expSummary()}<span aria-hidden="true" class="chev">›</span></button>` : ""}</section>${whoPopHtml()}`;
+}
+// 나이·알레르기 바꾸기 팝업 (요약 상자의 버튼마다 따로)
+function whoPopHtml(){
+  if (!whoPop) return "";
+  const body = whoPop === "age"
+    ? `<h3 id="whoPopT" class="wpt">누가 먹나요?</h3><p class="wps">나이에 맞는 요리만 추천해요</p>${agePicker()}${stagePicker()}`
+    : `<div class="alhead"><h3 id="alH" class="wpt${state.alnone ? " off" : ""}"><span aria-hidden="true">⚠</span> <span id="whoPopT">알레르기 있는 재료</span></h3><label class="alnone"><input type="checkbox" data-alnone ${state.alnone ? "checked" : ""}> 알레르기 없음</label></div><p class="alsub${state.alnone ? " off" : ""}" id="alSub">${state.alnone ? "알레르기 걸러내기를 쓰지 않아요." : "골라 두면 그 재료가 주재료인 요리는 빼요"}</p>${allergyPicker()}`;
+  return `<div class="xmodal whopop" id="whoPop"><div class="xm-b" role="dialog" aria-modal="true" aria-labelledby="whoPopT">${body}<div class="xm-a"><button type="button" class="cta" data-whopop="">완료</button></div></div></div>`;
+}
+function closeWhoPop(){ const k = whoPop; whoPop = ""; const y = window.scrollY; route(); window.scrollTo(0, y); const c = document.querySelector(`[data-whoedit="${k}"]`); if (c) c.focus({preventScroll: true}); }
 function viewIngredients(){
   steps(0);
   const customChips = sortI(state.custom).map(c => `<button type="button" class="tile custom" aria-pressed="true" data-rm="${esc(c)}" aria-label="${esc(c)} 빼기"><span class="tile-pic">${icon(c)}</span><span class="tile-n">${esc(c)}</span></button>`).join("");
   $view.innerHTML = `
-    <section class="group who"><h3>누가 먹나요? <small>나이에 맞는 요리만 추천해요</small></h3>${agePicker()}${stagePicker()}
-      <div class="alhead"><h3 id="alH" class="${state.alnone ? "off" : ""}"><span aria-hidden="true">⚠</span> 알레르기 있는 재료</h3><label class="alnone"><input type="checkbox" data-alnone ${state.alnone ? "checked" : ""}> 알레르기 없음</label></div><p class="alsub${state.alnone ? " off" : ""}" id="alSub">${state.alnone ? "알레르기 걸러내기를 쓰지 않아요." : "골라 두면 그 재료가 주재료인 요리는 빼요"}</p>${allergyPicker()}</section>
-    ${state.expOn ? `<button type="button" class="expbtn" data-go="expiry"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></svg><span class="et"><b>유통기한 입력</b><small>기한이 지나면 앱을 열 때 알려 줘요</small></span>${expSummary()}</button><p class="expnote">이 기능은 <a href="#settings" data-go="settings">설정</a>에서 켜고 끌 수 있어요.</p>` : ""}
+    ${!state.whoSet || whoEdit ? `<section class="group who"><h3>누가 먹나요? <small>나이에 맞는 요리만 추천해요</small></h3>${agePicker()}${stagePicker()}
+      <div class="alhead"><h3 id="alH" class="${state.alnone ? "off" : ""}"><span aria-hidden="true">⚠</span> 알레르기 있는 재료</h3><label class="alnone"><input type="checkbox" data-alnone ${state.alnone ? "checked" : ""}> 알레르기 없음</label></div><p class="alsub${state.alnone ? " off" : ""}" id="alSub">${state.alnone ? "알레르기 걸러내기를 쓰지 않아요." : "골라 두면 그 재료가 주재료인 요리는 빼요"}</p>${allergyPicker()}<button type="button" class="cta wide whodone" data-whodone>${state.whoSet ? "완료" : "다 골랐어요"}</button></section>
+    ${state.expOn ? `<button type="button" class="expbtn" data-go="expiry"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></svg><span class="et"><b>유통기한 입력</b><small>기한이 지나면 앱을 열 때 알려 줘요</small></span>${expSummary()}</button><p class="expnote">이 기능은 <a href="#settings" data-go="settings">설정</a>에서 켜고 끌 수 있어요.</p>` : ""}` : whoMini()}
     <h2>지금 집에 있는 재료를 골라 주세요</h2>
     <p class="lead">${state.fresh ? "예시로 몇 가지를 골라 두었어요. 우리 집 냉장고에 맞게 바꿔 보세요." : "지난번에 고른 재료를 그대로 두었어요."}</p>
 
 
     <form class="addform" id="addForm" autocomplete="off" role="search">
-      <input id="addInput" type="search" maxlength="12" placeholder="재료 검색 (예: 계란, 삼겹살)" aria-label="재료 검색 또는 직접 추가">
+      <input id="addInput" type="search" maxlength="80" placeholder="재료 검색 (예: 계란 두부 대파)" aria-label="재료 검색 또는 직접 추가">
       <button type="submit">추가</button>
     </form>
+    <div class="multi" id="multiBox" aria-live="polite" hidden></div>
     <p class="hint" id="hint" aria-live="polite">찾는 재료가 목록에 없으면 '추가'를 누르세요.</p>
+    <p class="mictip"><span aria-hidden="true">🎤</span> 여러 개를 띄어 쓰거나, 키보드 마이크로 "계란 두부 대파"처럼 말하면 한 번에 담겨요.</p>
     ${state.isort && state.iflat ? "" : `<div class="itabs" id="itabs" role="tablist" aria-label="재료 분류">${[["fav", "자주 쓰는"], ...GROUPS.map(([g], gi) => [String(gi), ITAB_N[g] || g])].map(([k, t]) => `<button type="button" role="tab" data-itab="${k}" aria-selected="${ingTab === k}">${t}<span class="tc">${gItems(k).filter(x => state.sel.includes(x)).length || ""}</span></button>`).join("")}</div>`}
     ${sortBar()}
     ${state.custom.length ? `<section class="group"><h3>직접 추가한 재료 <small>누르면 빠져요</small></h3><div class="tiles">${customChips}</div></section>` : ""}
@@ -1774,7 +1838,7 @@ function setWho(open){
 function bar(){
   const n = picked(), {ready, near} = ranked();
   const ws = document.getElementById("whoSum"); if (ws) ws.innerHTML = whoText();
-  const es = document.querySelector && document.querySelector(".expbtn .es"); if (es) es.outerHTML = expSummary();   // 재료를 고르거나 빼면 유통기한 개수도 바로 바뀌게
+  const es = document.querySelector && document.querySelector(".expbtn .es, .expmini .es"); if (es) es.outerHTML = expSummary();   // 재료를 고르거나 빼면 유통기한 개수도 바로 바뀌게
   $bar.hidden = false;
   $barIn.innerHTML = `<p><b>재료 ${n}개 선택</b>${n ? `<span class="barcnt" title="바로 만들 수 있는 요리 ${ready.length}개, 재료가 조금만 더 있으면 되는 요리 ${near.length}개">바로 ${ready.length}개 · 조금 더 ${near.length}개</span>` : "재료를 한 개 이상 골라 주세요"}</p>
     ${n || state.custom.length ? `<button type="button" class="clearbtn" id="clear" aria-label="고른 재료 모두 해제">모두 해제</button>` : ""}
@@ -1796,7 +1860,9 @@ const EXT_FIX = {
   37: { n: "부드러운 된장국(갈아 만든)" },   // 재료를 믹서에 갈아 넣는 하얀 된장국
   3067: { pc: ["Ugeoji-doenjang-guk.jpg", "Scudsvlad", "CC BY-SA 4.0"] }   // 원본 사진은 재료만 찍힌 사진
 };
-function fixExt(x){ const f = EXT_FIX[x.s]; if (!f) return x; if (f.n) x.n = f.n; if (f.pc) { x.pc = f.pc; x.p = `https://commons.wikimedia.org/wiki/Special:FilePath/${encodeURIComponent(f.pc[0])}?width=640`; } return x; }
+// 공공데이터 재료 칸에 섞인 재료가 아닌 낱말(도구·설명)은 빼서 엉뚱한 그림이 나오지 않게
+const EXT_JUNK = new Set(["꼬치", "꼬치용꼬치", "나무막대기", "간맞출때", "믹서에갈아줌", "ghen", "블랙", "미니"]);
+function fixExt(x){ if (Array.isArray(x.i)) x.i = x.i.filter(n => !EXT_JUNK.has(normI(n))); const f = EXT_FIX[x.s]; if (!f) return x; if (f.n) x.n = f.n; if (f.pc) { x.pc = f.pc; x.p = `https://commons.wikimedia.org/wiki/Special:FilePath/${encodeURIComponent(f.pc[0])}?width=640`; } return x; }
 function migrateExtKeys(){
   EXT_ALIAS = {};
   EXT.forEach(x => (Array.isArray(x.a) ? x.a : []).forEach(o => { if (Number.isFinite(o)) EXT_ALIAS[o] = x.s; }));
@@ -1894,11 +1960,11 @@ function extMatches(){
     .map(x => scoreExt(x, mine, cus))
     .filter(m => m.got.length).sort((a, b) => b.gotC - a.gotC || mineX(b.x.s) - mineX(a.x.s) || b.got.length - a.got.length || a.need - b.need || a.x.s - b.x.s);
 }
-const extImg = x => x.p ? `<span class="art pic"><img src="${esc(x.p)}" alt="${esc(x.n)}" loading="lazy" referrerpolicy="no-referrer" onerror="this.parentNode.classList.add('extph');this.parentNode.textContent='🍽'"></span>` : `<span class="art pic extph" aria-hidden="true">🍽</span>`;
+const extImg = x => !x.p && x.src === "mafra" ? `<span class="art pic extill" aria-hidden="true">${icon(normI(x.mi || x.i[0] || ""))}</span>` : x.p ? `<span class="art pic"><img src="${esc(x.p)}" alt="${esc(x.n)}" loading="lazy" referrerpolicy="no-referrer" onerror="this.parentNode.classList.add('extph');this.parentNode.textContent='🍽'"></span>` : `<span class="art pic extph" aria-hidden="true">🍽</span>`;
 function extCard(m){
   const x = m.x;
   return `<button type="button" class="card" data-go="ext-${x.s}">${state.fav.includes("ext:" + x.s) ? `<span class="favmark" aria-label="즐겨찾기">♥</span>` : ""}${extImg(x)}
-    <span class="card-b"><strong>${esc(x.n)}</strong><span class="meta">${esc([x.t, x.w].filter(Boolean).join(" · ") || "식품안전나라 레시피")}</span>${m.got.length ? `<span class="pill ok">${esc(m.got.slice(0, 3).join(", "))}${m.got.length > 3 ? " 외" : ""} 사용</span>` : ""}${kidAge() ? `<span class="pill agechk">연령 확인 필요</span>` : ""}</span></button>`;
+    <span class="card-b"><strong>${esc(x.n)}</strong><span class="meta">${esc((x.src === "mafra" ? [x.w, x.tm] : [x.t, x.w]).filter(Boolean).join(" · ") || "공공데이터 레시피")}</span>${m.got.length ? `<span class="pill ok">${esc(m.got.slice(0, 3).join(", "))}${m.got.length > 3 ? " 외" : ""} 사용</span>` : ""}${kidAge() ? `<span class="pill agechk">연령 확인 필요</span>` : ""}</span></button>`;
 }
 const SPICY_RE = /고추장|고춧가루|청양|홍고추|고추기름|베트남고추|페퍼론치노/;
 const EXT_TYPES = [["all","전체"],["반찬","반찬"],["국&찌개","국·찌개"],["밥","밥·일품"],["후식","후식"]];
@@ -1916,7 +1982,7 @@ const EXT_CATS = [
 function renderExt(){
   const box = document.getElementById("extBox"); if (!box) return;
   if (!EXT) { box.innerHTML = `<p class="note">더 많은 레시피를 찾는 중…</p>`; loadExt().then(() => { if (document.getElementById("extBox")) renderExt(); }); return; }
-  if (state.age === 0) { box.innerHTML = `<div class="sec"><h3>더 많은 레시피</h3></div><p class="agenote"><b>이유식 단계</b> 식품안전나라 레시피에는 연령 정보가 없어서 이유식 단계에서는 보여주지 않아요.</p>`; return; }
+  if (state.age === 0) { box.innerHTML = `<div class="sec"><h3>더 많은 레시피</h3></div><p class="agenote"><b>이유식 단계</b> 공공데이터 레시피에는 연령 정보가 없어서 이유식 단계에서는 보여주지 않아요.</p>`; return; }
   const all = extMatches();
   document.querySelectorAll(".custnote p[data-c]").forEach(p => {
     const c = normI(p.dataset.c), k = all.filter(m => m.x.i.map(normI).some(g => sameIng(g, c)) || titleHit(m.x, c)).length;
@@ -1927,8 +1993,8 @@ function renderExt(){
   const ec = document.getElementById("extCnt"); if (ec) ec.textContent = list.length;
   const tabs = `<div class="xtabs" role="group" aria-label="요리 종류">${EXT_TYPES.map(([id, t]) => `<button type="button" data-exttype="${id}" aria-pressed="${extType === id}">${t}</button>`).join("")}</div>`;
   const head = `<div class="sec"><h3>더 많은 레시피</h3><span class="meta">${list.length}가지</span></div>
-    <p class="extsrc">고른 재료가 들어간 식품안전나라 레시피예요. 직접 추가한 재료가 들어간 요리가 먼저 나와요.</p>${kidAge() ? `<p class="agenote"><b>연령 확인 필요</b> 이 레시피들은 연령 정보가 없어요. ${AGES[state.age][0]}에게 줄 때는 맵기·간·크기를 꼭 확인하세요.${state.age <= 2 ? " 매운 재료가 든 요리는 뺐어요." : ""}</p>` : ""}${state.tmax ? `<p class="extsrc">식품안전나라 레시피에는 조리 시간 정보가 없어서 시간 조건은 적용하지 않았어요. 단계 수를 참고하세요.</p>` : ""}${alOn().length ? `<p class="extsrc">고르신 알레르기(${alOn().join("·")}) 재료가 이름에 보이는 요리는 뺐어요. 이름으로만 거르므로 상세 화면의 재료도 확인하세요.</p>` : ""}${tabs}`;
-  const cred = `<p class="note cred">레시피·사진: 식품의약품안전처 식품안전나라 (공공데이터, 이용허락범위 제한 없음)</p>`;
+    <p class="extsrc">고른 재료가 들어간 공공데이터 레시피예요(식품안전나라·농식품공공데이터). 직접 추가한 재료가 들어간 요리가 먼저 나와요.</p>${kidAge() ? `<p class="agenote"><b>연령 확인 필요</b> 이 레시피들은 연령 정보가 없어요. ${AGES[state.age][0]}에게 줄 때는 맵기·간·크기를 꼭 확인하세요.${state.age <= 2 ? " 매운 재료가 든 요리는 뺐어요." : ""}</p>` : ""}${state.tmax ? `<p class="extsrc">식품안전나라 레시피에는 조리 시간 정보가 없어서 시간 조건은 적용하지 않았어요. 단계 수를 참고하세요.</p>` : ""}${alOn().length ? `<p class="extsrc">고르신 알레르기(${alOn().join("·")}) 재료가 이름에 보이는 요리는 뺐어요. 이름으로만 거르므로 상세 화면의 재료도 확인하세요.</p>` : ""}${tabs}`;
+  const cred = `<p class="note cred">레시피·사진: 식품의약품안전처 식품안전나라 (공공데이터, 이용허락범위 제한 없음)<br>레시피: 농림수산식품교육문화정보원 농식품공공데이터 (사진 없는 레시피는 주재료 그림으로 보여 줘요)</p>`;
   const cat = extCat && EXT_CATS.find(c => c[0] === extCat);
   if (cat) {
     const sub = list.filter(m => cat[3](m.x));
@@ -1972,13 +2038,13 @@ function viewExt(seq){
       <div class="hero">${extImg(x)}
         <div class="hero-b"><div class="titlerow"><h2>${esc(x.n)}</h2><button type="button" class="favbtn" data-fav="${key}" aria-pressed="${fav}">${fav ? "♥ 즐겨찾기" : "♡ 즐겨찾기"}</button></div>
           ${log.length ? `<span class="made">지난번 만든 날 ${md(log[log.length-1])}(${daysAgo(log[log.length-1])}) · ${log.length}번 만들었어요</span>` : ""}
-          <span class="meta">${esc([x.t, x.w].filter(Boolean).join(" · "))}${x.m.length ? ` · ${x.m.length}단계` : ""}</span>
-          ${x.pc ? `<p class="note cred">레시피: 식품의약품안전처 <a href="https://www.foodsafetykorea.go.kr/" target="_blank" rel="noopener">식품안전나라</a> · 공공데이터<br>사진: ${esc(x.pc[1])} · ${esc(x.pc[2])} · <a href="https://commons.wikimedia.org/wiki/File:${encodeURIComponent(x.pc[0])}" target="_blank" rel="noopener">Wikimedia Commons</a></p>` : `<p class="note cred">레시피·사진: 식품의약품안전처 <a href="https://www.foodsafetykorea.go.kr/" target="_blank" rel="noopener">식품안전나라</a> · 공공데이터</p>`}
+          <span class="meta">${esc((x.src === "mafra" ? [x.w, x.tm, x.q, x.lv] : [x.t, x.w]).filter(Boolean).join(" · "))}${x.m.length ? ` · ${x.m.length}단계` : ""}</span>${x.sm ? `<p class="note">${esc(x.sm)}</p>` : ""}${x.src === "mafra" ? `<p class="note cred">레시피: 농림수산식품교육문화정보원 <a href="https://data.mafra.go.kr/" target="_blank" rel="noopener">농식품공공데이터</a> · 공공데이터</p>` : ""}
+          ${x.pc ? `<p class="note cred">레시피: 식품의약품안전처 <a href="https://www.foodsafetykorea.go.kr/" target="_blank" rel="noopener">식품안전나라</a> · 공공데이터<br>사진: ${esc(x.pc[1])} · ${esc(x.pc[2])} · <a href="https://commons.wikimedia.org/wiki/File:${encodeURIComponent(x.pc[0])}" target="_blank" rel="noopener">Wikimedia Commons</a></p>` : x.src === "mafra" ? "" : `<p class="note cred">레시피·사진: 식품의약품안전처 <a href="https://www.foodsafetykorea.go.kr/" target="_blank" rel="noopener">식품안전나라</a> · 공공데이터</p>`}
           ${sc.got.length ? `<span class="pill ok">내 재료 ${esc(sc.got.slice(0, 4).join(", "))}${sc.got.length > 4 ? " 외" : ""} 사용</span>` : ""}
         </div></div>
       ${kidAge() ? `<p class="agenote"><b>연령 확인 필요</b> 이 레시피는 연령 정보가 없어요. ${AGES[state.age][0]}에게 줄 때는 맵기·간·크기와 질식 위험 재료를 꼭 확인하세요.${extSpicy(x) ? " <b>매운 재료가 들어 있어요.</b>" : ""}${state.age === 0 ? " 이유식으로는 권하지 않아요." : ""}</p>` : ""}
       ${alBox(extAlItems(x))}
-      ${x.i.length ? "" : `<section class="block"><h3>재료</h3><p class="note">식품안전나라 원본에 재료 정보가 없어요. 아래 만드는 순서를 참고해 주세요.</p></section>`}
+      ${x.i.length ? "" : `<section class="block"><h3>재료</h3><p class="note">원본 데이터에 재료 정보가 없어요. 아래 만드는 순서를 참고해 주세요.</p></section>`}
       ${x.i.length ? `<section class="block"><h3>재료</h3><ul class="ing">${x.i.map(row).join("")}</ul>
         ${miss.length ? `<button type="button" class="ghost" data-shopall="${esc(miss.join(","))}" data-from="${esc(x.n)}">없는 재료 ${miss.length}개 장보기에 담기</button>` : ""}
         ${x.d ? `<details class="amtbox" open><summary>정확한 분량 보기</summary><p class="extamt">${esc(x.d)}</p></details>` : ""}</section>` : ""}
@@ -2011,7 +2077,8 @@ function viewExt(seq){
 }
 function viewRecipes(){
   steps(1); $bar.hidden = true;
-  const {ready, near} = ranked();
+  const rk = ranked(), nmOf = m => m.r ? m.r.name : m.name, inCat = m => !recCat || catOf(nmOf(m)) === recCat;
+  const ready = rk.ready.filter(inCat), near = rk.near.filter(inCat);
   if (randName && !ready.some(x => (x.r ? x.r.name : x.name) === randName)) randName = null;
   const mine = [...state.sel.filter(n => !SEASON.includes(n)), ...state.custom];
   const q = mine.slice(0,4).join(" ") + " 요리";
@@ -2020,6 +2087,7 @@ function viewRecipes(){
     <button type="button" class="back" data-go="ingredients">← 재료 다시 고르기</button>
     <h2 class="oneline">${ready.length ? `${state.age === 0 ? ageName() + "에 " : state.age < 4 ? AGES[state.age][0] + "에게 " : ""}지금 바로 만들 수 있는 요리 ${ready.length}가지` : "딱 맞는 요리는 아직 없어요"}</h2>
     <p class="lead">고른 재료: ${mine.length ? esc(mine.join(", ")) : "없음"}</p>
+    <div class="rcats" role="group" aria-label="요리 종류">${REC_CATS.map(([k, t]) => `<button type="button" data-reccat="${k}" aria-pressed="${recCat === k}">${t}</button>`).join("")}<button type="button" data-go="ramen" class="rc-ramen">🍜 라면</button></div>
     ${unused.length ? `<div class="custnote">${unused.slice(0, 3).map(c => `<p data-c="${esc(c)}"><b>'${esc(c)}'</b> 요리는 아직 앱 레시피에 없어요. <a href="${yt(c + " 요리")}" target="_blank" rel="noopener">유튜브에서 '${esc(c)} 요리' 찾아보기</a></p>`).join("")}</div>` : ""}
     ${ready.length ? `<div id="randBox" class="randbox"><button type="button" class="rbtn" data-rand="1">${randName ? "다시 돌리기" : "오늘 뭐 먹지? 골라 줘"}</button>${(() => { const m = randName && ready.find(x => (x.r ? x.r.name : x.name) === randName); return m ? `<p class="note">이 요리는 어때요?</p><div class="grid one">${card(m)}</div>` : ""; })()}</div>` : ""}
     <details class="agefold"><summary>누가 먹나요? <b>${esc(state.age === 0 ? ageName() : AGES[state.age][0])}</b> <span>바꾸기</span></summary>${agePicker()}</details>
@@ -2057,7 +2125,7 @@ window.addEventListener("resize", fitOne);
 /* 짧은 이름·제목은 글자를 조금 줄여서라도 한 줄로 (최소 크기까지 줄여도 안 되면 원래대로 줄바꿈) */
 const FIT = [["#view .tile-n", 10.5], ["#view .nut b", 11], ["#view .gh .gt", 12], ["#view .days button", 9], ["#view .card-b strong", 12.5], ["#view .titlerow h2", 19], ["#view .agew .age b", 10.5], ["#view .agew .age small", 8], ["#view > h2:not(.oneline)", 19], ["#view .yt-h", 12.5], ["#view .optrow button", 12.5]];
 // 한 줄에 있어야 하는 줄(버튼 묶음): 넘치면 통째로 조금씩 줄이고(최소 50%), 그래도 넘치면 원래처럼 줄바꿈
-const ROWS = ["#topnav", "#barIn", "#view .sortbtns", "#view .who > h3", "#view .alhead", "#steps", "#view .block > h3", "#view .gh", "#view .expnote", "#view .shopsel"];
+const ROWS = ["#topnav", "#barIn", "#view .sortbtns", "#view .who > h3", "#view .alhead", "#steps", "#view .block > h3", "#view .gh", "#view .expnote", "#view .shopsel", "#view .mtabs", "#view .wm"];
 // 휴대폰 글꼴 크기 설정(앱 WebView의 글자 확대)이 있으면 지정한 px보다 크게 그려진다. 그 배율을 재서 맞춘다
 const textZoom = () => { try { const p = document.createElement("span"); p.style.cssText = "position:absolute;visibility:hidden;font-size:100px"; document.body.appendChild(p); const v = parseFloat(getComputedStyle(p).fontSize) / 100; p.remove(); return v > 0.5 && v < 4 ? v : 1; } catch(e) { return 1; } };
 const overX = el => el.scrollWidth > el.clientWidth + 1 || [...el.querySelectorAll("*")].some(c => c.scrollWidth > c.clientWidth + (getComputedStyle(c).textOverflow === "ellipsis" ? 0 : 1) && c.getClientRects().length > 0);
@@ -2113,7 +2181,7 @@ function fitNav(){
   while (over() && fs > 9 && n++ < 20) { fs -= 0.5; bs.forEach(b => b.style.setProperty("font-size", fs + "px", "important")); }
 }
 // 검색칸 안내 글자가 칸보다 길면 잘리지 않게 짧은 문구로
-const PH = { addInput: ["재료 검색 (예: 계란, 삼겹살)", "재료 검색 (예: 계란)", "재료 검색"] };
+const PH = { addInput: ["재료 검색 (예: 계란 두부 대파)", "재료 검색 (예: 계란 두부)", "재료 검색 (예: 계란)", "재료 검색"] };
 function fitPh(){
   for (const [id, list] of Object.entries(PH)) { const el = document.getElementById(id); if (!el || !el.clientWidth || el.value) continue;
     // 글자를 잠깐 칸에 넣어 보고 넘치는지 직접 잰다 (검색칸 지우기 버튼 자리·글꼴 확대까지 그대로 반영)
@@ -2188,7 +2256,8 @@ function viewRecipe(id){
       <section class="block"><h3>이번 주 식단에 넣기</h3>
         <div class="days">${DAYS.map((d,i) => `<button type="button" aria-pressed="${inPlan[i]}" data-plan="${i}" data-pname="${r.name}">${d}</button>`).join("")}</div></section>
       <section class="block"><h3>영상으로 보기</h3>
-        ${YV[r.name] ? `<a class="yt" href="https://www.youtube.com/watch?v=${YV[r.name][0]}" target="_blank" rel="noopener"><span class="yt-thumb">${art(r.art, r.name)}<img alt="" loading="lazy" referrerpolicy="no-referrer" src="https://i.ytimg.com/vi/${YV[r.name][0]}/mqdefault.jpg" onerror="this.remove()"><i aria-hidden="true"></i></span><span class="yt-t"><b class="yt-h">${r.name} 만드는 영상 보기</b><small>${YV[r.name][1] ? esc(YV[r.name][1]) + " 영상 · " : ""}유튜브가 새 창으로 열려요</small></span></a>` : `<a class="yt" href="${yt(r.name + " 레시피")}" target="_blank" rel="noopener"><span class="yt-thumb">${art(r.art, r.name)}<i aria-hidden="true"></i></span><span class="yt-t"><b class="yt-h">${r.name} 만드는 영상 보기</b><small>유튜브 '${r.name} 레시피' 검색 결과가 새 창으로 열려요</small></span></a>`}</section>
+        ${YV[r.name] ? `<a class="yt" href="https://www.youtube.com/watch?v=${YV[r.name][0]}" target="_blank" rel="noopener"><span class="yt-thumb">${art(r.art, r.name)}<img alt="" loading="lazy" referrerpolicy="no-referrer" src="https://i.ytimg.com/vi/${YV[r.name][0]}/mqdefault.jpg" onerror="this.remove()"><i aria-hidden="true"></i></span><span class="yt-t"><b class="yt-h">${r.name} 만드는 영상 보기</b><small>${YV[r.name][1] ? esc(YV[r.name][1]) + " 영상 · " : ""}유튜브가 새 창으로 열려요</small></span></a>` : `<a class="yt" href="${yt(r.name + " 레시피")}" target="_blank" rel="noopener"><span class="yt-thumb">${art(r.art, r.name)}<i aria-hidden="true"></i></span><span class="yt-t"><b class="yt-h">${r.name} 만드는 영상 보기</b><small>유튜브 '${r.name} 레시피' 검색 결과가 새 창으로 열려요</small></span></a>`}
+        <div class="morerec"><p class="mrh">다른 방법도 궁금하면</p><a href="${yt(r.name + " 만들기")}" target="_blank" rel="noopener">유튜브에서 '${esc(r.name)}' 영상 더 보기 ›</a><a href="https://www.10000recipe.com/recipe/list.html?q=${encodeURIComponent(r.name)}" target="_blank" rel="noopener">만개의레시피에서 '${esc(r.name)}' 레시피 더 보기 ›</a></div></section>
       <section class="block"><h3>남은 재료 보관법</h3>
         <dl class="keep">${keepList.map(n => `<div><dt>${n}</dt><dd><b>${KEEP[n][0]}</b><br>${KEEP[n][1]}</dd></div>`).join("")}</dl>
         <p class="note">기간은 일반 가정 기준이에요. 냄새나 색이 이상하면 버리세요.</p></section>
@@ -2314,7 +2383,16 @@ function nutr(r){
   const o = Object.assign({}, acc, { kcal, prot, na: base[2], fat, carb, trans: 0, sat: acc.sat * ratio, sug: Math.min(acc.sug, carb * .6), fib: Math.min(acc.fib, carb * .3), grp });
   return nutCache[r.name] = o;
 }
-let mealTab = "all", resetAsk = false, randName = null;
+let mealTab = "all", resetAsk = false, randName = null, recCat = "";
+// 우리 레시피 종류 나누기 (이름으로 판단)
+const REC_CATS = [["", "전체"], ["soup", "국·찌개"], ["side", "반찬·요리"], ["rice", "밥·면"], ["snack", "간식"]];
+function catOf(n){
+  if (/맛탕|토스트|팬케이크|요거트볼|화채|찹쌀떡|호떡|떡꼬치|꿀차|퓨레|샌드위치|콘치즈|피자|샐러드|수프/.test(n)) return "snack";
+  if (/칼국수|국수/.test(n)) return "rice";
+  if (/찌개|국$|국밥|탕$|뭇국|미역국|육개장|수제비|떡국|만두국|만둣국/.test(n)) return "soup";
+  if (/밥|죽|미음|면|우동|파스타|올리오|김밥|라이스|떡볶이|라볶이|으깸/.test(n)) return "rice";
+  return "side";
+}
 /* ---------- 라면 탭 ---------- */
 const RROLE = {"계란": "egg", "치즈": "cheese", "대파": "aroma", "양파": "aroma", "마늘": "aroma", "생강": "aroma", "청양고추": "chili", "고춧가루": "chili", "콩나물": "sprout", "숙주": "sprout", "양배추": "leaf", "배추": "leaf", "상추": "leaf", "깻잎": "leaf", "시금치": "leaf", "부추": "leaf", "브로콜리": "leaf", "버섯": "mushroom", "무": "root", "감자": "root", "당근": "root", "애호박": "root", "고구마": "root", "가지": "root", "단호박": "root", "파프리카": "veg", "토마토": "veg", "옥수수": "corn", "오이": "cuke", "두부": "tofu", "순두부": "tofu", "떡볶이떡": "ricecake", "떡국떡": "ricecake", "만두": "dumpling", "새우": "shell", "오징어": "shell", "바지락": "shell", "어묵": "fishcake", "게맛살": "fishcake", "멸치": "fish", "황태": "fish", "고등어": "fish", "참치캔": "tuna", "돼지고기": "meat", "소고기": "meat", "닭고기": "meat", "스팸": "proc", "소시지": "proc", "베이컨": "proc", "김치": "kimchi", "깍두기": "kimchi", "우유": "dairy", "생크림": "dairy", "요거트": "dairy", "버터": "butter", "밥": "rice", "김": "gim", "미역": "seaweed", "참기름": "sesame", "통깨": "sesame", "들깨가루": "sesame", "식초": "vinegar", "설탕": "vinegar", "마요네즈": "mayo", "사과": "fruit", "바나나": "fruit", "레몬": "fruit", "카레가루": "curry", "어린잎채소": "leaf", "완두콩": "veg", "갈치": "fish", "동태": "fish", "검은깨": "sesame", "시래기": "leaf", "도라지": "root"};
 const RSTYLE = {
@@ -2626,7 +2704,7 @@ function viewSettings(){
       <div class="goalrow"><button type="button" data-goal="-100" aria-label="100 줄이기" ${state.goal <= 1000 ? "disabled" : ""}>−</button><b>${state.goal.toLocaleString()} kcal</b><button type="button" data-goal="100" aria-label="100 늘리기" ${state.goal >= 4000 ? "disabled" : ""}>＋</button></div>
       <p class="note">칼로리 계산기에서 목표 대비 얼마나 먹는지 보여줘요. 하루 나트륨 기준은 2,000mg이에요.</p></section>
     <section class="block" id="taste"><h3>내 입맛 맞춤 <small>추천에 바로 반영돼요</small></h3>
-      <p class="sub">싫어하는 재료 <small>이 재료가 주재료인 요리는 빼고, 식품안전나라 레시피는 들어간 요리를 빼요</small></p>
+      <p class="sub">싫어하는 재료 <small>이 재료가 주재료인 요리는 빼고, 공공데이터 레시피는 들어간 요리를 빼요</small></p>
       <div class="dislikes">${state.dislike.length ? state.dislike.map(n => `<button type="button" class="dchip" data-undislike="${esc(n)}" aria-label="${esc(n)} 빼기">${esc(n)} <span aria-hidden="true">×</span></button>`).join("") : `<span class="note">아직 없어요.</span>`}</div>
       <form class="addform" id="dislikeForm" autocomplete="off"><input id="dislikeInput" maxlength="12" autocomplete="off" placeholder="예: 오이, 가지" aria-label="싫어하는 재료"><button type="submit">추가</button></form>
       <div class="dsug" id="dislikeSug" aria-live="polite"></div>
@@ -2666,7 +2744,7 @@ function viewMeal(){
     return `<li class="nrow${d[3] ? " nsub" : ""}"><span>${d[0]}</span><b>${txt}${d[2] === "kcal" ? " kcal" : d[2]}</b></li>`; };
   $view.innerHTML = `
     <button type="button" class="back" data-go="recipes">← 추천 요리로 돌아가기</button>
-    <h2>칼로리 계산기</h2>
+    <h2>칼로리 계산기</h2>${mineTabs("meal")}
     <p class="lead">먹을 요리를 담으면 칼로리와 영양소를 합쳐서 보여줘요. 한 끼 식단을 미리 확인해 보세요.</p>
     <section class="block mealtot" aria-live="polite"><span>${esc(label)}</span><b>${Math.round(total.kcal || 0).toLocaleString()}kcal</b></section>
     ${on.length ? (() => { const kp = total.kcal / state.goal, np = total.na / 2000, left = Math.round(state.goal - total.kcal);
@@ -2696,7 +2774,7 @@ const KL_LINKS = {};
 const klUrl = n => KL_LINKS[n] || `https://www.kurly.com/search?sword=${encodeURIComponent(n)}`;
 const klHas = () => Object.keys(KL_LINKS).length > 0;
 /* 장보기 '차례로 담기': 체크한 재료(없으면 전체)를 쇼핑몰에서 하나씩 연다 */
-let shopQ = null;   // {site:"cp"|"kl", list:[재료], i:다음 순번}
+let shopQ = null, shopBuyOpen = false, shopRow = "";   // {site:"cp"|"kl", list:[재료], i:다음 순번}
 const SITE = { cp: ["쿠팡", n => cpUrl(n), n => !!CP_LINKS[n]], kl: ["컬리", n => klUrl(n), n => !!KL_LINKS[n]] };
 const qLink = (site, n, cls, attr, label) => `<a class="${cls}" href="${esc(SITE[site][1](n))}" target="_blank" rel="noopener noreferrer${SITE[site][2](n) ? " sponsored" : ""}" ${attr}>${label}</a>`;
 function shopQueueBox(items){
@@ -2711,7 +2789,8 @@ function shopQueueBox(items){
            <div class="qact">${i ? qLink(site, list[i - 1], "textbtn", `data-qagain="1"`, `← ${esc(list[i - 1])} 다시 열기`) : "<span></span>"}<button type="button" class="textbtn" data-qskip>건너뛰기</button><button type="button" class="textbtn" data-qstop>그만하기</button></div>`}</div>`;
   }
   const chk = items.filter(x => x.b), tgt = chk.length ? chk : items, lab = (chk.length ? "체크한 " : "전체 ") + tgt.length + "개";
-  return `<div class="qbox start"><p class="qhint">${chk.length ? "체크한 재료를" : "전체 재료를"} 하나씩 차례로 열어요.</p>
+  if (!shopBuyOpen) return `<button type="button" class="ghost wide buyopen" data-shopbuy="1"><span aria-hidden="true">🛒</span> ${chk.length ? "체크한 재료" : "전체 재료"} 온라인으로 사기 <span aria-hidden="true">›</span></button>`;
+  return `<div class="qbox start"><div class="qtop"><p class="qhint">${chk.length ? "체크한 재료를" : "전체 재료를"} 하나씩 차례로 열어요.</p><button type="button" class="textbtn" data-shopbuy="0">접기</button></div>
     <div class="qstart">${["cp", "kl"].map(s => qLink(s, tgt[0].n, "qbtn s-" + s, `data-qstart="${s}" data-qlist="${esc(tgt.map(x => x.n).join("\n"))}" aria-label="${lab} ${SITE[s][0]}에서 차례로 담기"`, `<b>${SITE[s][0]}에서 차례로 담기</b><small>${lab}</small>`)).join("")}</div></div>`;
 }
 function viewShop(){
@@ -2720,11 +2799,16 @@ function viewShop(){
   $view.innerHTML = `
     <h2>장보기 목록</h2>
     <p class="lead">${items.length ? "재료를 체크해 쇼핑몰에서 차례로 담거나, 산 재료를 체크해 냉장고에 넣어 주세요." : "레시피의 '+ 담기'를 누르면 여기에 모여요."}</p>
-    ${items.length ? `<section class="block">${shopQueueBox(items)}<div class="shopsel"><small class="cnt">${items.filter(x=>x.b).length}/${items.length}<span class="lg"> 체크</span></small><span class="gbtns"><button type="button" class="gclr" data-shopsel="1" aria-label="장보기 재료 전체 선택" ${items.every(x=>x.b)?"disabled":""}>전체 선택</button><button type="button" class="gclr" data-shopsel="0" aria-label="장보기 재료 전체 해제" ${items.some(x=>x.b)?"":"disabled"}>전체 해제</button><button type="button" class="gclr" data-shopclear aria-label="체크한 재료 지우기" ${items.some(x=>x.b)?"":"disabled"}>선택 지우기</button></span></div><ul class="ing shop-l">${items.map((x,i) => `<li class="row"><label class="chk"><input type="checkbox" id="sh${i}" data-bought="${i}" ${x.b?"checked":""}><span></span></label>${icon(x.n)}<label for="sh${i}" class="row-n">${esc(x.n)}<small>${esc(x.from)}</small></label><span class="buy"><a class="cp" href="${esc(cpUrl(x.n))}" target="_blank" rel="noopener noreferrer${CP_LINKS[x.n]?" sponsored":""}" aria-label="${esc(x.n)} 쿠팡에서 보기">쿠팡</a><a class="cp kl" href="${esc(klUrl(x.n))}" target="_blank" rel="noopener noreferrer${KL_LINKS[x.n]?" sponsored":""}" aria-label="${esc(x.n)} 컬리에서 보기">컬리</a></span><button type="button" class="row-s shop on" data-unshop="${esc(x.n)}" aria-label="${esc(x.n)} 빼기">빼기</button></li>`).join("")}</ul>
+    ${items.length ? `<section class="block">${shopQueueBox(items)}<div class="shopsel"><small class="cnt">${items.filter(x=>x.b).length}/${items.length}<span class="lg"> 체크</span></small><span class="gbtns"><button type="button" class="gclr" data-shopsel="1" aria-label="장보기 재료 전체 선택" ${items.every(x=>x.b)?"disabled":""}>전체 선택</button><button type="button" class="gclr" data-shopsel="0" aria-label="장보기 재료 전체 해제" ${items.some(x=>x.b)?"":"disabled"}>전체 해제</button><button type="button" class="gclr" data-shopclear aria-label="체크한 재료 지우기" ${items.some(x=>x.b)?"":"disabled"}>선택 지우기</button></span></div><ul class="ing shop-l">${items.map((x,i) => `<li class="row"><label class="chk"><input type="checkbox" id="sh${i}" data-bought="${i}" ${x.b?"checked":""}><span></span></label>${icon(x.n)}<label for="sh${i}" class="row-n">${esc(x.n)}<small>${esc(x.from)}</small></label><button type="button" class="buylink" data-buyrow="${esc(x.n)}" aria-expanded="${shopRow === x.n}" aria-label="${esc(x.n)} 구매처 보기">구매처 ${shopRow === x.n ? "▴" : "›"}</button><button type="button" class="row-s shop on" data-unshop="${esc(x.n)}" aria-label="${esc(x.n)} 빼기">빼기</button></li>${shopRow === x.n ? `<li class="buyx"><a href="${esc(cpUrl(x.n))}" target="_blank" rel="noopener noreferrer${CP_LINKS[x.n]?" sponsored":""}" aria-label="${esc(x.n)} 쿠팡에서 보기">쿠팡에서 보기 ›</a><a href="${esc(klUrl(x.n))}" target="_blank" rel="noopener noreferrer${KL_LINKS[x.n]?" sponsored":""}" aria-label="${esc(x.n)} 컬리에서 보기">컬리에서 보기 ›</a></li>` : ""}`).join("")}</ul>
       ${cpHas() ? `<p class="cpnote">쿠팡 버튼은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>` : ""}${klHas() ? `<p class="cpnote">컬리 버튼은 컬리 큐레이터 활동의 일환으로, 구매 시 일정액의 리워드를 제공받습니다.</p>` : ""}
       <button type="button" class="ghost wide sendbtn" data-shopshare><span aria-hidden="true">💬</span> 목록 보내기 <small>카톡·문자로</small></button>
       <p class="note" id="shopMsg" aria-live="polite"></p>
       <button type="button" class="cta wide" data-stock ${items.some(x=>x.b)?"":"disabled"}>산 재료 ${items.filter(x=>x.b).length}개 냉장고에 넣기</button></section>` : `<div class="empty">아직 담은 재료가 없어요. <a href="#recipes">추천 요리 보러 가기</a></div>`}`;
+}
+// 내 요리 묶음: 내 요리 · 식단 · 칼로리 · 라면을 작은 탭으로 오간다
+function mineTabs(cur){
+  const n = state.plan.flat().length, m = state.meal.filter(x => x.on).length;
+  return `<div class="mtabs" role="tablist" aria-label="내 요리 메뉴">${[["mine","즐겨찾기",0],["plan","식단",n],["meal","칼로리",m]].map(([h,t,c]) => `<button type="button" role="tab" data-go="${h}" aria-selected="${cur === h}">${t}${c ? `<b class="n2">${c}</b>` : ""}</button>`).join("")}</div>`;
 }
 function viewMine(){
   steps(-1); $bar.hidden = true;
@@ -2740,7 +2824,7 @@ function viewMine(){
   const made = Object.entries(state.log).filter(([,l]) => l.length).sort((a,b) => b[1][b[1].length-1].localeCompare(a[1][a[1].length-1]));
   const memos = Object.entries(state.memo);
   $view.innerHTML = `
-    <h2>내 요리</h2>
+    <h2>내 요리</h2>${mineTabs("mine")}
     <div class="sec"><h3>즐겨찾기</h3><span class="meta">${nFav}가지</span></div>
     ${nFav ? `<div class="grid">${favs.map(card).join("")}${xfavs.map(extCard).join("")}</div>` : `<div class="empty">레시피에서 ♡ 즐겨찾기를 누르면 여기에 모여요.</div>`}
     ${needExt && !EXT ? `<p class="note">저장한 레시피를 불러오는 중…</p>` : ""}
@@ -2756,7 +2840,7 @@ function viewPlan(){
   const need = [...new Set(names.flatMap(n => { const r = RECIPES.find(x => x.name === n); return r ? [...r.main, ...r.opt, ...r.sea] : []; }))].filter(n => !has(n) && !inShop(n));
   const empty = state.plan.filter(d => !d.length).length;
   $view.innerHTML = `
-    <h2>이번 주 식단</h2>
+    <h2>이번 주 식단</h2>${mineTabs("plan")}
     <p class="lead">레시피에서 요일을 눌러 넣거나, 빈 날을 추천으로 채워 보세요.</p>
     <div class="planact">
       <button type="button" class="ghost" data-planfill ${empty ? "" : "disabled"}>빈 날 ${empty}일 추천으로 채우기</button>
@@ -2797,7 +2881,8 @@ function renderCook(){
   const f = o.querySelector('[data-cookmove="1"], [data-cookdone]'); if (f) f.focus({preventScroll:true});
 }
 function cookMove(d){ if (!COOK) return; COOK.i = Math.max(0, Math.min(COOK.r.steps.length - 1, COOK.i + d)); renderCook(); }
-document.addEventListener("keydown", e => { if (e.key === "Escape" && whoOpen) { setWho(false); return; } });
+document.addEventListener("keydown", e => { if (e.key === "Escape" && whoPop) { closeWhoPop(); return; } if (e.key === "Escape" && whoOpen) { setWho(false); return; } });
+document.addEventListener("click", e => { if (whoPop && e.target && e.target.id === "whoPop") closeWhoPop(); });
 document.addEventListener("keydown", e => { if (!COOK) return; if (e.key === "ArrowRight") cookMove(1); else if (e.key === "ArrowLeft") cookMove(-1); else if (e.key === "Escape") closeCook(); });
 let memoT = null;
 // 싫어하는 재료 추천: 폰 기본 목록(datalist)은 화면을 가리고 겹쳐 보여서, 입력칸 아래에 직접 보여 준다
@@ -2812,7 +2897,7 @@ function dislikeSug(q){
 document.addEventListener("input", e => {
   if (e.target.id === "dislikeInput") { dislikeSug(e.target.value); return; }
   if (e.target.id === "expQ") { expFilter(e.target.value); return; }
-  if (e.target.id === "addInput") filterTiles(e.target.value);
+  if (e.target.id === "addInput") { const many = multiPreview(e.target.value); filterTiles(many ? "" : e.target.value); }
   if (e.target.dataset && e.target.dataset.rmemo) {
     const n = e.target.dataset.rmemo, v = e.target.value; clearTimeout(memoT);
     memoT = setTimeout(() => { if (v.trim()) state.rmemo[n] = v; else delete state.rmemo[n]; save(); const m = document.getElementById("rmemoSaved"); if (m) m.textContent = v.trim() ? "메모를 저장했어요." : "메모를 지웠어요."; }, 400);
@@ -2850,12 +2935,12 @@ function shareText(r){
 }
 function currentRecipe(){ const h = location.hash.replace("#", ""); return h.startsWith("recipe-") ? RECIPES.find(x => x.id === +h.slice(7)) : null; }
 function extShareText(x){
-  const L = [x.n, "식품안전나라 레시피" + (x.t ? " · " + x.t : ""), "", "[재료]"];
+  const L = [x.n, "공공데이터 레시피" + (x.t ? " · " + x.t : ""), "", "[재료]"];
   if (x.d) L.push(x.d); else x.i.forEach(n => L.push("- " + n));
   L.push("", "[만드는 순서]"); x.m.forEach((s, i) => L.push((i + 1) + ". " + s));
   const memo = (state.memo["ext:" + x.s] || "").trim();
   if (memo) L.push("", "[내 메모]", memo);
-  L.push("", "레시피 출처: 식품의약품안전처 식품안전나라", "- 냉장고 털기 앱");
+  L.push("", "레시피 출처: " + (x.src === "mafra" ? "농림수산식품교육문화정보원 농식품공공데이터" : "식품의약품안전처 식품안전나라"), "- 냉장고 털기 앱");
   return L.join("\n");
 }
 function currentShare(){
@@ -2967,7 +3052,7 @@ function restoreList(){
 }
 window.addEventListener("hashchange", () => {
   const from = lastHash.replace("#", ""), to = location.hash.replace("#", "");
-  whoOpen = false;   // 다른 화면으로 가면 설정 창은 닫는다
+  whoOpen = false; whoEdit = false; whoPop = "";   // 다른 화면으로 가면 설정 창은 닫는다
   if (/^(recipe|ext)-/.test(to) && !/^(recipe|ext)-/.test(from)) fromList = from === "mine" ? "mine" : "recipes";
   if (from === "recipes" || from === "mine") listY[from] = window.scrollY;
   backTo = (to === "recipes" || to === "mine") && /^(recipe|ext)-/.test(from) && listY[to] != null ? { go: from, y: listY[to] } : null;
@@ -3019,6 +3104,12 @@ try {
 document.addEventListener("click", e => {
   const b = e.target.closest("button, .sheet-bg"); if (!b) return;
   if (b.dataset.whoopen){ setWho(true); return; }
+  if (b.hasAttribute("data-whoedit")){ const k = b.dataset.whoedit; if (state.whoSet && (k === "age" || k === "al")) { whoPop = k; const y = window.scrollY; route(); window.scrollTo(0, y); const f = document.querySelector('#whoPop [aria-checked="true"], #whoPop button'); if (f) f.focus({preventScroll: true}); return; } whoEdit = true; route(); return; }
+  if (b.dataset.whopop !== undefined){ closeWhoPop(); return; }
+  if (b.dataset.shopbuy !== undefined){ shopBuyOpen = b.dataset.shopbuy === "1"; viewShop(); return; }
+  if (b.dataset.buyrow !== undefined){ shopRow = shopRow === b.dataset.buyrow ? "" : b.dataset.buyrow; viewShop(); return; }
+  if (b.hasAttribute("data-multiadd")){ multiAdd(); return; }
+  if (b.hasAttribute("data-whodone")){ state.whoSet = true; whoEdit = false; save(); route(); window.scrollTo(0, 0); return; }
   if (b.dataset.whoclose){ setWho(false); return; }
   if (b.tagName !== "BUTTON") return;
   if (b.dataset.itab !== undefined){
@@ -3029,6 +3120,7 @@ document.addEventListener("click", e => {
   }
   if (b.dataset.dsug){ const i = document.getElementById("dislikeInput"), f = document.getElementById("dislikeForm"); if (i && f) { i.value = b.dataset.dsug; f.requestSubmit ? f.requestSubmit() : f.dispatchEvent(new Event("submit", {cancelable: true, bubbles: true})); } return; }
   if (b.dataset.rectab !== undefined){ recTab = b.dataset.rectab; showRecTab(); return; }
+  if (b.dataset.reccat !== undefined){ recCat = b.dataset.reccat; recTab = ""; viewRecipes(); return; }
   if (b.dataset.expadd){ const n = b.dataset.expadd, d = +b.dataset.days || 0; state.exp[n] = addDays(state.exp[n] || todayStr(), d); /* 날짜가 있으면 거기에 더하고(누를 때마다 늘어남), 없으면 오늘부터 */ save(); updExpRow(n); return; }
   if (b.dataset.expclr){ delete state.exp[b.dataset.expclr]; save(); updExpRow(b.dataset.expclr); return; }
   if (b.dataset.expok !== undefined){ expDecide(b.dataset.expok === "1"); return; }
@@ -3163,7 +3255,7 @@ document.addEventListener("click", e => {
     document.querySelectorAll('.tile[data-ing]').forEach(t => t.setAttribute("aria-pressed", state.sel.includes(t.dataset.ing)));
     updateCounts(); bar();
   } else if (b.dataset.age !== undefined){
-    state.age = +b.dataset.age; save(); route();
+    state.age = +b.dataset.age; save(); { const y = window.scrollY; route(); if (whoPop) { window.scrollTo(0, y); const f = document.querySelector(`#whoPop [data-age="${state.age}"]`); if (f) f.focus({preventScroll: true}); } }
   } else if (b.dataset.bst !== undefined){
     state.bst = +b.dataset.bst; save(); const y = window.scrollY; route(); window.scrollTo(0, y); const nb = document.querySelector(`[data-bst="${state.bst}"]`); if (nb) nb.focus({preventScroll: true});
   } else if (b.dataset.rm){
@@ -3214,6 +3306,7 @@ document.addEventListener("submit", e => {
   }
   if (e.target.id !== "addForm") return;
   e.preventDefault();
+  if (parseMulti(document.getElementById("addInput").value).length >= 2) { multiAdd(); return; }
   const v = document.getElementById("addInput").value.trim().replace(/\s+/g,"");
   let msg = "";
   if (!v) msg = "재료 이름을 써 주세요.";
