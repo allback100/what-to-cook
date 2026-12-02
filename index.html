@@ -292,6 +292,7 @@ body.cooking .timers{z-index:40;bottom:110px}
 .clearbtn{border:1.5px solid var(--line);background:var(--soft);border-radius:12px;padding:10px 10px;color:var(--ink);font-weight:700;font-size:12.5px;line-height:1.25;white-space:nowrap;flex:none}
 .gclr{margin-left:auto;flex:none;border:1px solid var(--line);background:var(--soft);border-radius:999px;padding:3px 9px;font-size:11.5px;font-weight:700;color:var(--ink);white-space:nowrap}
 .gclr:disabled{opacity:.4}
+.shopsel{display:flex;align-items:center;gap:8px;margin:0 0 6px}.shopsel .cnt{white-space:nowrap}
 .gclr{min-height:28px;display:inline-flex;align-items:center}
 .gbtns{margin-left:auto;display:flex;flex-wrap:wrap;justify-content:flex-end;gap:4px 6px;max-width:100%}.gbtns .gclr{margin-left:0}
 .sortbar{display:flex;align-items:center;flex-wrap:wrap;gap:6px 10px;margin:4px 0 6px}
@@ -2054,7 +2055,7 @@ window.addEventListener("resize", fitOne);
 /* 짧은 이름·제목은 글자를 조금 줄여서라도 한 줄로 (최소 크기까지 줄여도 안 되면 원래대로 줄바꿈) */
 const FIT = [["#view .tile-n", 10.5], ["#view .nut b", 11], ["#view .gh .gt", 12], ["#view .days button", 9], ["#view .card-b strong", 12.5], ["#view .titlerow h2", 19], ["#view .agew .age b", 10.5], ["#view .agew .age small", 8], ["#view > h2:not(.oneline)", 19], ["#view .yt-h", 12.5], ["#view .optrow button", 12.5]];
 // 한 줄에 있어야 하는 줄(버튼 묶음): 넘치면 통째로 조금씩 줄이고(최소 50%), 그래도 넘치면 원래처럼 줄바꿈
-const ROWS = ["#topnav", "#barIn", "#view .sortbtns", "#view .who > h3", "#view .alhead", "#steps", "#view .block > h3", "#view .gh", "#view .expnote"];
+const ROWS = ["#topnav", "#barIn", "#view .sortbtns", "#view .who > h3", "#view .alhead", "#steps", "#view .block > h3", "#view .gh", "#view .expnote", "#view .shopsel"];
 // 휴대폰 글꼴 크기 설정(앱 WebView의 글자 확대)이 있으면 지정한 px보다 크게 그려진다. 그 배율을 재서 맞춘다
 const textZoom = () => { try { const p = document.createElement("span"); p.style.cssText = "position:absolute;visibility:hidden;font-size:100px"; document.body.appendChild(p); const v = parseFloat(getComputedStyle(p).fontSize) / 100; p.remove(); return v > 0.5 && v < 4 ? v : 1; } catch(e) { return 1; } };
 const overX = el => el.scrollWidth > el.clientWidth + 1 || [...el.querySelectorAll("*")].some(c => c.scrollWidth > c.clientWidth + (getComputedStyle(c).textOverflow === "ellipsis" ? 0 : 1) && c.getClientRects().length > 0);
@@ -2717,12 +2718,11 @@ function viewShop(){
   $view.innerHTML = `
     <h2>장보기 목록</h2>
     <p class="lead">${items.length ? "재료를 체크해 쇼핑몰에서 차례로 담거나, 산 재료를 체크해 냉장고에 넣어 주세요." : "레시피의 '+ 담기'를 누르면 여기에 모여요."}</p>
-    ${items.length ? `<section class="block">${shopQueueBox(items)}<ul class="ing shop-l">${items.map((x,i) => `<li class="row"><label class="chk"><input type="checkbox" id="sh${i}" data-bought="${i}" ${x.b?"checked":""}><span></span></label>${icon(x.n)}<label for="sh${i}" class="row-n">${esc(x.n)}<small>${esc(x.from)}</small></label><span class="buy"><a class="cp" href="${esc(cpUrl(x.n))}" target="_blank" rel="noopener noreferrer${CP_LINKS[x.n]?" sponsored":""}" aria-label="${esc(x.n)} 쿠팡에서 보기">쿠팡</a><a class="cp kl" href="${esc(klUrl(x.n))}" target="_blank" rel="noopener noreferrer${KL_LINKS[x.n]?" sponsored":""}" aria-label="${esc(x.n)} 컬리에서 보기">컬리</a></span><button type="button" class="row-s shop on" data-unshop="${esc(x.n)}" aria-label="${esc(x.n)} 빼기">빼기</button></li>`).join("")}</ul>
+    ${items.length ? `<section class="block">${shopQueueBox(items)}<div class="shopsel"><small class="cnt">${items.filter(x=>x.b).length}/${items.length}<span class="lg"> 체크</span></small><span class="gbtns"><button type="button" class="gclr" data-shopsel="1" aria-label="장보기 재료 전체 선택" ${items.every(x=>x.b)?"disabled":""}>전체 선택</button><button type="button" class="gclr" data-shopsel="0" aria-label="장보기 재료 전체 해제" ${items.some(x=>x.b)?"":"disabled"}>전체 해제</button><button type="button" class="gclr" data-shopclear aria-label="체크한 재료 지우기" ${items.some(x=>x.b)?"":"disabled"}>선택 지우기</button></span></div><ul class="ing shop-l">${items.map((x,i) => `<li class="row"><label class="chk"><input type="checkbox" id="sh${i}" data-bought="${i}" ${x.b?"checked":""}><span></span></label>${icon(x.n)}<label for="sh${i}" class="row-n">${esc(x.n)}<small>${esc(x.from)}</small></label><span class="buy"><a class="cp" href="${esc(cpUrl(x.n))}" target="_blank" rel="noopener noreferrer${CP_LINKS[x.n]?" sponsored":""}" aria-label="${esc(x.n)} 쿠팡에서 보기">쿠팡</a><a class="cp kl" href="${esc(klUrl(x.n))}" target="_blank" rel="noopener noreferrer${KL_LINKS[x.n]?" sponsored":""}" aria-label="${esc(x.n)} 컬리에서 보기">컬리</a></span><button type="button" class="row-s shop on" data-unshop="${esc(x.n)}" aria-label="${esc(x.n)} 빼기">빼기</button></li>`).join("")}</ul>
       ${cpHas() ? `<p class="cpnote">쿠팡 버튼은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>` : ""}${klHas() ? `<p class="cpnote">컬리 버튼은 컬리 큐레이터 활동의 일환으로, 구매 시 일정액의 리워드를 제공받습니다.</p>` : ""}
       <button type="button" class="ghost wide sendbtn" data-shopshare><span aria-hidden="true">💬</span> 목록 보내기 <small>카톡·문자로</small></button>
       <p class="note" id="shopMsg" aria-live="polite"></p>
-      <button type="button" class="cta wide" data-stock ${items.some(x=>x.b)?"":"disabled"}>산 재료 ${items.filter(x=>x.b).length}개 냉장고에 넣기</button>
-      <button type="button" class="textbtn" data-shopclear>목록 비우기</button></section>` : `<div class="empty">아직 담은 재료가 없어요. <a href="#recipes">추천 요리 보러 가기</a></div>`}`;
+      <button type="button" class="cta wide" data-stock ${items.some(x=>x.b)?"":"disabled"}>산 재료 ${items.filter(x=>x.b).length}개 냉장고에 넣기</button></section>` : `<div class="empty">아직 담은 재료가 없어요. <a href="#recipes">추천 요리 보러 가기</a></div>`}`;
 }
 function viewMine(){
   steps(-1); $bar.hidden = true;
@@ -3124,8 +3124,10 @@ document.addEventListener("click", e => {
     shareShop();
   } else if (b.hasAttribute("data-copymail")){
     copyPlain(FB_MAIL).then(ok => { const m = document.getElementById("fbMsg"); if (m) m.textContent = ok ? "메일 주소를 복사했어요." : "복사가 막혀 있어요. 주소를 길게 눌러 복사해 주세요."; });
+  } else if (b.dataset.shopsel !== undefined){
+    const on = b.dataset.shopsel === "1"; state.shop.forEach(x => { x.b = on; }); save(); viewShop();
   } else if (b.hasAttribute("data-shopclear")){
-    state.shop = []; save(); route();
+    state.shop = state.shop.filter(x => !x.b); save(); route();
   } else if (b.dataset.rfav){
     const n = b.dataset.rfav; state.rfav = state.rfav.includes(n) ? state.rfav.filter(x => x !== n) : [...state.rfav, n]; save(); route();
   } else if (b.dataset.fav){
