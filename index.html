@@ -68,6 +68,7 @@ h3 small{font-weight:500;color:var(--muted);font-size:13px}
 .addform{display:flex;gap:8px;margin-bottom:8px}
 .addform input{flex:1;min-width:0;height:48px;border:2px solid var(--ink);border-radius:12px;background:var(--surface);padding:0 14px}
 .addform input::placeholder{color:var(--muted)}
+.addform .micbtn{width:48px;padding:0;display:flex;align-items:center;justify-content:center;background:var(--surface);color:var(--ink)}.addform .micbtn svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}.addform .micbtn.on{background:var(--accent);border-color:var(--accent);color:#fff;animation:micp 1.2s ease-in-out infinite}@keyframes micp{50%{box-shadow:0 0 0 6px rgba(228,87,46,.25)}}@media (prefers-reduced-motion:reduce){.addform .micbtn.on{animation:none}}
 .addform button{height:48px;padding:0 18px;border:2px solid var(--ink);border-radius:12px;background:var(--ink);color:var(--bg);font-weight:800;white-space:nowrap}
 .hint{font-size:13px;color:var(--muted);margin:0 0 18px;min-height:20px}
 .group{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:14px;margin-bottom:12px;display:flex;flex-direction:column;gap:12px}
@@ -1752,6 +1753,46 @@ function multiPreview(v){
   box.innerHTML = `<p class="mh">${list.length}개를 찾았어요${add.length < list.length ? ` <small>(${list.length - add.length}개는 이미 담겨 있어요)</small>` : ""}</p><div class="mchips">${list.map(x => `<span class="mchip${x.known ? "" : " new"}">${x.known ? "✓" : "+"} ${esc(x.n)}</span>`).join("")}</div>${list.some(x => !x.known) ? `<p class="mnote">+ 표시는 목록에 없어서 '직접 추가한 재료'로 들어가요.</p>` : ""}<button type="button" class="cta wide" data-multiadd ${add.length ? "" : "disabled"}>${add.length ? `${add.length}개 모두 담기` : "모두 담겨 있어요"}</button>`;
   return true;
 }
+/* 마이크로 재료 말하기: 새 앱은 안드로이드 음성 인식, 폰 브라우저는 웹 음성 인식, 둘 다 없으면 키보드 마이크 안내 */
+let micOn = false, webRec = null;
+const isWebView = /; wv\)/.test(navigator.userAgent || "");
+function micUI(on, msg){
+  micOn = on;
+  const b = document.querySelector("[data-mic]"); if (b) { b.setAttribute("aria-pressed", String(on)); b.classList.toggle("on", on); b.setAttribute("aria-label", on ? "듣기 멈추기" : "말로 재료 입력"); }
+  const h = document.getElementById("hint"); if (h && msg !== undefined) h.textContent = msg;
+}
+function micText(t, fin){
+  const inp = document.getElementById("addInput"); if (!inp) return;
+  inp.value = String(t || "").replace(/[.?!]+$/g, "").slice(0, 80);
+  const many = multiPreview(inp.value); filterTiles(inp.value);
+  if (fin) micUI(false, many ? "들은 재료를 확인하고 '모두 담기'를 눌러 주세요." : inp.value ? `'${inp.value}'(으)로 찾았어요. 맞으면 재료를 누르거나 '추가'를 눌러 주세요.` : "잘 못 들었어요. 다시 눌러 말해 주세요.");
+}
+const MIC_ERR = { "not-allowed": "마이크 권한이 꺼져 있어요. 휴대폰 설정에서 마이크를 허용해 주세요.", "no-speech": "아무 말도 들리지 않았어요. 다시 눌러 말해 주세요.", "network": "인터넷 연결을 확인해 주세요." };
+window.__appSpeech = d => {
+  if (!d || typeof d !== "object") return;
+  if (d.state === "listening") micUI(true, "듣는 중… 재료를 말해 주세요. (예: 계란 두부 대파)");
+  else if (d.state === "partial") micText(d.text, false);
+  else if (d.state === "final") micText(d.text, true);
+  else if (d.state === "error") micUI(false, MIC_ERR[d.error] || "음성 인식을 쓸 수 없어요. 키보드의 🎤 마이크로 말해 주세요.");
+  else if (d.state === "end" && micOn) micUI(false);
+};
+function micStart(){
+  if (micOn) { if (window.__APP_CAN_SPEECH) toApp({ type: "speech:stop" }); else if (webRec) try { webRec.stop(); } catch(e){} micUI(false, ""); return; }
+  if (window.__APP_CAN_SPEECH && toApp({ type: "speech:start" })) { micUI(true, "마이크를 켜는 중…"); return; }
+  const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  if (SR && !isWebView) {
+    try {
+      webRec = new SR(); webRec.lang = "ko-KR"; webRec.interimResults = true; webRec.maxAlternatives = 1;
+      webRec.onstart = () => window.__appSpeech({ state: "listening" });
+      webRec.onresult = e => { const r = e.results[e.results.length - 1]; window.__appSpeech({ state: r.isFinal ? "final" : "partial", text: r[0].transcript }); };
+      webRec.onerror = e => window.__appSpeech({ state: "error", error: e.error });
+      webRec.onend = () => window.__appSpeech({ state: "end" });
+      webRec.start(); return;
+    } catch(e){}
+  }
+  const inp = document.getElementById("addInput"); if (inp) inp.focus();
+  micUI(false, "휴대폰 키보드의 🎤 마이크 버튼을 눌러 \"계란 두부 대파\"처럼 말해 주세요. (앱을 새로 업데이트하면 이 버튼으로 바로 말할 수 있어요)");
+}
 function multiAdd(){
   const inp = document.getElementById("addInput"); if (!inp) return;
   const list = parseMulti(inp.value); let k = 0;
@@ -1811,11 +1852,12 @@ function viewIngredients(){
 
     <form class="addform" id="addForm" autocomplete="off" role="search">
       <input id="addInput" type="search" maxlength="80" placeholder="재료 검색 (예: 계란 두부 대파)" aria-label="재료 검색 또는 직접 추가">
+      <button type="button" class="micbtn" data-mic aria-label="말로 재료 입력" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button>
       <button type="submit">추가</button>
     </form>
     <div class="multi" id="multiBox" aria-live="polite" hidden></div>
     <p class="hint" id="hint" aria-live="polite">찾는 재료가 목록에 없으면 '추가'를 누르세요.</p>
-    <p class="mictip"><span aria-hidden="true">🎤</span> 여러 개를 띄어 쓰거나, 키보드 마이크로 "계란 두부 대파"처럼 말하면 한 번에 담겨요.</p>
+    <p class="mictip"><span aria-hidden="true">🎤</span> 마이크를 누르고 "계란 두부 대파"처럼 말하거나, 띄어 쓰면 한 번에 담겨요.</p>
     ${state.isort && state.iflat ? "" : `<div class="itabs" id="itabs" role="tablist" aria-label="재료 분류">${[["fav", "자주 쓰는"], ...GROUPS.map(([g], gi) => [String(gi), ITAB_N[g] || g])].map(([k, t]) => `<button type="button" role="tab" data-itab="${k}" aria-selected="${ingTab === k}">${t}<span class="tc">${gItems(k).filter(x => state.sel.includes(x)).length || ""}</span></button>`).join("")}</div>`}
     ${sortBar()}
     ${state.custom.length ? `<section class="group"><h3>직접 추가한 재료 <small>누르면 빠져요</small></h3><div class="tiles">${customChips}</div></section>` : ""}
@@ -3123,6 +3165,7 @@ document.addEventListener("click", e => {
   if (b.dataset.whopop !== undefined){ closeWhoPop(); return; }
   if (b.dataset.shopbuy !== undefined){ shopBuyOpen = b.dataset.shopbuy === "1"; viewShop(); return; }
   if (b.dataset.buyrow !== undefined){ shopRow = shopRow === b.dataset.buyrow ? "" : b.dataset.buyrow; viewShop(); return; }
+  if (b.hasAttribute("data-mic")){ micStart(); return; }
   if (b.hasAttribute("data-multiadd")){ multiAdd(); return; }
   if (b.hasAttribute("data-whodone")){ state.whoSet = true; whoEdit = false; save(); route(); window.scrollTo(0, 0); return; }
   if (b.dataset.whoclose){ setWho(false); return; }
