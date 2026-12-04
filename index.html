@@ -1402,9 +1402,9 @@ function fitsAge(r){
 const disliked = n => state.dislike.some(d => { const c = canon(d); return n === c || sameIng(n, c); });
 function fitsTaste(r){ return !r.main.some(disliked) && (!state.tmax || r.min <= state.tmax) && fitsSpice(r); }
 // 매운 정도: 0 안 매운 것만, 1 조금 매운 것까지, 3 제한 없음 (맵기 값은 참고용)
-function fitsSpice(r){ return state.spmax >= 3 || (r.age[2] || 0) <= state.spmax; }
+function fitsSpice(r){ return state.age === 0 || state.spmax >= 3 || (r.age[2] || 0) <= state.spmax; }
 const HOT_EXT = [/고춧가루|고추장|청양|고추기름|페퍼론치노|칠리|핫소스|라조|마라|불닭|땡초/, /청양|페퍼론치노|칠리|핫소스|마라|불닭|땡초/];
-function extSpiceOk(x){ if (state.spmax >= 3) return true; const re = HOT_EXT[state.spmax]; return !re.test(x.n) && !x.i.some(g => re.test(g)); }
+function extSpiceOk(x){ if (state.age === 0 || state.spmax >= 3) return true; const re = HOT_EXT[state.spmax]; return !re.test(x.n) && !x.i.some(g => re.test(g)); }
 function oftenScore(r){
   if (!state.often) return 0;
   const cnt = n => (state.log[n] || []).length + (state.fav.includes(n) ? 2 : 0);
@@ -1432,7 +1432,7 @@ function whyText(m){
   else if (log.length === 1) out.push("전에 만들어 본 요리");
   else { const t = oftenTop().find(x => x !== r && catOf(x.name) === catOf(r.name) && x.main.some(n => r.main.includes(n))); if (t) out.push(`자주 해 먹는 ${t.name}${josa(t.name, "과/와")} 비슷해요`); }
   if (out.length < 2) { if (r.level <= 1.5 && r.min <= 15) out.push("쉽고 빨라요"); else if (r.min <= 15) out.push("15분이면 돼요"); else if (r.level <= 1.5) out.push("쉬운 요리"); }
-  if (out.length < 2 && state.spmax === 0) out.push("안 매운 요리");
+  if (out.length < 2 && state.spmax === 0 && state.age !== 0) out.push("안 매운 요리");
   if (out.length < 2 && !m.miss.length && m.got >= 3) out.push(`고른 재료 ${m.got}개를 써요`);
   return out.slice(0, 2).join(" · ");
 }
@@ -1883,7 +1883,7 @@ function whoMini(){
   const a = state.age === 0 ? ageName() : AGES[state.age][0];
   const al = state.alnone ? "알레르기 없음" : state.allergy.length ? "알레르기 " + state.allergy.length + "개 뺌" : "알레르기 확인 안 함";
   const sub = [state.dislike.length ? `싫어하는 재료 ${state.dislike.length}개` : ""].filter(Boolean).join(" · ");
-  return `<section class="group who whomini"><p class="wmh">눌러서 바꿀 수 있어요</p><div class="wmchips"><button type="button" class="wmchip" data-whoedit="age" aria-label="누가 먹나요: ${esc(a)}. 바꾸기"><span aria-hidden="true">👤</span> ${esc(a)} · ${state.serv === 4 ? "4명+" : state.serv + "명"}${state.spmax === 0 ? " · 안 맵게" : state.spmax === 1 ? " · 조금 맵게" : ""} <i aria-hidden="true">▾</i></button><button type="button" class="wmchip" data-whoedit="al" aria-label="${al}. 알레르기 바꾸기"><span aria-hidden="true">⚠</span> ${al} <i aria-hidden="true">▾</i></button></div>${sub ? `<small class="wmsub">${sub}</small>` : ""}${state.expOn ? `<button type="button" class="expmini" data-go="expiry"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></svg><span class="et">유통기한 입력</span>${expSummary()}<span aria-hidden="true" class="chev">›</span></button>` : ""}</section>${whoPopHtml()}`;
+  return `<section class="group who whomini"><p class="wmh">눌러서 바꿀 수 있어요</p><div class="wmchips"><button type="button" class="wmchip" data-whoedit="age" aria-label="누가 먹나요: ${esc(a)}. 바꾸기"><span aria-hidden="true">👤</span> ${esc(a)} · ${state.serv === 4 ? "4명+" : state.serv + "명"}${state.age === 0 ? "" : state.spmax === 0 ? " · 안 맵게" : state.spmax === 1 ? " · 조금 맵게" : ""} <i aria-hidden="true">▾</i></button><button type="button" class="wmchip" data-whoedit="al" aria-label="${al}. 알레르기 바꾸기"><span aria-hidden="true">⚠</span> ${al} <i aria-hidden="true">▾</i></button></div>${sub ? `<small class="wmsub">${sub}</small>` : ""}${state.expOn ? `<button type="button" class="expmini" data-go="expiry"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></svg><span class="et">유통기한 입력</span>${expSummary()}<span aria-hidden="true" class="chev">›</span></button>` : ""}</section>${whoPopHtml()}`;
 }
 // 나이·알레르기 바꾸기 팝업 (요약 상자의 버튼마다 따로)
 function whoPopHtml(){
@@ -1897,7 +1897,7 @@ function famPicker(){
   const pp = [1,2,3,4].map(n => `<button type="button" role="radio" aria-checked="${state.serv === n}" data-people="${n}">${n === 4 ? "4명 이상" : n + "명"}</button>`).join("");
   const sp = [[0, "안 매운 것만"], [1, "조금 매운 것까지"], [3, "매운 것도 좋아요"]].map(([v, t]) => `<button type="button" role="radio" aria-checked="${state.spmax === v}" data-spmax="${v}">${t}</button>`).join("");
   return `<div class="fam"><h4 id="famPT">보통 몇 명이 먹나요?</h4><div class="famrow" role="radiogroup" aria-labelledby="famPT">${pp}</div><small>요리 재료량이 이 인원에 맞춰져요. 요리 화면에서 그때그때 바꿀 수도 있어요.</small>
-    <h4 id="famST">매운 정도</h4><div class="famrow" role="radiogroup" aria-labelledby="famST">${sp}</div><small>${state.spmax >= 3 ? "매운 요리도 함께 추천해요." : "이보다 매운 요리는 추천에서 빼요."} 맵기는 참고용이니, 고춧가루·청양고추는 입맛에 맞게 줄여 주세요.</small></div>`;
+    ${state.age === 0 ? "" : `<h4 id="famST">매운 정도</h4><div class="famrow" role="radiogroup" aria-labelledby="famST">${sp}</div><small>${state.spmax >= 3 ? "매운 요리도 함께 추천해요." : "이보다 매운 요리는 추천에서 빼요."} 맵기는 참고용이니, 고춧가루·청양고추는 입맛에 맞게 줄여 주세요.</small>`}</div>`;
 }
 function closeWhoPop(){ const k = whoPop; whoPop = ""; const y = window.scrollY; route(); window.scrollTo(0, y); const c = document.querySelector(`[data-whoedit="${k}"]`); if (c) c.focus({preventScroll: true}); }
 function viewIngredients(){
