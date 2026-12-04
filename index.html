@@ -1965,7 +1965,68 @@ let EXT_ALIAS = {};
 // 식품안전나라 원본의 이름·사진이 내용과 안 맞는 레시피 보정 (사진은 라이선스 확인한 Wikimedia Commons 사진)
 const EXT_FIX = {
   37: { n: "부드러운 된장국(갈아 만든)" },   // 재료를 믹서에 갈아 넣는 하얀 된장국
-  3067: { pc: ["Ugeoji-doenjang-guk.jpg", "Scudsvlad", "CC BY-SA 4.0"] }   // 원본 사진은 재료만 찍힌 사진
+  3067: { pc: ["Ugeoji-doenjang-guk.jpg", "Scudsvlad", "CC BY-SA 4.0"] },   // 원본 사진은 재료만 찍힌 사진
+  // 농식품·한식진흥원 레시피(사진 없음)에 맞는 Wikimedia Commons 자유 라이선스 사진 (2026-12-05 직접 확인해 고름)
+  100002: { pc: ["Ogokbap(five-grain rice) boreum namul.jpg", "jyleen21", "CC0"] },   // 오곡밥
+  100003: { pc: ["Korean Chinese japchae-bap.jpg", "lazy fri13th", "CC BY 2.0"] },   // 잡채밥
+  100005: { pc: ["Yaksik.jpg", "Hyeon-Jeong Suk", "CC BY 2.0"] },   // 약식
+  100011: { pc: ["KOCIS Mul-naengmyeon, Chilled Buckwheat Noodle Soup (4594756202).jpg", "Korea.net (KOCIS)", "CC BY-SA 2.0"] },   // 냉면
+  100016: { pc: ["Mandu-guk 1.jpg", "lazy fri13th", "CC BY 2.0"] },   // 만둣국
+  100026: { pc: ["Seafood salad in Ankara, Turkey.jpg", "E4024", "CC BY-SA 4.0"] },   // 해산물샐러드
+  100027: { pc: ["Korean clam soup-Jaecheopguk-01.jpg", "shizu k (shezzz)", "CC BY-SA 2.0"] },   // 재첩국
+  100042: { pc: ["Pat-kal-guksu Korean red bean noodles01.jpg", "Mar del Este", "CC BY-SA 4.0"] },   // 팥칼국수
+  100045: { pc: ["Maneul-jangajji.jpg", "wizdata", "CC0"] },   // 마늘장아찌
+  100068: { pc: ["Korean-Dongchimi-01.jpg", "karendotcom127", "CC BY 2.0"] },   // 동치미
+  100069: { pc: ["Gat-gimchi.jpg", "kimsco", "CC0"] },   // 갓김치
+  100071: { pc: ["Gamja-tang 1.jpg", "SteFou!", "CC BY 2.0"] },   // 감자탕
+  100080: { pc: ["Kongnamul-gukbap.jpg", "Lee Eunyoung", "CC0"] },   // 콩나물국밥
+  100081: { pc: ["Gomtang.jpg", "chomjong", "CC BY 2.0"] },   // 곰탕
+  100082: { pc: ["Ox Bone Soup(Seolleongtang).jpg", "Shene81", "CC BY 3.0"] },   // 설렁탕
+  100083: { pc: ["Dogani-tang 1.jpg", "lazy fri13th", "CC BY 2.0"] },   // 도가니탕
+  100084: { pc: ["Kkori-gomtang 1.jpg", "lazy fri13th", "CC BY 2.0"] },   // 꼬리곰탕
+  100085: { pc: ["Galbi-tang 2.jpg", "Debbie Tingzon", "CC BY 2.0"] },   // 갈비탕
+  100087: { pc: ["Scallion kimchi.jpg", "백합이", "CC BY 4.0"] },   // 파김치
+  100093: { pc: ["연근조림01.jpg", "EAT&ART TARO", "CC BY-SA 4.0"] },   // 연근조림
+  100100: { pc: ["Korean cuisine-Deodeok gui-01.jpg", "Alan Chan", "CC BY-SA 2.0"] },   // 더덕구이
+  100114: { pc: ["Dubu-kimchi.jpg", "Chloe Lim", "CC BY 2.0"] },   // 두부김치
+  100115: { pc: ["FoodOmelete.jpg", "Renee Comet (photographer)", "Public domain"] },   // 오믈렛
+  100116: { pc: ["02022 Hungarian stuffed cabbage rolls in pickled cabbage leaves with veal and deer meat.jpg", "Silar", "CC BY-SA 4.0"] },   // 롤케비지(양배추말이)
+  100118: { pc: ["Chinese fried rice.jpg", "Archon6812", "Public domain"] },   // 중국식볶음밥
+  100127: { pc: ["A portion of Korean Shabu-Shabu.jpg", "Teacher83", "CC BY-SA 3.0"] },   // 채소말이샤브샤브
+  100131: { pc: ["2020-10-20 육회.jpeg", "revi", "CC BY-SA 2.0 kr"] },   // 육회
+  100132: { pc: ["Espaguetis carbonara.jpg", "Javier Somoza", "CC BY-SA 4.0"] },   // 까르보나라스파게티
+  100134: { pc: ["Jumeok-bap.jpg", "Chloe Lim", "CC BY 2.0"] },   // 주먹밥
+  100144: { pc: ["Simple vegetable soup 2009.jpg", "Scott Teresi", "CC BY-SA 2.0"] },   // 채소수프
+  100146: { pc: ["Gopchang-jeongol 2.jpg", "lazy fri13th", "CC BY 2.0"] },   // 곱창전골
+  100147: { pc: ["Agwi-jjim 1.jpg", "lazy fri13th", "CC BY 2.0"] },   // 아귀찜
+  100151: { pc: ["KOCIS songpyeon (4994899563).jpg", "Korea.net (KOCIS)", "CC BY-SA 2.0"] },   // 송편
+  100162: { pc: ["Nurungji-tang.jpg", "Jirka Matousek", "CC BY 2.0"] },   // 누룽지탕
+  100197: { pc: ["Miso Soup 001.jpg", "Ocdp", "CC0"] },   // 왜된장국
+  100226: { pc: ["Nigiri Sushi (25966163204).jpg", "Tim Reckmann from Hamm, Deutschland", "CC BY 2.0"] },   // 생선초밥
+  100261: { pc: ["KOCIS yakgwa, honey cookies (4646996556).jpg", "Korea.net (KOCIS)", "CC BY-SA 2.0"] },   // 약과
+  100277: { pc: ["Shrimp-asparagus stir fry (4768616585).jpg", "jeffreyw", "CC BY 2.0"] },   // 아스파라거스새우볶음
+  100293: { pc: ["Gratin 4.jpg", "Wxao Zexw", "CC0"] },   // 감자그라탕
+  100308: { pc: ["Yusanseul-deopbap.jpg", "chomjong", "CC BY 2.0"] },   // 류산슬
+  100321: { pc: ["Korean cuisine-Ojingeochae bokkeum-01.jpg", "Joseph Steinberg (Baltimoron in Korea)", "CC BY-SA 2.0"] },   // 오징어채볶음
+  100339: { pc: ["Korean rice cake with soybean powder-Injeolmi-01.jpg", "World to Table", "CC BY-SA 3.0"] },   // 인절미
+  100359: { pc: ["California Sushi mit Kaviar (26545022496).jpg", "Tim Reckmann from Hamm, Deutschland", "CC BY 2.0"] },   // 캘리포니아롤
+  100362: { pc: ["Korean pancake-Jindallae hwajeon-03.jpg", "greenful", "CC BY-SA 2.0"] },   // 화전
+  100369: { pc: ["Simple vegetable soup 2009.jpg", "Scott Teresi", "CC BY-SA 2.0"] },   // 채소스프
+  100374: { pc: ["Liat Portal for Foodie Disorder - Seaweed Salad.jpg", "HaJunkiyada", "CC BY-SA 4.0"] },   // 해초무침
+  100376: { pc: ["Mini Unadon in Hong Kong.jpg", "Ceeseven", "CC BY-SA 4.0"] },   // 장어덮밥
+  100462: { pc: ["2026-05-24 01 Grilled Spot prawns (Pandalus platyceros) - Victoria BC CAN.jpg", "Gordon Leggett", "CC BY 4.0"] },   // 왕새우구이와구운채소
+  100464: { pc: ["Spring rolls with fish sauce for dipping.jpg", "Ser Amantio di Nicolao", "CC BY-SA 4.0"] },   // 삼색나물월남쌈
+  100476: { pc: ["Dak-gangjeong 5.jpg", "Debbie Tingzon", "CC BY 2.0"] },   // 고추장닭강정
+  100494: { pc: ["Miso Soup 001.jpg", "Ocdp", "CC0"] },   // 미소된장국
+  100495: { pc: ["Bibim-naengmyeon 1.jpg", "chomjong", "CC BY 2.0"] },   // 비빔냉면
+  190799: { pc: ["Pasta al pesto fatto in casa.jpg", "Marco Del Torchio 95", "CC BY-SA 4.0"] },   // 바질페스토 스파게티
+  190818: { pc: ["Egglplant (5996343904).jpg", "Karen and Brad Emerson", "CC BY 2.0"] },   // 가지말이구이
+  200005: { pc: ["2020-03-08 20.57.21 Scorched rice.jpg", "Choikwangmo9", "CC0"] },   // 누룽지
+  200006: { pc: ["Sanchae Bibimbap in homemade style.jpg", "Real rism", "CC0"] },   // 산채비빔밥
+  200007: { pc: ["Dwaeji-gukbap 2.jpg", "chomjong", "CC BY 2.0"] },   // 돼지국밥
+  200008: { pc: ["미랑소고기국밥 소고기국밥.jpg", "기록을 남기는 기록을위한", "CC BY 4.0"] },   // 소고기국밥
+  200031: { pc: ["Baechu kimchi.jpg", "최광모", "CC BY-SA 4.0"] },   // 배추김치
+  200032: { pc: ["Kkakdugi, radish kimchi, by comicpie in Toronto.jpg", "comicpie from Toronto", "CC BY 2.0"] },   // 깍두기
 };
 // 공공데이터 재료 칸에 섞인 재료가 아닌 낱말(도구·설명)은 빼서 엉뚱한 그림이 나오지 않게
 const EXT_JUNK = new Set(["꼬치", "꼬치용꼬치", "나무막대기", "간맞출때", "믹서에갈아줌", "ghen", "블랙", "미니"]);
@@ -2148,7 +2209,7 @@ function viewExt(seq){
         <div class="hero-b"><div class="titlerow"><h2>${esc(x.n)}</h2><button type="button" class="favbtn" data-fav="${key}" aria-pressed="${fav}">${fav ? "♥ 즐겨찾기" : "♡ 즐겨찾기"}</button></div>
           ${log.length ? `<span class="made">지난번 만든 날 ${md(log[log.length-1])}(${daysAgo(log[log.length-1])}) · ${log.length}번 만들었어요</span>` : ""}
           <span class="meta">${esc((x.src ? [x.w, x.tm, x.q, x.lv] : [x.t, x.w]).filter(Boolean).join(" · "))}${x.m.length ? ` · ${x.m.length}단계` : ""}</span>${x.sm ? `<p class="note">${esc(x.sm)}</p>` : ""}${x.src && EXT_SRC[x.src] ? `<p class="note cred">레시피: ${EXT_SRC[x.src][0]} <a href="${EXT_SRC[x.src][2]}" target="_blank" rel="noopener">${EXT_SRC[x.src][1]}</a> · 공공데이터</p>` : ""}
-          ${x.pc ? `<p class="note cred">레시피: 식품의약품안전처 <a href="https://www.foodsafetykorea.go.kr/" target="_blank" rel="noopener">식품안전나라</a> · 공공데이터<br>사진: ${esc(x.pc[1])} · ${esc(x.pc[2])} · <a href="https://commons.wikimedia.org/wiki/File:${encodeURIComponent(x.pc[0])}" target="_blank" rel="noopener">Wikimedia Commons</a></p>` : x.src ? "" : `<p class="note cred">레시피·사진: 식품의약품안전처 <a href="https://www.foodsafetykorea.go.kr/" target="_blank" rel="noopener">식품안전나라</a> · 공공데이터</p>`}
+          ${x.pc ? `<p class="note cred">${x.src ? "" : `레시피: 식품의약품안전처 <a href="https://www.foodsafetykorea.go.kr/" target="_blank" rel="noopener">식품안전나라</a> · 공공데이터<br>`}사진: ${esc(x.pc[1])} · ${esc(x.pc[2])} · <a href="https://commons.wikimedia.org/wiki/File:${encodeURIComponent(x.pc[0])}" target="_blank" rel="noopener">Wikimedia Commons</a></p>` : x.src ? "" : `<p class="note cred">레시피·사진: 식품의약품안전처 <a href="https://www.foodsafetykorea.go.kr/" target="_blank" rel="noopener">식품안전나라</a> · 공공데이터</p>`}
           ${sc.got.length ? `<span class="pill ok">내 재료 ${esc(sc.got.slice(0, 4).join(", "))}${sc.got.length > 4 ? " 외" : ""} 사용</span>` : ""}
         </div></div>
       ${kidAge() ? `<p class="agenote"><b>연령 확인 필요</b> 이 레시피는 연령 정보가 없어요. ${AGES[state.age][0]}에게 줄 때는 맵기·간·크기와 질식 위험 재료를 꼭 확인하세요.${extSpicy(x) ? " <b>매운 재료가 들어 있어요.</b>" : ""}${state.age === 0 ? " 이유식으로는 권하지 않아요." : ""}</p>` : ""}
