@@ -288,6 +288,37 @@ body.cooking .timers{z-index:40;bottom:110px}
 .cook-nav{display:grid;grid-template-columns:1fr 2fr;gap:10px;max-width:560px;width:100%;margin:0 auto}
 .cook-nav button{min-height:58px;font-size:17px}
 .cook-nav.one{grid-template-columns:1fr}
+.bk .bkrow{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.bk .bkrow button{min-height:48px;font-weight:800}
+.bk .bkrow .cta small{display:block;font-size:11px;font-weight:700;opacity:.85}
+.bk .linkbtn{background:none;border:0;color:var(--ink);text-decoration:underline;font-weight:700;min-height:40px;align-self:flex-start;padding:0}
+.bk .bkin{display:flex;flex-direction:column;gap:8px;border-top:1px dashed var(--line);padding-top:10px}
+.bk .bkin[hidden]{display:none}
+.bk .bkfile{position:relative;display:flex;align-items:center;justify-content:center;gap:6px;min-height:48px;border:1.5px solid var(--ink);border-radius:12px;padding:6px 10px;font-weight:800;cursor:pointer}
+.bk .bkfile input{position:absolute;inset:0;opacity:0;width:100%;height:100%;cursor:pointer}
+.bk .bkfile:focus-within{outline:3px solid var(--accent);outline-offset:2px}
+.bk textarea{width:100%;box-sizing:border-box;font-size:13px}
+.bk .bkok{border:2px solid var(--accent);border-radius:12px;padding:12px;display:flex;flex-direction:column;gap:6px}
+
+.steps[hidden]{display:none!important}
+.startcook{margin:12px 0 4px;min-height:56px;font-size:17px}
+.startcook small{font-weight:700;opacity:.85;margin-left:4px}
+details.alfold{margin:12px 0 0;border:1.5px solid var(--line);border-radius:14px;background:var(--card,#fff)}
+details.alfold>summary{padding:13px 14px;font-weight:800;font-size:15px;cursor:pointer;min-height:48px;box-sizing:border-box}
+details.alfold>summary small{color:var(--muted);font-weight:600}
+details.alfold .albox{margin:0;border:0;border-top:1px solid var(--line);border-radius:0 0 14px 14px}
+.quickshare{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0 0}
+.quickshare .sbtn{min-height:48px}
+.morehead{margin:22px 0 8px;font-size:16px}
+details.block.more{padding:0 16px;display:block;gap:0}
+details.block.more[open]>:not(summary){margin-top:10px}
+details.block.more>summary{list-style:none;cursor:pointer;margin:0 -16px;padding:14px 16px;min-height:52px;box-sizing:border-box;display:flex;align-items:center}
+details.block.more>summary::-webkit-details-marker{display:none}
+details.block.more>summary h3{margin:0;flex:1}
+details.block.more>summary::after{content:"▾";font-size:14px;color:var(--muted);margin-left:8px;transition:transform .15s}
+details.block.more[open]>summary::after{transform:rotate(180deg)}
+details.block.more[open]{padding-bottom:14px}
+
 .cook-nav.one button.cta{background:var(--accent);color:#fff;border:0;border-radius:14px;font-weight:800}
 .ck-tabs{display:grid;grid-template-columns:1fr 1fr;gap:8px;max-width:560px;width:100%;margin:12px auto 0}
 .ck-tabs button{min-height:44px;border:1.5px solid var(--line);background:var(--card,#fff);border-radius:12px;font-weight:800;font-size:14px;color:var(--ink);padding:4px 6px;word-break:keep-all}
@@ -1756,6 +1787,8 @@ function renderTimers(){
 const $view = document.getElementById("view"), $bar = document.getElementById("bar"), $barIn = document.getElementById("barIn"), $steps = document.getElementById("steps");
 
 function steps(cur){
+  // 1·2·3 단계 막대는 냉장고 흐름(재료→추천→레시피)에서만 보인다
+  $steps.hidden = cur < 0; if (cur < 0) { $steps.innerHTML = ""; return; }
   const names = ["재료 고르기","요리 고르기","만들기"], go = ["ingredients","recipes",""];
   $steps.innerHTML = names.map((n,i) => `<li><button type="button" data-go="${go[i]}" class="${i<cur?"done":""}" ${i===cur?'aria-current="step"':""} ${i===2&&cur!==2||i===cur?"disabled":""}>${i+1}. ${n}</button></li>`).join("");
 }
@@ -2044,11 +2077,40 @@ function migrateExtKeys(){
     delete state[box][k]; changed = true; } }
   if (changed) save();
 }
+// 레시피 데이터(약 1.8MB, 압축 전송 약 440KB)는 한 번 받으면 폰(Cache Storage)에 저장해 두고 다시 받지 않는다.
+// EXT_VER는 recipes.json 내용의 지문(md5 앞 8자리). recipes.json을 바꾸면 이 값도 꼭 바꿔야 새 데이터를 받는다.
+// 혹시 잊어도 7일에 한 번은 서버에 바뀐 게 있는지 확인해서 스스로 맞춘다.
+const EXT_VER = "4ceed4e5", EXT_CACHE = "naengteol-ext", EXT_URL = "recipes.json", EXT_CHECK = "naengteol-ext-checked", EXT_WEEK = 7 * 864e5;
+async function extFetch(){
+  let cache = null;
+  try { if (typeof caches !== "undefined" && window.isSecureContext) cache = await caches.open(EXT_CACHE); } catch(e){ cache = null; }
+  const key = EXT_URL + "?v=" + EXT_VER;
+  if (cache) {
+    try {
+      const hit = await cache.match(key);
+      if (hit) {
+        const data = await hit.json();
+        let last = 0; try { last = +localStorage.getItem(EXT_CHECK) || 0; } catch(e){}
+        if (Date.now() - last > EXT_WEEK) {   // 일주일에 한 번만 뒤에서 확인
+          try { localStorage.setItem(EXT_CHECK, String(Date.now())); } catch(e){}
+          fetch(key, {cache: "no-cache"}).then(r => { if (r.ok) return cache.put(key, r); }).catch(() => {});
+        }
+        return data;
+      }
+    } catch(e){}
+  }
+  const r = await fetch(key, {cache: "no-cache"});
+  if (!r.ok) return [];
+  if (cache) {
+    try { await cache.put(key, r.clone()); localStorage.setItem(EXT_CHECK, String(Date.now()));
+      (await cache.keys()).forEach(q => { if (!q.url.endsWith(key)) cache.delete(q); }); } catch(e){}   // 예전 버전 지우기
+  }
+  return r.json();
+}
 function loadExt(){
   if (EXT) return Promise.resolve(EXT);
   if (location.protocol === "file:") { EXT = []; return Promise.resolve(EXT); }
-  if (!extLoading) extLoading = fetch("recipes.json", {cache: "no-cache"})
-    .then(r => r.ok ? r.json() : [])
+  if (!extLoading) extLoading = extFetch()
     .then(d => { EXT = (Array.isArray(d) ? d : []).filter(x => x && typeof x.n === "string" && Array.isArray(x.i) && Array.isArray(x.m) && Number.isFinite(x.s)).map(fixExt); migrateExtKeys(); return EXT; })
     .catch(() => { EXT = []; return EXT; });
   return extLoading;
@@ -2103,6 +2165,12 @@ function extAlItems(x, only){
   const dOnly = list.filter(a => ALG_RE[a] && ALG_RE[a].test(x.d || "") && !out.some(o => o.al.includes(a)));
   return {items: out, dOnly};
 }
+// 레시피 화면 알레르기: 고른 알레르기 재료가 있으면 펼쳐서 경고, 아니면 한 줄로 접어 둔다
+function alFold(d){
+  const all = [...new Set(d.items.flatMap(o => o.al).concat(d.dOnly))], hit = all.filter(a => alOn().includes(a));
+  if (hit.length) return alBox(d);
+  return `<details class="alfold"><summary><span aria-hidden="true">⚠</span> 알레르기 성분 ${all.length ? `${all.length}가지 <small>(${all.join("·")})</small>` : "<small>찾지 못했어요</small>"}</summary>${alBox(d)}</details>`;
+}
 // 상세 화면 알레르기 상자. '없음'을 안전하다는 뜻으로 쓰지 않는다
 function alBox({items, dOnly}){
   const mine = alOn(), all = [...new Set(items.flatMap(o => o.al).concat(dOnly))];
@@ -2126,7 +2194,7 @@ function extMatches(){
   const mineX = k => state.often ? (state.log["ext:" + k] || []).length + (state.fav.includes("ext:" + k) ? 2 : 0) : 0;
   return EXT.filter(x => !own.has(x.n) && !extAllergic(x, bl) && extAgeOk(x) && extSpiceOk(x) && !(dis.length && x.i.some(g => { const t = normI(g); return dis.some(c => t === c || sameIng(t, c)); })))
     .map(x => scoreExt(x, mine, cus))
-    .filter(m => m.got.length).sort((a, b) => b.gotC - a.gotC || mineX(b.x.s) - mineX(a.x.s) || b.got.length - a.got.length || a.need - b.need || a.x.s - b.x.s);
+    .filter(m => m.got.length).sort((a, b) => b.gotC - a.gotC || mineX(b.x.s) - mineX(a.x.s) || b.got.length - a.got.length || a.need - b.need || (!!b.x.p - !!a.x.p) || a.x.s - b.x.s);   // 조건이 같으면 사진 있는 레시피 먼저
 }
 const EXT_SRC = { mafra: ["농림수산식품교육문화정보원", "농식품공공데이터", "https://data.mafra.go.kr/"], hansik: ["한식진흥원", "한식 정밀레시피 · 공공누리 제1유형", "https://www.data.go.kr/data/15142529/fileData.do"], rda: ["농촌진흥청", "한식요리정보", "https://www.data.go.kr/"] };
 const srcName = x => x.src && EXT_SRC[x.src] ? EXT_SRC[x.src][0] + " " + EXT_SRC[x.src][1] : "식품의약품안전처 식품안전나라";
@@ -2213,27 +2281,31 @@ function viewExt(seq){
           ${sc.got.length ? `<span class="pill ok">내 재료 ${esc(sc.got.slice(0, 4).join(", "))}${sc.got.length > 4 ? " 외" : ""} 사용</span>` : ""}
         </div></div>
       ${kidAge() ? `<p class="agenote"><b>연령 확인 필요</b> 이 레시피는 연령 정보가 없어요. ${AGES[state.age][0]}에게 줄 때는 맵기·간·크기와 질식 위험 재료를 꼭 확인하세요.${extSpicy(x) ? " <b>매운 재료가 들어 있어요.</b>" : ""}${state.age === 0 ? " 이유식으로는 권하지 않아요." : ""}</p>` : ""}
-      ${alBox(extAlItems(x))}
+      ${alFold(extAlItems(x))}
       ${x.i.length ? "" : `<section class="block"><h3>재료</h3><p class="note">원본 데이터에 재료 정보가 없어요. 아래 만드는 순서를 참고해 주세요.</p></section>`}
       ${x.i.length ? `<section class="block"><h3>재료</h3><ul class="ing">${x.i.map(row).join("")}</ul>
         ${miss.length ? `<button type="button" class="ghost" data-shopall="${esc(miss.join(","))}" data-from="${esc(x.n)}">없는 재료 ${miss.length}개 장보기에 담기</button>` : ""}
         ${x.d ? `<details class="amtbox" open><summary>정확한 분량 보기</summary><p class="extamt">${esc(x.d)}</p></details>` : ""}</section>` : ""}
-      ${kOk(k[0], 3000) && k[0] > 0 ? `<section class="block"><h3>영양 정보 <small>1인분 · 식품안전나라 제공값</small></h3>
-        <div class="nut"><div><b>${k[0]}</b><span>kcal</span></div>${kOk(k[2], 150) ? `<div><b>${k[2]}g</b><span>단백질</span></div>` : ""}${kOk(k[4], 8000) ? `<div><b>${k[4].toLocaleString()}mg</b><span>나트륨</span></div>` : ""}</div>
-        ${kOk(k[4], 8000) ? `<div class="nabar" role="img" aria-label="성인 하루 나트륨 목표의 ${Math.round(k[4]/20)}%"><i style="width:${Math.min(100, k[4]/20)}%"></i></div><p class="note">나트륨은 성인 하루 목표 2,000mg의 ${Math.round(k[4]/20)}%예요.</p>` : ""}
-        ${kOk(k[1], 300) || kOk(k[3], 150) ? `<p class="note">${[kOk(k[1], 300) ? `탄수화물 ${k[1]}g` : "", kOk(k[3], 150) ? `지방 ${k[3]}g` : ""].filter(Boolean).join(" · ")}</p>` : ""}</section>` : ""}
+      
       <section class="block"><h3>만드는 순서</h3>
         <ol class="how">${x.m.map((st, i) => { const t = stepTime(st); return `<li><span>${esc(st)}${t ? `<button type="button" class="tbtn" data-timer="${t[0]}" data-label="${esc(x.n)} ${i+1}단계"><span aria-hidden="true">⏱</span> ${t[1]} 타이머</button>` : ""}</span></li>`; }).join("")}</ol>
         <button type="button" class="cta wide" data-made="${key}">${log.includes(today()) ? "오늘 만든 요리로 기록했어요" : "다 만들었어요, 기록하기"}</button></section>
-      <section class="block"><h3>내 메모 <small>이 기기에 저장돼요</small></h3>
+      <div class="quickshare"><button type="button" class="sbtn kakao" data-share="kakao"><span aria-hidden="true">💬</span> 카톡으로 보내기</button><button type="button" class="sbtn" data-fav="${key}" aria-pressed="${fav}">${fav ? "♥ 저장됨" : "♡ 내 요리에 저장"}</button></div>
+      <h3 class="morehead">더 보기</h3>
+      ${kOk(k[0], 3000) && k[0] > 0 ? `<details class="block more"><summary><h3>영양 정보 <small>1인분 · 식품안전나라 제공값</small></h3></summary>
+        <div class="nut"><div><b>${k[0]}</b><span>kcal</span></div>${kOk(k[2], 150) ? `<div><b>${k[2]}g</b><span>단백질</span></div>` : ""}${kOk(k[4], 8000) ? `<div><b>${k[4].toLocaleString()}mg</b><span>나트륨</span></div>` : ""}</div>
+        ${kOk(k[4], 8000) ? `<div class="nabar" role="img" aria-label="성인 하루 나트륨 목표의 ${Math.round(k[4]/20)}%"><i style="width:${Math.min(100, k[4]/20)}%"></i></div><p class="note">나트륨은 성인 하루 목표 2,000mg의 ${Math.round(k[4]/20)}%예요.</p>` : ""}
+        ${kOk(k[1], 300) || kOk(k[3], 150) ? `<p class="note">${[kOk(k[1], 300) ? `탄수화물 ${k[1]}g` : "", kOk(k[3], 150) ? `지방 ${k[3]}g` : ""].filter(Boolean).join(" · ")}</p>` : ""}</details>` : ""}
+
+      <details class="block more" ${memo ? "open" : ""}><summary><h3>내 메모 <small>이 기기에 저장돼요</small></h3></summary>
         <textarea id="memo" aria-label="내 메모" data-memo="${key}" rows="3" placeholder="예: 간장은 반만 넣어야 우리 집 입맛에 맞음">${esc(memo)}</textarea>
-        <p class="note" id="memoSaved" aria-live="polite">${memo ? "저장된 메모예요." : ""}</p></section>
-      <section class="block"><h3>영상으로 보기</h3>
-        <a class="yt" href="${yt(x.n + " 레시피")}" target="_blank" rel="noopener"><span class="yt-thumb">${extImg(x)}<i aria-hidden="true"></i></span><span class="yt-t"><b class="yt-h">${esc(x.n)} 만드는 영상 보기</b><small>유튜브 '${esc(x.n)} 레시피' 검색 결과가 새 창으로 열려요</small></span></a></section>
-      ${keepList.length ? `<section class="block"><h3>남은 재료 보관법</h3>
+        <p class="note" id="memoSaved" aria-live="polite">${memo ? "저장된 메모예요." : ""}</p></details>
+      <details class="block more"><summary><h3>영상으로 보기</h3></summary>
+        <a class="yt" href="${yt(x.n + " 레시피")}" target="_blank" rel="noopener"><span class="yt-thumb">${extImg(x)}<i aria-hidden="true"></i></span><span class="yt-t"><b class="yt-h">${esc(x.n)} 만드는 영상 보기</b><small>유튜브 '${esc(x.n)} 레시피' 검색 결과가 새 창으로 열려요</small></span></a></details>
+      ${keepList.length ? `<details class="block more"><summary><h3>남은 재료 보관법</h3></summary>
         <dl class="keep">${keepList.map(n => `<div><dt>${n}</dt><dd><b>${KEEP[n][0]}</b><br>${KEEP[n][1]}</dd></div>`).join("")}</dl>
-        <p class="note">기간은 일반 가정 기준이에요. 냄새나 색이 이상하면 버리세요.</p></section>` : ""}
-      <section class="block"><h3>저장·공유 <small>내 메모 포함</small></h3>
+        <p class="note">기간은 일반 가정 기준이에요. 냄새나 색이 이상하면 버리세요.</p></details>` : ""}
+      <details class="block more" ${memo ? "open" : ""}><summary><h3>저장·공유 <small>내 메모 포함</small></h3></summary>
         <textarea id="shareText" class="sharetext" readonly rows="8" aria-label="공유할 레시피 글"></textarea>
         <div class="sharegrid">
           <button type="button" class="cta sbig kakao" data-share="kakao"><span aria-hidden="true">💬</span> 카카오톡으로 보내기</button>
@@ -2241,7 +2313,7 @@ function viewExt(seq){
           <button type="button" class="sbtn" data-share="save" ${canSave() ? "" : "hidden"}>파일로 저장 (.txt)</button>
           <button type="button" class="sbtn" data-fav="${key}" aria-pressed="${fav}">${fav ? "♥ 내 요리에 저장됨" : "♡ 내 요리에 저장"}</button>
         </div>
-        <p class="note" id="shareMsg" aria-live="polite"></p></section>
+        <p class="note" id="shareMsg" aria-live="polite"></p></details>
     </article>`;
   refreshShareText();
 }
@@ -2403,7 +2475,8 @@ function viewRecipe(id){
           ${state.age < 4 && fitsAge(r) && ageTip() && r.age[0] < state.age + 1 ? `<p class="agenote"><b>${ageName()}${state.age === 0 ? "에" : "에게"} 줄 때</b> ${r.age[2] > 0 || [...r.opt].includes("청양고추") ? "청양고추와 고춧가루는 빼거나 줄이세요. " : ""}${ageTip()}</p>` : ""}${cred(r.name)}
           ${m.miss.length ? `<span class="pill need">${m.miss.join(", ")}만 더 있으면 돼요</span>` : `<span class="pill ok">주재료가 모두 있어요</span>`}
         </div></div>
-      ${alBox(alItems(r))}
+      ${alFold(alItems(r))}
+      <button type="button" class="cta wide startcook" data-cook="${r.id}"><span aria-hidden="true">🍳</span> 요리 시작 <small>요리 모드</small></button>
       <section class="block"><div class="ingtop"><h3>재료</h3>${canScale ? `<div class="servs" role="radiogroup" aria-label="몇 인분">${[1,2,3,4].map(n => `<button type="button" role="radio" aria-checked="${state.serv===n}" data-serv="${n}">${n}인분</button>`).join("")}</div>` : `<span class="meta">${SERV[r.name]} 기준</span>`}</div>
         <p class="sub">주재료</p><ul class="ing">${li(r.main)}</ul>
         ${r.opt.length ? `<p class="sub">있으면 더 맛있는 재료</p><ul class="ing">${li(r.opt)}</ul>` : ""}
@@ -2411,27 +2484,31 @@ function viewRecipe(id){
         ${am["물"] ? `<p class="sub">그 밖에</p><ul class="ing"><li class="row water">${icon("물")}<span class="row-n">물</span><span class="row-a">${A("물")}</span><span></span></li></ul>` : ""}
         ${missAll.length ? `<button type="button" class="ghost" data-shopall="${missAll.join(",")}" data-from="${r.name}">없는 재료 ${missAll.length}개 장보기에 담기</button>` : ""}
         <p class="note">1큰술 = 밥숟가락 하나(15ml), 1작은술 = 찻숟가락 하나(5ml), 1컵 = 200ml</p></section>
-      ${nut ? `<section class="block"><h3>영양 정보 <small>${SERV[r.name] ? "1회분" : "1인분"} · 추정치</small></h3>
-        <div class="nut"><div><b>${nut[0]}</b><span>kcal</span></div><div><b>${nut[1]}g</b><span>단백질</span></div><div><b>${nut[2].toLocaleString()}mg</b><span>나트륨</span></div></div>
-        ${SERV[r.name] ? "" : `<div class="nabar" role="img" aria-label="성인 하루 나트륨 목표의 ${Math.round(nut[2]/20)}%"><i style="width:${Math.min(100, nut[2]/20)}%"></i></div><p class="note">나트륨은 성인 하루 목표 2,000mg의 ${Math.round(nut[2]/20)}%예요. 국물을 남기면 줄일 수 있어요.</p>`}
-        ${offBlock(r.name)}<p class="note">${OFF[r.name] ? (OFF[r.name][6] ? "1인분 값은 일반적인 레시피로 계산한 추정치예요. 아래 공식 값은 이름이 같은 음식이 없어 비슷한 음식의 값을 참고용으로 보여줘요." : "1인분 값은 일반적인 레시피로 계산한 대략적인 추정치예요.") : "일반적인 레시피로 계산한 대략적인 추정치예요. 식약처 DB에 같은 이름의 음식이 없어 공식 값은 아직 없어요."}</p>
-        <button type="button" class="ghost" data-mealadd="${esc(r.name)}">${state.meal.some(m => m.n === r.name) ? "칼로리 계산기에서 보기 (담겨 있어요)" : "칼로리 계산기에 담기 · 한 끼 구성하기"}</button></section>` : ""}
+      
       <section class="block"><div class="ingtop"><h3>만드는 순서</h3><button type="button" class="tbtn dark" data-cook="${r.id}">요리 모드로 보기</button></div>
         ${canScale && state.serv !== BASE_SERV ? `<p class="agenote">순서에 적힌 양은 2인분 기준이에요. ${state.serv}인분이면 위 재료 표의 양을 따라 주세요.</p>` : ""}
         <ol class="how">${r.steps.map((s, i) => { const t = stepTime(s); return `<li><span>${s}${t ? `<button type="button" class="tbtn" data-timer="${t[0]}" data-label="${r.name} ${i+1}단계"><span aria-hidden="true">⏱</span> ${t[1]} 타이머</button>` : ""}</span></li>`; }).join("")}</ol>
         <button type="button" class="cta wide" data-made="${r.name}">${log.includes(today()) ? "오늘 만든 요리로 기록했어요" : "다 만들었어요, 기록하기"}</button></section>
-      <section class="block"><h3>내 메모 <small>이 기기에 저장돼요</small></h3>
+      <div class="quickshare"><button type="button" class="sbtn kakao" data-share="kakao"><span aria-hidden="true">💬</span> 카톡으로 보내기</button><button type="button" class="sbtn" data-fav="${r.name}" aria-pressed="${fav}">${fav ? "♥ 저장됨" : "♡ 내 요리에 저장"}</button></div>
+      <h3 class="morehead">더 보기</h3>
+      ${nut ? `<details class="block more"><summary><h3>영양 정보 <small>${SERV[r.name] ? "1회분" : "1인분"} · 추정치</small></h3></summary>
+        <div class="nut"><div><b>${nut[0]}</b><span>kcal</span></div><div><b>${nut[1]}g</b><span>단백질</span></div><div><b>${nut[2].toLocaleString()}mg</b><span>나트륨</span></div></div>
+        ${SERV[r.name] ? "" : `<div class="nabar" role="img" aria-label="성인 하루 나트륨 목표의 ${Math.round(nut[2]/20)}%"><i style="width:${Math.min(100, nut[2]/20)}%"></i></div><p class="note">나트륨은 성인 하루 목표 2,000mg의 ${Math.round(nut[2]/20)}%예요. 국물을 남기면 줄일 수 있어요.</p>`}
+        ${offBlock(r.name)}<p class="note">${OFF[r.name] ? (OFF[r.name][6] ? "1인분 값은 일반적인 레시피로 계산한 추정치예요. 아래 공식 값은 이름이 같은 음식이 없어 비슷한 음식의 값을 참고용으로 보여줘요." : "1인분 값은 일반적인 레시피로 계산한 대략적인 추정치예요.") : "일반적인 레시피로 계산한 대략적인 추정치예요. 식약처 DB에 같은 이름의 음식이 없어 공식 값은 아직 없어요."}</p>
+        <button type="button" class="ghost" data-mealadd="${esc(r.name)}">${state.meal.some(m => m.n === r.name) ? "칼로리 계산기에서 보기 (담겨 있어요)" : "칼로리 계산기에 담기 · 한 끼 구성하기"}</button></details>` : ""}
+
+      <details class="block more" ${memo ? "open" : ""}><summary><h3>내 메모 <small>이 기기에 저장돼요</small></h3></summary>
         <textarea id="memo" aria-label="내 메모" data-memo="${r.name}" rows="3" placeholder="예: 간장은 반만 넣어야 우리 집 입맛에 맞음">${esc(memo)}</textarea>
-        <p class="note" id="memoSaved" aria-live="polite">${memo ? "저장된 메모예요." : ""}</p></section>
-      <section class="block"><h3>이번 주 식단에 넣기</h3>
-        <div class="days">${DAYS.map((d,i) => `<button type="button" aria-pressed="${inPlan[i]}" data-plan="${i}" data-pname="${r.name}">${d}</button>`).join("")}</div></section>
-      <section class="block"><h3>영상으로 보기</h3>
+        <p class="note" id="memoSaved" aria-live="polite">${memo ? "저장된 메모예요." : ""}</p></details>
+      <details class="block more"><summary><h3>이번 주 식단에 넣기</h3></summary>
+        <div class="days">${DAYS.map((d,i) => `<button type="button" aria-pressed="${inPlan[i]}" data-plan="${i}" data-pname="${r.name}">${d}</button>`).join("")}</div></details>
+      <details class="block more"><summary><h3>영상으로 보기</h3></summary>
         ${YV[r.name] ? `<a class="yt" href="https://www.youtube.com/watch?v=${YV[r.name][0]}" target="_blank" rel="noopener"><span class="yt-thumb">${art(r.art, r.name)}<img alt="" loading="lazy" referrerpolicy="no-referrer" src="https://i.ytimg.com/vi/${YV[r.name][0]}/mqdefault.jpg" onerror="this.remove()"><i aria-hidden="true"></i></span><span class="yt-t"><b class="yt-h">${r.name} 만드는 영상 보기</b><small>${YV[r.name][1] ? esc(YV[r.name][1]) + " 영상 · " : ""}유튜브가 새 창으로 열려요</small></span></a>` : `<a class="yt" href="${yt(r.name + " 레시피")}" target="_blank" rel="noopener"><span class="yt-thumb">${art(r.art, r.name)}<i aria-hidden="true"></i></span><span class="yt-t"><b class="yt-h">${r.name} 만드는 영상 보기</b><small>유튜브 '${r.name} 레시피' 검색 결과가 새 창으로 열려요</small></span></a>`}
-        <div class="morerec"><p class="mrh">다른 방법도 궁금하면</p><a href="${yt(r.name + " 만들기")}" target="_blank" rel="noopener">유튜브에서 '${esc(r.name)}' 영상 더 보기 ›</a><a href="https://www.10000recipe.com/recipe/list.html?q=${encodeURIComponent(r.name)}" target="_blank" rel="noopener">만개의레시피에서 '${esc(r.name)}' 레시피 더 보기 ›</a></div></section>
-      <section class="block"><h3>남은 재료 보관법</h3>
+        <div class="morerec"><p class="mrh">다른 방법도 궁금하면</p><a href="${yt(r.name + " 만들기")}" target="_blank" rel="noopener">유튜브에서 '${esc(r.name)}' 영상 더 보기 ›</a><a href="https://www.10000recipe.com/recipe/list.html?q=${encodeURIComponent(r.name)}" target="_blank" rel="noopener">만개의레시피에서 '${esc(r.name)}' 레시피 더 보기 ›</a></div></details>
+      <details class="block more"><summary><h3>남은 재료 보관법</h3></summary>
         <dl class="keep">${keepList.map(n => `<div><dt>${n}</dt><dd><b>${KEEP[n][0]}</b><br>${KEEP[n][1]}</dd></div>`).join("")}</dl>
-        <p class="note">기간은 일반 가정 기준이에요. 냄새나 색이 이상하면 버리세요.</p></section>
-      <section class="block"><h3>저장·공유 <small>${SERV[r.name] ? SERV[r.name] : state.serv + "인분"} 기준 · 내 메모 포함</small></h3>
+        <p class="note">기간은 일반 가정 기준이에요. 냄새나 색이 이상하면 버리세요.</p></details>
+      <details class="block more"><summary><h3>저장·공유 <small>${SERV[r.name] ? SERV[r.name] : state.serv + "인분"} 기준 · 내 메모 포함</small></h3></summary>
         <textarea id="shareText" class="sharetext" readonly rows="8" aria-label="공유할 레시피 글"></textarea>
         <div class="sharegrid">
           <button type="button" class="cta sbig kakao" data-share="kakao"><span aria-hidden="true">💬</span> 카카오톡으로 보내기</button>
@@ -2439,7 +2516,7 @@ function viewRecipe(id){
           <button type="button" class="sbtn" data-share="save" ${canSave() ? "" : "hidden"}>파일로 저장 (.txt)</button>
           <button type="button" class="sbtn" data-fav="${r.name}" aria-pressed="${fav}">${fav ? "♥ 내 요리에 저장됨" : "♡ 내 요리에 저장"}</button>
         </div>
-        <p class="note" id="shareMsg" aria-live="polite"></p></section>
+        <p class="note" id="shareMsg" aria-live="polite"></p></details>
     </article>`;
   refreshShareText();
 }
@@ -2859,6 +2936,7 @@ function viewSettings(){
   const th = [["auto","기기 설정 따라가기"],["light","밝게"],["dark","어둡게"]], fs = ["보통","크게","아주 크게"];
   $view.innerHTML = `
     <h2>설정</h2>
+    ${backupBlock()}
     <section class="block"><h3>화면 색 <small>어두운 화면은 밤에 눈이 편해요</small></h3>
       <div class="optrow" role="radiogroup" aria-label="화면 색">${th.map(([k, l]) => `<button type="button" role="radio" aria-checked="${state.theme === k}" data-setth="${k}">${l}</button>`).join("")}</div></section>
     <section class="block"><h3>글자 크기</h3>
@@ -3169,6 +3247,84 @@ async function doShare(kind){
     }
   } catch(e){ shareMsg("처리하지 못했어요. 위 글을 직접 복사해 주세요."); }
 }
+
+/* 백업 */
+/* ── 백업 · 기기 옮기기: 저장 내용 전체를 파일(또는 글) 하나로 내보내고 불러온다 ── */
+const BK_LS = "naengteol-lastbackup";
+let bkPending = null;
+function backupJson(){ const {fresh, ...keep} = state; return JSON.stringify({ app: "naengteol", v: 1, at: new Date().toISOString(), data: keep }); }
+function bkSummary(d){
+  const n = v => Array.isArray(v) ? v.length : (v && typeof v === "object" ? Object.keys(v).length : 0);
+  const logs = d.log && typeof d.log === "object" ? Object.values(d.log).reduce((a, v) => a + (Array.isArray(v) ? v.length : 0), 0) : 0;
+  return `즐겨찾기 ${n(d.fav)}개 · 만든 기록 ${logs}번 · 메모 ${n(d.memo) + n(d.rmemo)}개 · 장보기 ${n(d.shop)}개 · 고른 재료 ${n(d.sel)}개`;
+}
+function backupBlock(){
+  let last = ""; try { last = localStorage.getItem(BK_LS) || ""; } catch(e){}
+  const fileOk = canSave() && !window.ReactNativeWebView;
+  return `<section class="block bk" id="bkBox"><h3><span aria-hidden="true">💾</span> 백업 · 기기 옮기기</h3>
+    <p class="note">즐겨찾기, 만든 기록, 메모, 장보기 목록, 설정을 한 번에 저장해요. 폰을 바꾸거나 앱을 다시 설치했을 때 불러오면 그대로 돌아와요.</p>
+    <p class="note"><b>지금 저장된 내용</b> ${bkSummary(state)}</p>
+    <div class="bkrow">
+      ${fileOk ? `<button type="button" class="cta" data-bk="file">백업 파일 저장</button>` : `<button type="button" class="cta" data-bk="send">백업 보내기 <small>카톡 ‘나에게’</small></button>`}
+      <button type="button" class="ghost" data-bk="open" aria-expanded="${!!bkPending}">백업 불러오기</button>
+    </div>
+    <button type="button" class="linkbtn" data-bk="copy">백업 글로 복사하기</button>
+    <div class="bkin" id="bkIn" ${bkPending ? "" : "hidden"}>
+      <label class="bkfile"><input type="file" id="bkFile" accept=".json,.txt,application/json,text/plain"><span aria-hidden="true">📂</span> 백업 파일 고르기</label>
+      <p class="note">또는 카톡에 보관한 백업 글을 아래에 붙여넣으세요.</p>
+      <textarea id="bkText" rows="3" aria-label="백업 글 붙여넣기" placeholder='{"app":"naengteol", … 로 시작하는 글'></textarea>
+      <button type="button" class="ghost" data-bk="paste">붙여넣은 글 확인</button>
+      ${bkPending ? `<div class="bkok" role="alert"><b>이 백업을 불러올까요?</b><p class="note">${esc(bkPending.when)} 백업 · ${esc(bkSummary(bkPending.data))}</p><p class="note">지금 폰에 있는 내용은 이 백업으로 바뀌어요.</p>
+        <div class="bkrow"><button type="button" class="cta" data-bk="apply">불러오기</button><button type="button" class="ghost" data-bk="cancel">취소</button></div></div>` : ""}
+    </div>
+    <p class="note" id="bkMsg" aria-live="polite">${last ? `마지막 백업: ${esc(last)}` : "아직 백업한 적이 없어요. 저장한 백업은 카톡 ‘나에게 보내기’에 보관하면 편해요."}</p></section>`;
+}
+function bkMsg(t){ const m = document.getElementById("bkMsg"); if (m) m.textContent = t; }
+function bkMark(){ const d = new Date(); const t = `${d.getMonth()+1}월 ${d.getDate()}일 ${String(d.getHours()).padStart(2,"0")}:${String(d.getMinutes()).padStart(2,"0")}`; try { localStorage.setItem(BK_LS, t); } catch(e){} return t; }
+function bkParse(txt){
+  try {
+    const i = txt.indexOf("{"), j = txt.lastIndexOf("}"); if (i < 0 || j < i) return null;
+    const o = JSON.parse(txt.slice(i, j + 1));
+    if (!o || o.app !== "naengteol" || !o.data || typeof o.data !== "object" || Array.isArray(o.data)) return null;
+    const at = o.at ? new Date(o.at) : null;
+    return { data: o.data, when: at && !isNaN(at) ? `${at.getFullYear()}년 ${at.getMonth()+1}월 ${at.getDate()}일` : "날짜 모름" };
+  } catch(e){ return null; }
+}
+function bkRender(){ const y = window.scrollY; route(); window.scrollTo(0, y); }
+document.addEventListener("click", async e => {
+  const b = e.target.closest && e.target.closest("[data-bk]"); if (!b) return;
+  const k = b.dataset.bk, txt = backupJson(), name = `냉장고털기_백업_${todayStr()}.json`;
+  if (k === "file") {
+    try {
+      if (DL) { await DL.save({ filename: name, data: txt }); }
+      else { const url = URL.createObjectURL(new Blob([txt], { type: "application/json" })), a = document.createElement("a"); a.href = url; a.download = name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(url), 1000); }
+      bkMsg(`백업 파일을 저장했어요(${bkMark()}). 다운로드 폴더를 확인해 주세요.`);
+    } catch(err){ bkMsg(err && err.code === "declined" ? "저장을 취소했어요." : "파일로 저장할 수 없어요. ‘백업 글로 복사하기’를 이용해 주세요."); }
+  } else if (k === "send") {
+    if (window.__APP_CAN_SHARE && toApp({ type: "share", title: "냉장고 털기 백업", text: txt })) { bkMark(); bkMsg("공유 창에서 카카오톡 → ‘나에게’를 골라 보관하세요."); return; }
+    if (typeof navigator.share === "function" && !framed) { try { await navigator.share({ title: "냉장고 털기 백업", text: txt }); bkMark(); bkMsg("백업을 보냈어요."); return; } catch(err){ if (err && err.name === "AbortError") return; } }
+    bkMsg(await copyText(txt) ? `백업 글을 복사했어요(${bkMark()}). 카톡 ‘나에게’ 대화창에 붙여넣어 보관하세요.` : "복사가 막혀 있어요.");
+  } else if (k === "copy") {
+    bkMsg(await copyText(txt) ? `백업 글을 복사했어요(${bkMark()}). 카톡 ‘나에게’ 대화창에 붙여넣어 보관하세요.` : "복사가 막혀 있어요.");
+  } else if (k === "open") {
+    const box = document.getElementById("bkIn"); if (box) { box.hidden = !box.hidden; b.setAttribute("aria-expanded", String(!box.hidden)); }
+  } else if (k === "paste") {
+    const t = (document.getElementById("bkText") || {}).value || ""; const r = bkParse(t);
+    if (!r) { bkMsg("백업 글이 아니에요. 냉장고 털기에서 만든 백업을 통째로 붙여넣어 주세요."); return; }
+    bkPending = r; bkRender();
+  } else if (k === "apply" && bkPending) {
+    state = clean(bkPending.data); bkPending = null; save(); applyDisplay(); bkRender(); bkMsg("백업을 불러왔어요. 즐겨찾기와 기록이 돌아왔어요.");
+  } else if (k === "cancel") { bkPending = null; bkRender(); }
+});
+document.addEventListener("change", e => {
+  if (!e.target || e.target.id !== "bkFile" || !e.target.files || !e.target.files[0]) return;
+  const f = e.target.files[0];
+  if (f.size > 5e6) { bkMsg("파일이 너무 커요. 냉장고 털기 백업 파일인지 확인해 주세요."); return; }
+  const rd = new FileReader();
+  rd.onload = () => { const r = bkParse(String(rd.result || "")); if (!r) { bkMsg("냉장고 털기 백업 파일이 아니에요."); return; } bkPending = r; bkRender(); };
+  rd.onerror = () => bkMsg("파일을 읽지 못했어요.");
+  rd.readAsText(f);
+});
 
 /* 장보기 목록 보내기: 새 앱은 안드로이드 공유 창, 웹 브라우저는 기기 공유 창, 둘 다 안 되면 복사 */
 function shopShareText(){
