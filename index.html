@@ -227,6 +227,8 @@ body.has-bar .timers{bottom:92px}
 .rcats{display:flex;gap:5px;margin:2px 0 12px;flex-wrap:nowrap}.rcats button{flex:1 1 auto;min-width:0;min-height:38px;padding:0 8px;border-radius:19px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);font-weight:700;font-size:14px;white-space:nowrap}.rcats button[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
 .mtabs{display:flex;gap:6px;margin:2px 0 14px}.mtabs button{flex:1 1 0;min-width:0;min-height:40px;padding:0 6px;border-radius:20px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);font-weight:700;font-size:14px;white-space:nowrap;display:inline-flex;align-items:center;justify-content:center;gap:3px}.mtabs button[aria-selected="true"]{background:var(--ink);border-color:var(--ink);color:var(--bg)}.mtabs .n2{font-size:11px;min-width:17px;height:17px;border-radius:9px;background:var(--accent);color:#fff;display:inline-flex;align-items:center;justify-content:center;padding:0 4px}
 .whopop .xm-b{max-width:520px;max-height:86vh;overflow:auto;display:flex;flex-direction:column;gap:10px}.whopop .wpt{margin:0;font-size:18px;font-weight:800}.whopop .wps{margin:-4px 0 0;font-size:13.5px;color:var(--muted)}.whopop .alsub{margin:0}.whopop .xm-a{margin-top:6px}.whopop .xm-a .cta{flex:1}
+.card .why{display:block;margin-top:6px;font-size:12.5px;line-height:1.4;font-weight:700;color:var(--ok)}
+.fam{display:flex;flex-direction:column;gap:8px;margin-top:4px;padding-top:12px;border-top:1px solid var(--line)}.fam h4{margin:0;font-size:15px;font-weight:800}.fam small{font-size:12.5px;color:var(--muted);line-height:1.45}.famrow{display:flex;gap:6px}.famrow button{flex:1 1 0;min-width:0;min-height:44px;padding:4px 6px;border-radius:12px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);font-weight:700;font-size:14px;line-height:1.25}.famrow button[aria-checked="true"]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
 .whomini{padding:12px 14px;gap:8px}.wmh{margin:0;font-size:13px;color:var(--muted);font-weight:600}.wmchips{display:flex;gap:8px;flex-wrap:wrap}.wmchip{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 14px;border-radius:22px;border:1.5px solid var(--ink);background:var(--surface);font-weight:700;font-size:15px;color:var(--ink);white-space:nowrap}.wmchip i{font-style:normal;color:var(--accent);font-size:12px}.wmsub{font-size:13px;color:var(--muted)}.wm{display:flex;align-items:center;gap:10px}.wmt{flex:1;min-width:0;display:flex;flex-direction:column;line-height:1.45}.wmt b{font-size:15px;font-weight:800}.wmt small{font-size:13px;color:var(--muted)}
 .wmbtn{flex:none;min-height:40px;padding:0 14px;border-radius:20px;border:1.5px solid var(--line);background:var(--soft);font-weight:700;font-size:14px;color:var(--ink)}
 .expmini{display:flex;align-items:center;gap:8px;width:100%;min-height:42px;padding:0 12px;border:1px solid var(--line);border-radius:12px;background:var(--surface);font-size:14px;font-weight:700;color:var(--ink);text-align:left}.expmini svg{width:20px;height:20px;flex:none;fill:none;stroke:var(--accent);stroke-width:2;stroke-linecap:round}.expmini .et{flex:1}.expmini .es{font-size:13px;font-weight:600;color:var(--muted)}.expmini .chev{color:var(--muted)}
@@ -285,6 +287,30 @@ body.cooking .timers{z-index:40;bottom:110px}
 .cook-lock{font-size:12px;color:var(--muted);text-align:center;margin:0 0 10px}
 .cook-nav{display:grid;grid-template-columns:1fr 2fr;gap:10px;max-width:560px;width:100%;margin:0 auto}
 .cook-nav button{min-height:58px;font-size:17px}
+.cook-nav.one{grid-template-columns:1fr}
+.cook-nav.one button.cta{background:var(--accent);color:#fff;border:0;border-radius:14px;font-weight:800}
+.ck-tabs{display:grid;grid-template-columns:1fr 1fr;gap:8px;max-width:560px;width:100%;margin:12px auto 0}
+.ck-tabs button{min-height:44px;border:1.5px solid var(--line);background:var(--card,#fff);border-radius:12px;font-weight:800;font-size:14px;color:var(--ink);padding:4px 6px;word-break:keep-all}
+.ck-tabs button[aria-pressed="true"]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.ck-panel{flex:1;overflow:auto;max-width:560px;width:100%;margin:12px auto 10px;-webkit-overflow-scrolling:touch}
+.ck-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.ck-list button{display:flex;gap:10px;align-items:flex-start;width:100%;text-align:left;border:1.5px solid var(--line);background:var(--card,#fff);border-radius:12px;padding:12px;font-size:15px;line-height:1.45;color:var(--ink);min-height:48px}
+.ck-list .ck-n{flex:none;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:var(--line);font-weight:800;font-size:13px}
+.ck-list .ck-t{flex:1;word-break:keep-all}
+.ck-list em{flex:none;font-style:normal;font-size:12px;font-weight:800;color:var(--accent)}
+.ck-list .done{color:var(--muted)}
+.ck-list .done .ck-t{text-decoration:line-through}
+.ck-list .done .ck-n{background:var(--ok);color:#fff}
+.ck-list .now{border:2px solid var(--accent);font-weight:700}
+.ck-list .now .ck-n{background:var(--accent);color:#fff}
+.ck-panel h4{margin:6px 0 6px;font-size:15px}
+.ck-ings{list-style:none;margin:0 0 10px;padding:0;border:1.5px solid var(--line);border-radius:12px;background:var(--card,#fff)}
+.ck-ings li{display:flex;gap:8px;align-items:center;padding:11px 12px;font-size:16px;border-top:1px solid var(--line)}
+.ck-ings li:first-child{border-top:0}
+.ck-ings li span{flex:1}
+.ck-ings li b{font-variant-numeric:tabular-nums}
+.ck-ings li small{font-size:11px;font-weight:800;color:var(--accent);border:1px solid currentColor;border-radius:6px;padding:1px 5px}
+.ck-hint{font-size:12.5px;color:var(--muted);margin:8px 0 0;text-align:center}
 .cook-nav button:first-child{border:2px solid var(--ink);background:transparent;border-radius:14px;font-weight:800}
 .cook-nav button:disabled{opacity:.35}
 .sharetext{font-size:13px;line-height:1.55;background:var(--soft)}
@@ -1273,7 +1299,7 @@ const KEEP = {
 
 /* ---------- 상태 ---------- */
 const LS = "naengteol-v1";
-const DEF = { serv: 2, shop: [], fav: [], log: {}, recent: [], allergy: [], alnone: false, dislike: [], tmax: 0, often: true, isort: "", iflat: false, bst: 2, memo: {}, plan: [[],[],[],[],[],[],[]], meal: [], ramen: [], rfav: [], rmemo: {}, theme: "auto", fs: 0, fit: true, goal: 2000, expOn: true, exp: {}, whoSet: false };
+const DEF = { spmax: 3, serv: 2, shop: [], fav: [], log: {}, recent: [], allergy: [], alnone: false, dislike: [], tmax: 0, often: true, isort: "", iflat: false, bst: 2, memo: {}, plan: [[],[],[],[],[],[],[]], meal: [], ramen: [], rfav: [], rmemo: {}, theme: "auto", fs: 0, fit: true, goal: 2000, expOn: true, exp: {}, whoSet: false };
 const DEF_JSON = JSON.stringify(DEF);
 let state = Object.assign({ sel: [...SEASON.filter(x => !RARE_SEA.includes(x)), ...EXAMPLE], custom: [], fresh: true, age: 4 }, JSON.parse(DEF_JSON));
 // 저장된 값은 형식이 깨져 있을 수 있으니 항목마다 검사해서 쓸 수 있는 것만 살린다
@@ -1290,7 +1316,7 @@ function clean(s){
   const okName = x => names.has(x) || /^ext:\d{1,7}$/.test(x);
   const out = { sel: strs(s.sel, x => KNOWN.includes(x)), custom: strs(s.custom).map(x => x.slice(0, 12)), fresh: false,
     age: Number.isInteger(s.age) && s.age >= 0 && s.age <= 4 ? s.age : 4,
-    serv: [1,2,3,4].includes(s.serv) ? s.serv : 2,
+    serv: [1,2,3,4].includes(s.serv) ? s.serv : 2, spmax: [0,1,3].includes(s.spmax) ? s.spmax : 3,
     shop: [], fav: strs(s.fav, okName), log: {}, recent: strs(s.recent, x => KNOWN.includes(x)).slice(0, 8),
     allergy: strs(s.allergy, x => x in ALLERGY), alnone: s.alnone === true, dislike: strs(s.dislike).map(x => x.slice(0, 12)).slice(0, 30), tmax: [0, 15, 30, 60].includes(s.tmax) ? s.tmax : 0, often: s.often !== false, isort: ["asc", "desc"].includes(s.isort) ? s.isort : "", iflat: s.iflat === true, bst: [1, 2, 3, 4].includes(s.bst) ? s.bst : 2, memo: {}, plan: [[],[],[],[],[],[],[]], meal: [], ramen: strs(s.ramen, x => /^[a-z]{2,12}$/.test(x)).slice(0, 40), rfav: strs(s.rfav, x => /^[a-z]{2,12}$/.test(x)).slice(0, 40), rmemo: {},
     theme: ["auto","light","dark"].includes(s.theme) ? s.theme : "auto", fs: [0,1,2].includes(s.fs) ? s.fs : 0, fit: s.fit !== false, whoSet: s.whoSet !== false,
@@ -1374,7 +1400,11 @@ function fitsAge(r){
 }
 /* 개인 맞춤: 싫어하는 재료, 조리 시간, 자주 먹는 요리 */
 const disliked = n => state.dislike.some(d => { const c = canon(d); return n === c || sameIng(n, c); });
-function fitsTaste(r){ return !r.main.some(disliked) && (!state.tmax || r.min <= state.tmax); }
+function fitsTaste(r){ return !r.main.some(disliked) && (!state.tmax || r.min <= state.tmax) && fitsSpice(r); }
+// 매운 정도: 0 안 매운 것만, 1 조금 매운 것까지, 3 제한 없음 (맵기 값은 참고용)
+function fitsSpice(r){ return state.spmax >= 3 || (r.age[2] || 0) <= state.spmax; }
+const HOT_EXT = [/고춧가루|고추장|청양|고추기름|페퍼론치노|칠리|핫소스|라조|마라|불닭|땡초/, /청양|페퍼론치노|칠리|핫소스|마라|불닭|땡초/];
+function extSpiceOk(x){ if (state.spmax >= 3) return true; const re = HOT_EXT[state.spmax]; return !re.test(x.n) && !x.i.some(g => re.test(g)); }
 function oftenScore(r){
   if (!state.often) return 0;
   const cnt = n => (state.log[n] || []).length + (state.fav.includes(n) ? 2 : 0);
@@ -1382,8 +1412,33 @@ function oftenScore(r){
   const like = top.length ? r.main.filter(n => top.some(t => t !== r && t.main.includes(n))).length * 0.5 : 0;
   return cnt(r.name) + like;
 }
+// 유통기한이 3일 안에 끝나는(또는 지난) 내 재료 중 이 요리에 들어가는 것
+function soonIngs(r){
+  if (!state.expOn) return [];
+  return [...r.main, ...r.opt].filter(n => state.exp[n] && state.sel.includes(n) && dLeft(state.exp[n]) <= 3);
+}
+// 자주 해 먹는 요리(기록·즐겨찾기 상위 5개)
+function oftenTop(){
+  if (!state.often) return [];
+  const cnt = n => (state.log[n] || []).length + (state.fav.includes(n) ? 2 : 0);
+  return RECIPES.map(x => [x, cnt(x.name)]).filter(([, c]) => c > 0).sort((a, b) => b[1] - a[1]).slice(0, 5).map(([x]) => x);
+}
+// 추천 이유 한 줄 (최대 2가지). 카드의 시간·부족 재료 표시와 겹치지 않게
+function whyText(m){
+  const r = m.r, out = [], log = state.log[r.name] || [];
+  const soon = soonIngs(r); if (soon.length) out.push(`유통기한 임박한 ${soon.slice(0, 2).join("·")}${josa(soon[Math.min(1, soon.length - 1)], "을/를")} 써요`);
+  if (log.length >= 2) out.push(`${log.length}번 만든 우리 집 요리`);
+  else if (state.fav.includes(r.name)) out.push("즐겨찾기한 요리");
+  else if (log.length === 1) out.push("전에 만들어 본 요리");
+  else { const t = oftenTop().find(x => x !== r && catOf(x.name) === catOf(r.name) && x.main.some(n => r.main.includes(n))); if (t) out.push(`자주 해 먹는 ${t.name}${josa(t.name, "과/와")} 비슷해요`); }
+  if (out.length < 2) { if (r.level <= 1.5 && r.min <= 15) out.push("쉽고 빨라요"); else if (r.min <= 15) out.push("15분이면 돼요"); else if (r.level <= 1.5) out.push("쉬운 요리"); }
+  if (out.length < 2 && state.spmax === 0) out.push("안 매운 요리");
+  if (out.length < 2 && !m.miss.length && m.got >= 3) out.push(`고른 재료 ${m.got}개를 써요`);
+  return out.slice(0, 2).join(" · ");
+}
+function josa(w, pair){ const [a, b] = pair.split("/"); const c = (w || "").charCodeAt((w || "").length - 1); return (c >= 0xAC00 && c <= 0xD7A3 && (c - 0xAC00) % 28) ? a : b; }
 function ranked(){
-  const all = RECIPES.filter(r => fitsAge(r) && fitsAllergy(r) && fitsTaste(r)).map(match).map(m => (m.pref = oftenScore(m.r), m))
+  const all = RECIPES.filter(r => fitsAge(r) && fitsAllergy(r) && fitsTaste(r)).map(match).map(m => (m.pref = oftenScore(m.r) + 1.5 * soonIngs(m.r).length + (m.r.level <= 1.5 ? 0.3 : 0), m))
     .sort((a,b) => a.miss.length - b.miss.length || b.pref - a.pref || b.got - a.got || a.r.min - b.r.min);
   return {
     ready: all.filter(m => m.miss.length === 0),
@@ -1828,22 +1883,28 @@ function whoMini(){
   const a = state.age === 0 ? ageName() : AGES[state.age][0];
   const al = state.alnone ? "알레르기 없음" : state.allergy.length ? "알레르기 " + state.allergy.length + "개 뺌" : "알레르기 확인 안 함";
   const sub = [state.dislike.length ? `싫어하는 재료 ${state.dislike.length}개` : ""].filter(Boolean).join(" · ");
-  return `<section class="group who whomini"><p class="wmh">눌러서 바꿀 수 있어요</p><div class="wmchips"><button type="button" class="wmchip" data-whoedit="age" aria-label="누가 먹나요: ${esc(a)}. 바꾸기"><span aria-hidden="true">👤</span> ${esc(a)} <i aria-hidden="true">▾</i></button><button type="button" class="wmchip" data-whoedit="al" aria-label="${al}. 알레르기 바꾸기"><span aria-hidden="true">⚠</span> ${al} <i aria-hidden="true">▾</i></button></div>${sub ? `<small class="wmsub">${sub}</small>` : ""}${state.expOn ? `<button type="button" class="expmini" data-go="expiry"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></svg><span class="et">유통기한 입력</span>${expSummary()}<span aria-hidden="true" class="chev">›</span></button>` : ""}</section>${whoPopHtml()}`;
+  return `<section class="group who whomini"><p class="wmh">눌러서 바꿀 수 있어요</p><div class="wmchips"><button type="button" class="wmchip" data-whoedit="age" aria-label="누가 먹나요: ${esc(a)}. 바꾸기"><span aria-hidden="true">👤</span> ${esc(a)} · ${state.serv === 4 ? "4명+" : state.serv + "명"}${state.spmax === 0 ? " · 안 맵게" : state.spmax === 1 ? " · 조금 맵게" : ""} <i aria-hidden="true">▾</i></button><button type="button" class="wmchip" data-whoedit="al" aria-label="${al}. 알레르기 바꾸기"><span aria-hidden="true">⚠</span> ${al} <i aria-hidden="true">▾</i></button></div>${sub ? `<small class="wmsub">${sub}</small>` : ""}${state.expOn ? `<button type="button" class="expmini" data-go="expiry"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></svg><span class="et">유통기한 입력</span>${expSummary()}<span aria-hidden="true" class="chev">›</span></button>` : ""}</section>${whoPopHtml()}`;
 }
 // 나이·알레르기 바꾸기 팝업 (요약 상자의 버튼마다 따로)
 function whoPopHtml(){
   if (!whoPop) return "";
   const body = whoPop === "age"
-    ? `<h3 id="whoPopT" class="wpt">누가 먹나요?</h3><p class="wps">나이에 맞는 요리만 추천해요</p>${agePicker()}${stagePicker()}`
+    ? `<h3 id="whoPopT" class="wpt">누가 먹나요?</h3><p class="wps">나이에 맞는 요리만 추천해요</p>${agePicker()}${stagePicker()}${famPicker()}`
     : `<div class="alhead"><h3 id="alH" class="wpt${state.alnone ? " off" : ""}"><span aria-hidden="true">⚠</span> <span id="whoPopT">알레르기 있는 재료</span></h3><label class="alnone"><input type="checkbox" data-alnone ${state.alnone ? "checked" : ""}> 알레르기 없음</label></div><p class="alsub${state.alnone ? " off" : ""}" id="alSub">${state.alnone ? "알레르기 걸러내기를 쓰지 않아요." : "골라 두면 그 재료가 주재료인 요리는 빼요"}</p>${allergyPicker()}`;
   return `<div class="xmodal whopop" id="whoPop"><div class="xm-b" role="dialog" aria-modal="true" aria-labelledby="whoPopT">${body}<div class="xm-a"><button type="button" class="cta" data-whopop="">완료</button></div></div></div>`;
+}
+function famPicker(){
+  const pp = [1,2,3,4].map(n => `<button type="button" role="radio" aria-checked="${state.serv === n}" data-people="${n}">${n === 4 ? "4명 이상" : n + "명"}</button>`).join("");
+  const sp = [[0, "안 매운 것만"], [1, "조금 매운 것까지"], [3, "매운 것도 좋아요"]].map(([v, t]) => `<button type="button" role="radio" aria-checked="${state.spmax === v}" data-spmax="${v}">${t}</button>`).join("");
+  return `<div class="fam"><h4 id="famPT">보통 몇 명이 먹나요?</h4><div class="famrow" role="radiogroup" aria-labelledby="famPT">${pp}</div><small>요리 재료량이 이 인원에 맞춰져요. 요리 화면에서 그때그때 바꿀 수도 있어요.</small>
+    <h4 id="famST">매운 정도</h4><div class="famrow" role="radiogroup" aria-labelledby="famST">${sp}</div><small>${state.spmax >= 3 ? "매운 요리도 함께 추천해요." : "이보다 매운 요리는 추천에서 빼요."} 맵기는 참고용이니, 고춧가루·청양고추는 입맛에 맞게 줄여 주세요.</small></div>`;
 }
 function closeWhoPop(){ const k = whoPop; whoPop = ""; const y = window.scrollY; route(); window.scrollTo(0, y); const c = document.querySelector(`[data-whoedit="${k}"]`); if (c) c.focus({preventScroll: true}); }
 function viewIngredients(){
   steps(0);
   const customChips = sortI(state.custom).map(c => `<button type="button" class="tile custom" aria-pressed="true" data-rm="${esc(c)}" aria-label="${esc(c)} 빼기"><span class="tile-pic">${icon(c)}</span><span class="tile-n">${esc(c)}</span></button>`).join("");
   $view.innerHTML = `
-    ${!state.whoSet || whoEdit ? `<section class="group who"><h3>누가 먹나요? <small>나이에 맞는 요리만 추천해요</small></h3>${agePicker()}${stagePicker()}
+    ${!state.whoSet || whoEdit ? `<section class="group who"><h3>누가 먹나요? <small>나이에 맞는 요리만 추천해요</small></h3>${agePicker()}${stagePicker()}${famPicker()}
       <div class="alhead"><h3 id="alH" class="${state.alnone ? "off" : ""}"><span aria-hidden="true">⚠</span> 알레르기 있는 재료</h3><label class="alnone"><input type="checkbox" data-alnone ${state.alnone ? "checked" : ""}> 알레르기 없음</label></div><p class="alsub${state.alnone ? " off" : ""}" id="alSub">${state.alnone ? "알레르기 걸러내기를 쓰지 않아요." : "골라 두면 그 재료가 주재료인 요리는 빼요"}</p>${allergyPicker()}<button type="button" class="cta wide whodone" data-whodone>${state.whoSet ? "완료" : "다 골랐어요"}</button></section>
     ${state.expOn ? `<button type="button" class="expbtn" data-go="expiry"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></svg><span class="et"><b>유통기한 입력</b><small>기한이 지나면 앱을 열 때 알려 줘요</small></span>${expSummary()}</button><p class="expnote">이 기능은 <a href="#settings" data-go="settings">설정</a>에서 켜고 끌 수 있어요.</p>` : ""}` : whoMini()}
     <h2>지금 집에 있는 재료를 골라 주세요</h2>
@@ -1895,7 +1956,7 @@ function card(m, inRec){
   const r = m.r;
   const pill = m.miss.length ? `<span class="pill need">${esc(m.miss.join(", "))}만 더</span>` : `${inRec ? "" : `<span class="pill ok">바로 가능</span>`}${m.subs && m.subs.length ? `<span class="pill sub">${esc(m.subs.map(([n,sb]) => n + "→" + sb.expr).join(", "))}</span>` : ""}`;
   return `<button type="button" class="card" data-go="recipe-${r.id}">${state.fav.includes(r.name) ? `<span class="favmark" aria-label="즐겨찾기">♥</span>` : ""}${art(r.art, r.name)}
-    <span class="card-b"><strong>${r.name}</strong><span class="meta">${r.min}분 · ${ageForR(r)}</span><span class="cardrow">${stars(r.level).replace("<b>", "<b>난이도 ")}${spice(r.age[2])}</span>${pill}${alOn().length && alItems(r, alOn()).items.length ? `<span class="pill al">⚠ 알레르기 재료 확인</span>` : ""}${state.dislike.length && r.opt.some(disliked) ? `<span class="pill agechk">싫어하는 재료는 빼고</span>` : ""}</span></button>`;
+    <span class="card-b"><strong>${r.name}</strong><span class="meta">${r.min}분 · ${ageForR(r)}</span><span class="cardrow">${stars(r.level).replace("<b>", "<b>난이도 ")}${spice(r.age[2])}</span>${pill}${alOn().length && alItems(r, alOn()).items.length ? `<span class="pill al">⚠ 알레르기 재료 확인</span>` : ""}${state.dislike.length && r.opt.some(disliked) ? `<span class="pill agechk">싫어하는 재료는 빼고</span>` : ""}${inRec ? (w => w ? `<span class="why"><span aria-hidden="true">💡</span> ${esc(w)}</span>` : "")(whyText(m)) : ""}</span></button>`;
 }
 // ── 식품안전나라 레시피(recipes.json): 앱 기본 레시피에 없는 재료도 찾을 수 있게 ──
 let EXT = null, extLoading = null, extShown = 12, extType = "all", extCat = null;
@@ -2002,7 +2063,7 @@ function extMatches(){
   const own = new Set(RECIPES.map(r => r.name)), bl = [...blocked()];
   const dis = state.dislike.map(d => canon(d));
   const mineX = k => state.often ? (state.log["ext:" + k] || []).length + (state.fav.includes("ext:" + k) ? 2 : 0) : 0;
-  return EXT.filter(x => !own.has(x.n) && !extAllergic(x, bl) && extAgeOk(x) && !(dis.length && x.i.some(g => { const t = normI(g); return dis.some(c => t === c || sameIng(t, c)); })))
+  return EXT.filter(x => !own.has(x.n) && !extAllergic(x, bl) && extAgeOk(x) && extSpiceOk(x) && !(dis.length && x.i.some(g => { const t = normI(g); return dis.some(c => t === c || sameIng(t, c)); })))
     .map(x => scoreExt(x, mine, cus))
     .filter(m => m.got.length).sort((a, b) => b.gotC - a.gotC || mineX(b.x.s) - mineX(a.x.s) || b.got.length - a.got.length || a.need - b.need || a.x.s - b.x.s);
 }
@@ -2903,7 +2964,7 @@ async function lockScreen(){
 }
 function openCook(id){
   const r = RECIPES.find(x => x.id === id); if (!r) return;
-  COOK = { r, i: 0, lock: null };
+  COOK = { r, i: 0, lock: null, panel: null };
   lockScreen().then(ok => { if (COOK) { COOK.lock = ok; renderCook(); } });
   renderCook();
 }
@@ -2921,12 +2982,24 @@ function renderCook(){
   const {r, i} = COOK, n = r.steps.length, s = r.steps[i], t = stepTime(s), last = i === n - 1;
   o.innerHTML = `<div class="cook-top"><b>${r.name}</b><span>${i+1} / ${n}</span><button type="button" data-cookclose>닫기</button></div>
     <div class="cook-bar"><i style="width:${(i+1)/n*100}%"></i></div>
-    <div class="cook-body"><span class="cook-no">${i+1}</span><p>${s}</p>
-      ${t ? `<button type="button" class="tbtn big" data-timer="${t[0]}" data-label="${r.name} ${i+1}단계"><span aria-hidden="true">⏱</span> ${t[1]} 타이머 시작</button>` : ""}</div>
+    <div class="ck-tabs" role="group" aria-label="요리 모드 보기"><button type="button" data-cookpanel="steps" aria-pressed="${COOK.panel === "steps"}"><span aria-hidden="true">📋</span> 전체 단계</button><button type="button" data-cookpanel="ings" aria-pressed="${COOK.panel === "ings"}"><span aria-hidden="true">🥕</span> 재료 보기 (${cookServ(r)})</button></div>
+    ${COOK.panel === "steps" ? `<div class="ck-panel"><ol class="ck-list">${r.steps.map((x, k) => `<li><button type="button" data-cookjump="${k}" class="${k < i ? "done" : k === i ? "now" : ""}" ${k === i ? 'aria-current="step"' : ""}><span class="ck-n" aria-hidden="true">${k < i ? "✓" : k + 1}</span><span class="ck-t">${x}</span>${k === i ? `<em>지금</em>` : ""}</button></li>`).join("")}</ol><p class="ck-hint">단계를 누르면 그 단계로 바로 가요.</p></div>`
+    : COOK.panel === "ings" ? `<div class="ck-panel">${cookIngs(r)}</div>`
+    : `<div class="cook-body"><span class="cook-no">${i+1}</span><p>${s}</p>
+      ${t ? `<button type="button" class="tbtn big" data-timer="${t[0]}" data-label="${r.name} ${i+1}단계"><span aria-hidden="true">⏱</span> ${t[1]} 타이머 시작</button>` : ""}</div>`}
     <p class="cook-lock">${COOK.lock === null ? "" : COOK.lock ? "요리하는 동안 화면이 꺼지지 않게 해 두었어요." : "이 화면에서는 화면 켜짐 유지를 쓸 수 없어요. 휴대폰 화면 자동 꺼짐 시간을 늘려 주세요."}</p>
-    <div class="cook-nav"><button type="button" data-cookmove="-1" ${i ? "" : "disabled"}>이전</button>
-      ${last ? `<button type="button" class="cta" data-made="${r.name}" data-cookdone>다 만들었어요</button>` : `<button type="button" class="cta" data-cookmove="1">다음 단계</button>`}</div>`;
-  const f = o.querySelector('[data-cookmove="1"], [data-cookdone]'); if (f) f.focus({preventScroll:true});
+    ${COOK.panel ? `<div class="cook-nav one"><button type="button" class="cta" data-cookpanel="">${i+1}단계 화면으로 돌아가기</button></div>` : `<div class="cook-nav"><button type="button" data-cookmove="-1" ${i ? "" : "disabled"}>이전</button>
+      ${last ? `<button type="button" class="cta" data-made="${r.name}" data-cookdone>다 만들었어요</button>` : `<button type="button" class="cta" data-cookmove="1">다음 단계</button>`}</div>`}`;
+  const f = o.querySelector(COOK.panel ? '.ck-tabs [aria-pressed="true"]' : '[data-cookmove="1"], [data-cookdone]'); if (f) f.focus({preventScroll:true});
+  if (COOK.panel === "steps") { const c = o.querySelector('.ck-list .now'); if (c) c.scrollIntoView({block:"center"}); }
+}
+function cookServ(r){ return SERV[r.name] || (state.serv === 4 ? "4인분" : state.serv + "인분"); }
+// 요리 모드 재료: 레시피 화면과 같은 인분 계산을 쓴다
+function cookIngs(r){
+  const am = AMT[r.name] || {}, f = !SERV[r.name] ? state.serv / BASE_SERV : 1;
+  const row = n => `<li><span>${esc(n)}</span><b>${esc(scaleAmt(am[n] || "적당량", f))}</b>${n === "물" || has(n) ? "" : `<small>없음</small>`}</li>`;
+  const sec = (h, list) => list.length ? `<h4>${h}</h4><ul class="ck-ings">${list.map(row).join("")}</ul>` : "";
+  return `${sec("주재료", r.main)}${sec("양념·부재료", [...r.opt, ...r.sea])}${am["물"] && !r.main.concat(r.opt, r.sea).includes("물") ? sec("그 밖에", ["물"]) : ""}<p class="ck-hint">${SERV[r.name] ? "이 요리는 정해진 양으로 만들어요." : "인원은 설정의 ‘누가 먹나요?’에서 바꿀 수 있어요."}</p>`;
 }
 function cookMove(d){ if (!COOK) return; COOK.i = Math.max(0, Math.min(COOK.r.steps.length - 1, COOK.i + d)); renderCook(); }
 document.addEventListener("keydown", e => { if (e.key === "Escape" && whoPop) { closeWhoPop(); return; } if (e.key === "Escape" && whoOpen) { setWho(false); return; } });
@@ -3163,6 +3236,8 @@ document.addEventListener("click", e => {
   if (b.dataset.whoopen){ setWho(true); return; }
   if (b.hasAttribute("data-whoedit")){ const k = b.dataset.whoedit; if (state.whoSet && (k === "age" || k === "al")) { whoPop = k; const y = window.scrollY; route(); window.scrollTo(0, y); const f = document.querySelector('#whoPop [aria-checked="true"], #whoPop button'); if (f) f.focus({preventScroll: true}); return; } whoEdit = true; route(); return; }
   if (b.dataset.whopop !== undefined){ closeWhoPop(); return; }
+  if (b.dataset.people){ state.serv = +b.dataset.people; save(); const y = window.scrollY; route(); window.scrollTo(0, y); const f = document.querySelector(`#whoPop [data-people="${state.serv}"]`); if (f) f.focus({preventScroll: true}); return; }
+  if (b.dataset.spmax !== undefined){ state.spmax = +b.dataset.spmax; save(); const y = window.scrollY; route(); window.scrollTo(0, y); const f = document.querySelector(`#whoPop [data-spmax="${state.spmax}"]`); if (f) f.focus({preventScroll: true}); return; }
   if (b.dataset.shopbuy !== undefined){ shopBuyOpen = b.dataset.shopbuy === "1"; viewShop(); return; }
   if (b.dataset.buyrow !== undefined){ shopRow = shopRow === b.dataset.buyrow ? "" : b.dataset.buyrow; viewShop(); return; }
   if (b.hasAttribute("data-mic")){ micStart(); return; }
@@ -3246,6 +3321,10 @@ document.addEventListener("click", e => {
     state.plan = [[],[],[],[],[],[],[]]; save(); route();
   } else if (b.dataset.cook){
     openCook(+b.dataset.cook);
+  } else if (b.dataset.cookpanel !== undefined && COOK){
+    COOK.panel = b.dataset.cookpanel && COOK.panel !== b.dataset.cookpanel ? b.dataset.cookpanel : null; renderCook();
+  } else if (b.dataset.cookjump !== undefined && COOK){
+    COOK.i = Math.max(0, Math.min(COOK.r.steps.length - 1, +b.dataset.cookjump)); COOK.panel = null; renderCook();
   } else if (b.dataset.cookmove){
     cookMove(+b.dataset.cookmove);
   } else if (b.hasAttribute("data-cookclose")){
