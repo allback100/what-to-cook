@@ -234,7 +234,7 @@ body.has-bar .timers{bottom:92px}
 .expmini{display:flex;align-items:center;gap:8px;width:100%;min-height:42px;padding:0 12px;border:1px solid var(--line);border-radius:12px;background:var(--surface);font-size:14px;font-weight:700;color:var(--ink);text-align:left}.expmini svg{width:20px;height:20px;flex:none;fill:none;stroke:var(--accent);stroke-width:2;stroke-linecap:round}.expmini .et{flex:1}.expmini .es{font-size:13px;font-weight:600;color:var(--muted)}.expmini .chev{color:var(--muted)}
 .setcard{border:1px solid var(--line);border-radius:16px;background:var(--surface);box-shadow:0 1px 3px rgba(20,34,30,.06);overflow:hidden;margin:0 0 16px}
 .srow{display:flex;align-items:center;gap:10px;width:100%;min-height:54px;padding:0 16px;border:0;border-top:1px solid var(--line);background:transparent;font-size:15px;color:var(--ink);text-align:left}
-.srow:first-child{border-top:0}.srow .si{width:24px;text-align:center;font-size:18px;flex:none}.srow .sl{font-weight:800;flex:none}.srow .sv{flex:1;min-width:0;text-align:right;color:var(--muted);font-weight:600;font-size:14px}.srow .sv .es{font-size:14px}.srow i{font-style:normal;color:var(--accent);font-size:20px;flex:none}
+.srow:first-child{border-top:0}.srow .si{width:38px;height:38px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex:none}.srow .si svg{width:26px;height:26px;display:block}.srow .sl{font-weight:800;flex:none}.srow .sv{flex:1;min-width:0;text-align:right;color:var(--muted);font-weight:600;font-size:14px}.srow .sv .es{font-size:14px}.srow i{font-style:normal;color:var(--accent);font-size:20px;flex:none}
 .srow.need .sv{color:var(--accent);font-weight:800}
 .whodone{margin-top:4px}
 .group.who{border:2px solid var(--ink);border-radius:16px;box-shadow:0 2px 6px rgba(20,34,30,.1)}
@@ -454,7 +454,7 @@ html{overflow-x:hidden}
 .st{position:relative;display:inline-block;color:var(--dim);letter-spacing:1px;font-size:15px;line-height:1;white-space:nowrap}
 @supports (-webkit-text-stroke:1px #000){.st{color:transparent;-webkit-text-stroke:1.1px var(--dim)}}   /* 빈 별은 테두리만 */
 .st i{position:absolute;left:0;top:0;overflow:hidden;color:var(--yolk);font-style:normal;-webkit-text-stroke:.8px color-mix(in srgb,var(--yolk) 60%,var(--ink))}
-.lvl{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:700}
+.lvl{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:700}.lvl .stars b,.lvl .spice b{font-size:13px}
 .cred a{color:inherit}
 .cred a{white-space:nowrap}
 .fitx{white-space:nowrap;overflow-wrap:normal;display:block;overflow:hidden;align-self:stretch;max-width:100%}
@@ -565,7 +565,7 @@ dl.keep dd b{display:inline-block;font-size:12px;background:var(--soft);border:1
 .gl b{font-variant-numeric:tabular-nums}.gl b.over,.nabar i.over{color:var(--accent)}
 .nabar i.over{background:var(--accent)}
 .randbox{display:flex;flex-direction:column;gap:8px;margin-bottom:14px}
-.spin{display:flex;align-items:center;justify-content:center;min-height:64px;border-radius:14px;border:2px solid var(--accent);background:var(--surface);padding:6px 12px;text-align:center;overflow:hidden}
+.spin{display:flex;align-items:center;justify-content:center;min-height:92px;border-radius:14px;border:2px solid var(--accent);background:var(--surface);padding:6px 12px;text-align:center;overflow:hidden}
 .spin span{font-weight:800;font-size:20px;line-height:1.25;overflow-wrap:anywhere;animation:spintick .14s ease-out}
 @keyframes spintick{from{transform:translateY(-16px);opacity:.25}to{transform:none;opacity:1}}
 .grid.one{grid-template-columns:1fr}
@@ -648,9 +648,26 @@ h2{font-family:var(--body);font-weight:800;font-size:22px;line-height:1.35;lette
 .agefold summary::-webkit-details-marker{display:none}
 .agefold summary b{color:var(--ink)}.agefold summary span{margin-left:auto;font-size:13px;font-weight:800;color:var(--ink);text-decoration:underline;text-underline-offset:3px}
 .agefold[open] summary span{visibility:hidden}
-.cardrow{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px}
+.cardrow{display:flex;flex-direction:column;align-items:flex-start;gap:3px}.cardrow .lvl{font-size:12px;gap:6px}
 .cardrow .stars b,.cardrow .spice b{font-size:12px;font-weight:700;color:var(--muted)}   /* 난이도·맵기 글자 같은 모양 */
 .randbox .rbtn{font-size:14px}
+.rcard{display:flex;align-items:center;gap:12px;width:100%;padding:12px 14px;border:1px solid var(--line);border-radius:16px;background:var(--surface);box-shadow:0 1px 3px rgba(20,34,30,.06);text-align:left;color:var(--ink)}
+.rcard:active{filter:brightness(.97)}.rcard:disabled{opacity:1}
+.rcard .rdice{width:44px;height:44px;border-radius:12px;background:var(--soft);display:flex;align-items:center;justify-content:center;font-size:24px;flex:none}
+.rcard .rtx{flex:1;min-width:0;line-height:1.35}.rcard .rtx b{display:block;font-size:15px;font-weight:800}.rcard .rtx small{font-size:12.5px;color:var(--muted)}
+.rcard .rgo{flex:none;padding:8px 14px;border-radius:999px;background:var(--accent);color:var(--accent-ink);font-weight:800;font-size:13px}
+.rcard.rolling .rdice{animation:dieroll .55s linear infinite}.rcard.rolling .rgo{opacity:.55}
+@keyframes dieroll{0%{transform:rotate(0) scale(1)}25%{transform:rotate(90deg) scale(1.12)}50%{transform:rotate(180deg) scale(1)}75%{transform:rotate(270deg) scale(1.12)}100%{transform:rotate(360deg) scale(1)}}
+.rl{display:flex;flex-direction:column;align-items:center;gap:2px;width:100%}.rl .rl-s{font-size:13px;font-weight:700;color:var(--muted);opacity:.55;line-height:1.2;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rl .rl-c{font-weight:800;font-size:20px;line-height:1.3;animation:spintick .14s ease-out;max-width:100%;overflow-wrap:anywhere}.rl .rl-c i{font-style:normal;color:var(--accent);font-size:15px;margin:0 6px}
+.spin.wheelbox{flex-direction:column;min-height:0;padding:14px 12px 10px;gap:4px;overflow:visible}
+.wheelwrap{position:relative;width:260px;height:260px;max-width:100%}.wheelwrap .wheel{width:100%;height:100%;display:block;filter:drop-shadow(0 2px 6px rgba(20,34,30,.18))}
+.wheelwrap .wg{transform-box:view-box}
+.wpoint{position:absolute;left:50%;top:-6px;transform:translateX(-50%);width:0;height:0;border-left:11px solid transparent;border-right:11px solid transparent;border-top:20px solid var(--accent);z-index:2;filter:drop-shadow(0 1px 2px rgba(0,0,0,.3))}
+.wname{margin:0;min-height:26px;font-size:18px;font-weight:800;text-align:center}
+.spin.done{animation:spinpop .4s ease-out}@keyframes spinpop{0%{transform:scale(1)}50%{transform:scale(1.04)}100%{transform:scale(1)}}
+@media(prefers-reduced-motion:reduce){.rcard.rolling .rdice,.spin.done{animation:none}}
+
 
 /* ── 유통기한 ── */
 .expbtn{width:100%;min-height:60px;display:flex;align-items:center;gap:12px;padding:12px 16px;border:1px solid var(--line);border-radius:16px;background:var(--surface);box-shadow:0 1px 3px rgba(20,34,30,.06);font-size:14px;margin:-2px 0 16px;text-align:left}
@@ -1918,12 +1935,13 @@ function filterTiles(q){
   if (hint) { if (q) hint.textContent = hits ? `'${q}' 검색 결과 ${hits}개` : ""; else hint.innerHTML = "목록에 없으면 이름을 쓰고 <b>추가</b>를 눌러요"; }
   const tb = document.getElementById("itabs"); if (tb) tb.hidden = !!q;
 }
+const IC_FAM = `<svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="13" cy="11.4" r="4.4" fill="#F6CBA3"/><path d="M8.6 11.4a4.4 4.4 0 0 1 8.8 0c-2.64 -2.2 -6.16 -2.2 -8.8 0z" fill="#6b4a2f"/><circle cx="11.46" cy="11.84" r="0.528" fill="#5a4636"/><circle cx="14.54" cy="11.84" r="0.528" fill="#5a4636"/><path d="M11.68 13.38q1.32 1.1 2.64 0" stroke="#5a4636" stroke-width="0.528" fill="none" stroke-linecap="round"/><path d="M5.5 27.8v-4.95a7.5 6.050000000000001 0 0 1 15 0v4.95z" fill="#4FA777"/><circle cx="27" cy="12" r="4" fill="#F6CBA3"/><path d="M23 12a4 4 0 0 1 8 0c-2.4 -2.0 -5.6 -2.0 -8 0z" fill="#3b2c22"/><circle cx="25.6" cy="12.4" r="0.48" fill="#5a4636"/><circle cx="28.4" cy="12.4" r="0.48" fill="#5a4636"/><path d="M25.8 13.8q1.2 1.0 2.4 0" stroke="#5a4636" stroke-width="0.48" fill="none" stroke-linecap="round"/><path d="M20.0 27v-4.5a7.0 5.5 0 0 1 14 0v4.5z" fill="#5B9BDB"/><circle cx="20" cy="21.4" r="3.4" fill="#F6CBA3"/><path d="M16.6 21.4a3.4 3.4 0 0 1 6.8 0c-2.04 -1.7 -4.76 -1.7 -6.8 0z" fill="#8a5a2b"/><circle cx="18.81" cy="21.74" r="0.408" fill="#5a4636"/><circle cx="21.19" cy="21.74" r="0.408" fill="#5a4636"/><path d="M18.98 22.93q1.02 0.85 2.04 0" stroke="#5a4636" stroke-width="0.408" fill="none" stroke-linecap="round"/><path d="M14.5 33.8v-3.6a5.5 4.4 0 0 1 11 0v3.6z" fill="#F2A25C"/></svg>`, IC_NUT = `<svg aria-hidden="true" viewBox="0 0 40 40"><g transform="rotate(-35 20 20)"><ellipse cx="20" cy="12.5" rx="8.2" ry="7.6" fill="#E7B36D"/><ellipse cx="20" cy="27" rx="8.8" ry="8.4" fill="#E7B36D"/><rect x="12" y="15.5" width="16" height="7" fill="#E7B36D"/><path d="M12.6 19.2c2.4 1.4 4.6-1.4 7.4 0s4.8 1.4 7.4 0" stroke="#C98F45" stroke-width="1.4" fill="none" stroke-linecap="round"/><g fill="#C98F45"><circle cx="17" cy="10" r="1"/><circle cx="23" cy="13" r="1"/><circle cx="16" cy="27" r="1"/><circle cx="22" cy="30" r="1"/><circle cx="24" cy="25" r="1"/></g></g></svg>`, IC_CAL = `<svg aria-hidden="true" viewBox="0 0 40 40"><rect x="7" y="9" width="26" height="24" rx="4" fill="#fff" stroke="#9FB8D9" stroke-width="1.6"/><path d="M7 15a4 4 0 0 1 4-6h18a4 4 0 0 1 4 6z" fill="#E5604F"/><rect x="13" y="5.5" width="3" height="7" rx="1.5" fill="#8B97A8"/><rect x="24" y="5.5" width="3" height="7" rx="1.5" fill="#8B97A8"/><g fill="#5B9BDB"><circle cx="14" cy="22" r="1.8"/><circle cx="20" cy="22" r="1.8"/><circle cx="26" cy="22" r="1.8"/><circle cx="14" cy="28" r="1.8"/><circle cx="20" cy="28" r="1.8" fill="#E5604F"/></g></svg>`;
 function whoMini(){
   const a = state.age === 0 ? ageName() : AGES[state.age][0];
   const al = state.alnone ? "알레르기 없음" : state.allergy.length ? "알레르기 " + state.allergy.length + "개 뺌" : "알레르기 확인 안 함";
   const sub = [state.dislike.length ? `싫어하는 재료 ${state.dislike.length}개` : ""].filter(Boolean).join(" · ");
   const who = state.whoSet ? `${esc(a)} · ${state.serv === 4 ? "4명+" : state.serv + "명"}${state.age === 0 ? "" : state.spmax === 0 ? " · 안 맵게" : state.spmax === 1 ? " · 조금 맵게" : ""}` : "골라 주세요";
-  return `<section class="setcard" aria-label="내 설정"><button type="button" class="srow${state.whoSet ? "" : " need"}" data-whoedit="age" aria-label="누가 먹나요: ${state.whoSet ? esc(a) : "아직 안 골랐어요"}. 바꾸기"><span class="si" aria-hidden="true">👤</span><span class="sl">누가 먹나요</span><span class="sv">${who}</span><i aria-hidden="true">›</i></button><button type="button" class="srow" data-whoedit="al" aria-label="${al}. 알레르기 바꾸기"><span class="si" aria-hidden="true">⚠</span><span class="sl">알레르기</span><span class="sv">${al}</span><i aria-hidden="true">›</i></button>${state.expOn ? `<button type="button" class="srow" data-go="expiry" aria-label="유통기한 입력"><span class="si" aria-hidden="true">📅</span><span class="sl">유통기한</span><span class="sv">${expSummary()}</span><i aria-hidden="true">›</i></button>` : ""}</section>${sub ? `<small class="wmsub">${sub}</small>` : ""}${whoPopHtml()}`;
+  return `<section class="setcard" aria-label="내 설정"><button type="button" class="srow${state.whoSet ? "" : " need"}" data-whoedit="age" aria-label="누가 먹나요: ${state.whoSet ? esc(a) : "아직 안 골랐어요"}. 바꾸기"><span class="si" style="background:#DDF1E4">${IC_FAM}</span><span class="sl">누가 먹나요</span><span class="sv">${who}</span><i aria-hidden="true">›</i></button><button type="button" class="srow" data-whoedit="al" aria-label="${al}. 알레르기 바꾸기"><span class="si" style="background:#FFE6CF">${IC_NUT}</span><span class="sl">알레르기</span><span class="sv">${al}</span><i aria-hidden="true">›</i></button>${state.expOn ? `<button type="button" class="srow" data-go="expiry" aria-label="유통기한 입력"><span class="si" style="background:#DCEAFB">${IC_CAL}</span><span class="sl">유통기한</span><span class="sv">${expSummary()}</span><i aria-hidden="true">›</i></button>` : ""}</section>${sub ? `<small class="wmsub">${sub}</small>` : ""}${whoPopHtml()}`;
 }
 // 나이·알레르기 바꾸기 팝업 (요약 상자의 버튼마다 따로)
 function whoPopHtml(){
@@ -1995,7 +2013,7 @@ function card(m, inRec){
   const r = m.r;
   const pill = m.miss.length ? `<span class="pill need">${esc(m.miss.join(", "))}만 더</span>` : `${inRec ? "" : `<span class="pill ok">바로 가능</span>`}${m.subs && m.subs.length ? `<span class="pill sub">${esc(m.subs.map(([n,sb]) => n + "→" + sb.expr).join(", "))}</span>` : ""}`;
   return `<button type="button" class="card" data-go="recipe-${r.id}">${state.fav.includes(r.name) ? `<span class="favmark" aria-label="즐겨찾기">♥</span>` : ""}${art(r.art, r.name)}
-    <span class="card-b"><strong>${r.name}</strong><span class="meta">${r.min}분 · ${ageForR(r)}</span><span class="cardrow">${stars(r.level).replace("<b>", "<b>난이도 ")}${spice(r.age[2])}</span>${pill}${alOn().length && alItems(r, alOn()).items.length ? `<span class="pill al">⚠ 알레르기 재료 확인</span>` : ""}${state.dislike.length && r.opt.some(disliked) ? `<span class="pill agechk">싫어하는 재료는 빼고</span>` : ""}${inRec ? (w => w ? `<span class="why"><span aria-hidden="true">💡</span> ${esc(w)}</span>` : "")(whyText(m)) : ""}</span></button>`;
+    <span class="card-b"><strong>${r.name}</strong><span class="meta">${r.min}분 · ${ageForR(r)}</span><span class="cardrow"><span class="lvl">난이도 ${stars(r.level)}</span><span class="lvl">맵기 ${spice(r.age[2])}</span></span>${pill}${alOn().length && alItems(r, alOn()).items.length ? `<span class="pill al">⚠ 알레르기 재료 확인</span>` : ""}${state.dislike.length && r.opt.some(disliked) ? `<span class="pill agechk">싫어하는 재료는 빼고</span>` : ""}${inRec ? (w => w ? `<span class="why"><span aria-hidden="true">💡</span> ${esc(w)}</span>` : "")(whyText(m)) : ""}</span></button>`;
 }
 // ── 식품안전나라 레시피(recipes.json): 앱 기본 레시피에 없는 재료도 찾을 수 있게 ──
 let EXT = null, extLoading = null, extShown = 12, extType = "all", extCat = null;
@@ -2337,7 +2355,7 @@ function viewRecipes(){
     <p class="lead">고른 재료: ${mine.length ? esc(mine.join(", ")) : "없음"}</p>
     <div class="rcats" role="group" aria-label="요리 종류">${REC_CATS.map(([k, t]) => `<button type="button" data-reccat="${k}" aria-pressed="${recCat === k}">${t}</button>`).join("")}<button type="button" data-go="ramen" class="rc-ramen">라면</button></div>
     ${unused.length ? `<div class="custnote">${unused.slice(0, 3).map(c => `<p data-c="${esc(c)}"><b>'${esc(c)}'</b> 요리는 아직 앱 레시피에 없어요. <a href="${yt(c + " 요리")}" target="_blank" rel="noopener">유튜브에서 '${esc(c)} 요리' 찾아보기</a></p>`).join("")}</div>` : ""}
-    ${ready.length ? `<div id="randBox" class="randbox"><button type="button" class="rbtn" data-rand="1">${randName ? "다시 돌리기" : "오늘 뭐 먹지? 골라 줘"}</button>${(() => { const m = randName && ready.find(x => (x.r ? x.r.name : x.name) === randName); return m ? `<p class="note">이 요리는 어때요?</p><div class="grid one">${card(m)}</div>` : ""; })()}</div>` : ""}
+    ${ready.length ? `<div id="randBox" class="randbox"><button type="button" class="rcard" data-rand="1" aria-label="${randName ? "다시 뽑기" : "오늘 뭐 먹지? 뽑기"}"><span class="rdice" aria-hidden="true">🎲</span><span class="rtx"><b>${randName ? "마음에 안 들어요?" : "뭐 먹을지 모르겠나요?"}</b><small>${randName ? "다시 한 번 뽑아 봐요" : "눌러서 하나 뽑아 봐요"}</small></span><span class="rgo">${randName ? "다시 뽑기" : "뽑기"}</span></button>${(() => { const m = randName && ready.find(x => (x.r ? x.r.name : x.name) === randName); return m ? `<p class="note">이 요리는 어때요?</p><div class="grid one">${card(m)}</div>` : ""; })()}</div>` : ""}
     <details class="agefold"><summary>누가 먹나요? <b>${esc(state.age === 0 ? ageName() : AGES[state.age][0])}</b> <span>바꾸기</span></summary>${agePicker()}</details>
     <div class="rtabs" role="tablist" aria-label="추천 목록">
       <button type="button" role="tab" data-rectab="ready">바로 가능 <b>${ready.length}</b></button>
@@ -3430,20 +3448,27 @@ function spinRand(){
   const bx = document.getElementById("randBox"), btn = bx && bx.querySelector("[data-rand]");
   if (!bx || !btn || reduce || names.length < 2) { finish(); return; }
   const old = bx.querySelector(".spin"); if (old) old.remove();
-  const box = document.createElement("div"); box.className = "spin"; box.setAttribute("aria-hidden", "true");
-  btn.after(box); btn.disabled = true; spinning = true;
-  const seq = []; let last = "";
-  for (let i = 0; i < 14; i++) { let c = names.filter(n => n !== last && n !== target); if (!c.length) c = names.filter(n => n !== last); if (!c.length) c = names; const n = c[Math.floor(Math.random() * c.length)]; seq.push(n); last = n; }
-  seq.push(target);
-  let i = 0;
-  const step = () => {
-    if (!box.isConnected) { spinning = false; return; }
-    box.innerHTML = "<span>" + esc(seq[i]) + "</span>";
-    if (i === seq.length - 1) { setTimeout(() => { spinning = false; finish(); }, 450); return; }
-    const wait = 70 + Math.pow(i / (seq.length - 1), 2) * 260;
-    i++; setTimeout(step, wait);
-  };
-  step();
+  const box = document.createElement("div"); box.className = "spin wheelbox"; box.setAttribute("aria-hidden", "true");
+  btn.after(box); btn.disabled = true; spinning = true; btn.classList.add("rolling"); const go = btn.querySelector(".rgo"); if (go) go.textContent = "도는 중"; const sm = btn.querySelector("small"); if (sm) sm.textContent = "어디에 멈출까요?";
+  // 돌림판: 뽑힌 요리 1개 + 다른 요리 몇 개를 칸으로 나눠 돌린다
+  const N = Math.min(8, names.length), others = names.filter(n => n !== target).sort(() => Math.random() - 0.5).slice(0, N - 1);
+  const labs = [target, ...others].sort(() => Math.random() - 0.5), ti = labs.indexOf(target), seg = 360 / N, R = 120;
+  const COL = ["#FFD9C9", "#FFE9A8", "#CDEBD2", "#CFE3F7", "#E8D5F2", "#FFD1DC", "#D9EEC2", "#FBE3B7"];
+  const pt = (ang, r) => [(R + r * Math.sin(ang * Math.PI / 180)).toFixed(1), (R - r * Math.cos(ang * Math.PI / 180)).toFixed(1)];
+  const cut = n => { const a = [...n]; return a.length > 7 ? a.slice(0, 6).join("") + "…" : n; };
+  let paths = "";
+  labs.forEach((n, i) => {
+    const a0 = i * seg, a1 = (i + 1) * seg, [x0, y0] = pt(a0, R - 2), [x1, y1] = pt(a1, R - 2), mid = a0 + seg / 2;
+    const col = COL[i % COL.length] === COL[(i + N - 1) % COL.length] ? COL[(i + 3) % COL.length] : COL[i % COL.length];
+    paths += `<path d="M${R} ${R}L${x0} ${y0}A${R - 2} ${R - 2} 0 0 1 ${x1} ${y1}Z" fill="${col}" stroke="#fff" stroke-width="2"/><text transform="rotate(${mid - 90} ${R} ${R})" x="${R + 34}" y="${R + 4}" font-size="${N > 6 ? 12 : 13}" font-weight="800" fill="#14221e">${esc(cut(n))}</text>`;
+  });
+  box.innerHTML = `<div class="wheelwrap"><span class="wpoint"></span><svg class="wheel" viewBox="0 0 ${R * 2} ${R * 2}" width="260" height="260"><g class="wg">${paths}</g><circle cx="${R}" cy="${R}" r="20" fill="#fff" stroke="#e3e9e6" stroke-width="2"/><text x="${R}" y="${R + 7}" text-anchor="middle" font-size="20">🎲</text></svg></div><p class="wname" id="wName">&nbsp;</p>`;
+  const wg = box.querySelector(".wg"), off = (Math.random() - 0.5) * seg * 0.6, final = 360 * 5 + (360 - (ti * seg + seg / 2)) + off;
+  wg.style.transformOrigin = "50% 50%"; wg.style.transformBox = "view-box";
+  requestAnimationFrame(() => requestAnimationFrame(() => { wg.style.transition = "transform 4.2s cubic-bezier(.12,.62,.08,1)"; wg.style.transform = `rotate(${final}deg)`; }));
+  let done = false;
+  const end = () => { if (done) return; done = true; const w = box.querySelector("#wName"); if (w) w.textContent = target; box.classList.add("done"); setTimeout(() => { spinning = false; finish(); }, 900); };
+  wg.addEventListener("transitionend", end); setTimeout(end, 4800);
 }
 
 /* 이전에 설치된 서비스워커·저장본이 있으면 정리 */
