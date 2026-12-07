@@ -223,7 +223,7 @@ body.has-bar .timers{bottom:92px}
 .ing.shop-l li.buyx{display:flex;gap:16px;justify-content:flex-end;padding:0 0 10px;border-top:0;font-size:13.5px;font-weight:700}.ing.shop-l li.buyx a{color:var(--ink);text-decoration:underline;text-underline-offset:3px}
 .qbox .qtop{display:flex;align-items:center;justify-content:space-between;gap:8px}.qbox .qtop .qhint{margin:0}
 .multi[hidden]{display:none!important}.multi{margin:8px 0 4px;padding:12px;border:1.5px solid var(--line);border-radius:14px;background:var(--surface);display:flex;flex-direction:column;gap:8px}.multi .mh{margin:0;font-weight:700;font-size:14px}.multi .mh small{color:var(--muted);font-weight:500}.mchips{display:flex;flex-wrap:wrap;gap:6px}.mchip{display:inline-flex;align-items:center;min-height:34px;padding:0 12px;border-radius:17px;background:var(--soft);border:1.5px solid var(--line);font-weight:700;font-size:14px}.mchip.new{border-style:dashed}.multi .mnote{margin:0;font-size:12.5px;color:var(--muted)}
-.mictip{margin:-4px 0 10px;font-size:13px;color:var(--muted)}
+.mictip{margin:8px 0 2px;font-size:13px;color:var(--muted)}.hint b{color:var(--ink)}.nomic .micbtn,.nomic .micpart{display:none!important}
 .rcats{display:flex;gap:5px;margin:2px 0 12px;flex-wrap:nowrap}.rcats button{flex:1 1 auto;min-width:0;min-height:38px;padding:0 8px;border-radius:19px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);font-weight:700;font-size:14px;white-space:nowrap}.rcats button[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
 .mtabs{display:flex;gap:6px;margin:2px 0 14px}.mtabs button{flex:1 1 0;min-width:0;min-height:40px;padding:0 6px;border-radius:20px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);font-weight:700;font-size:14px;white-space:nowrap;display:inline-flex;align-items:center;justify-content:center;gap:3px}.mtabs button[aria-selected="true"]{background:var(--ink);border-color:var(--ink);color:var(--bg)}.mtabs .n2{font-size:11px;min-width:17px;height:17px;border-radius:9px;background:var(--accent);color:#fff;display:inline-flex;align-items:center;justify-content:center;padding:0 4px}
 .whopop .xm-b{max-width:520px;max-height:86vh;overflow:auto;display:flex;flex-direction:column;gap:10px}.whopop .wpt{margin:0;font-size:18px;font-weight:800}.whopop .wps{margin:-4px 0 0;font-size:13.5px;color:var(--muted)}.whopop .alsub{margin:0}.whopop .xm-a{margin-top:6px}.whopop .xm-a .cta{flex:1}
@@ -701,6 +701,8 @@ h2{font-family:var(--body);font-weight:800;font-size:22px;line-height:1.35;lette
 
 <script>
 if (typeof navigator !== "undefined" && /; wv\)/.test(navigator.userAgent || "")) document.documentElement.classList.add("inapp");
+// 마이크가 없는 기기: 장치 목록이 있는데 그 안에 마이크(audioinput)가 하나도 없을 때만 마이크 버튼을 숨긴다 (목록이 비어 있거나 확인이 안 되면 그대로 둔다)
+try { if (navigator.mediaDevices && navigator.mediaDevices.enumerateDevices) navigator.mediaDevices.enumerateDevices().then(l => { if (l && l.length && !l.some(d => d.kind === "audioinput")) document.documentElement.classList.add("nomic"); }).catch(() => {}); } catch (e) {}
 /* ---------- 데이터 ---------- */
 const GROUPS = [
   ["채소", ["양파","대파","마늘","감자","당근","애호박","양배추","버섯","콩나물","청양고추","토마토","무","시금치","오이","고구마","브로콜리","파프리카","부추","배추","깻잎","상추","양상추","어린잎채소","가지","단호박","숙주","생강","옥수수","완두콩","미나리","청경채","연근","우엉","쑥갓","꽈리고추","아스파라거스","고사리","시래기","도라지"]],
@@ -1913,7 +1915,7 @@ function filterTiles(q){
   const nh = document.getElementById("noHit"), hint = document.getElementById("hint");
   if (many) { if (nh) nh.hidden = true; if (hint) hint.textContent = ""; const tb = document.getElementById("itabs"); if (tb) tb.hidden = true; return; }
   if (nh) { nh.hidden = !q || hits > 0; nh.textContent = `'${q}'는 목록에 없어요. '추가'를 누르면 내 재료로 넣을 수 있어요.`; }
-  if (hint) hint.textContent = q ? (hits ? `'${q}' 검색 결과 ${hits}개` : "") : "찾는 재료가 목록에 없으면 '추가'를 누르세요.";
+  if (hint) { if (q) hint.textContent = hits ? `'${q}' 검색 결과 ${hits}개` : ""; else hint.innerHTML = "목록에 없으면 이름을 쓰고 <b>추가</b>를 눌러요"; }
   const tb = document.getElementById("itabs"); if (tb) tb.hidden = !!q;
 }
 function whoMini(){
@@ -1943,8 +1945,8 @@ function viewIngredients(){
   const customChips = sortI(state.custom).map(c => `<button type="button" class="tile custom" aria-pressed="true" data-rm="${esc(c)}" aria-label="${esc(c)} 빼기"><span class="tile-pic">${icon(c)}</span><span class="tile-n">${esc(c)}</span></button>`).join("");
   $view.innerHTML = `
     ${whoMini()}
-    <h2>지금 집에 있는 재료를 골라 주세요</h2>
-    <p class="lead">${state.fresh ? "예시로 몇 가지를 골라 두었어요. 우리 집 냉장고에 맞게 바꿔 보세요." : "지난번에 고른 재료를 그대로 두었어요."}</p>
+    <h2>집에 있는 재료를 골라요</h2>
+    <p class="lead">${state.fresh ? "몇 가지를 미리 골라 뒀어요. 냉장고에 맞게 바꿔 보세요." : "지난번에 고른 재료를 그대로 뒀어요."}</p>
 
 
     <form class="addform" id="addForm" autocomplete="off" role="search">
@@ -1953,8 +1955,9 @@ function viewIngredients(){
       <button type="submit">추가</button>
     </form>
     <div class="multi" id="multiBox" aria-live="polite" hidden></div>
-    <p class="hint" id="hint" aria-live="polite">찾는 재료가 목록에 없으면 '추가'를 누르세요.</p>
-    <p class="mictip"><span aria-hidden="true">🎤</span> 마이크를 누르고 "계란 두부 대파"처럼 말하거나, 띄어 쓰면 한 번에 담겨요.</p>
+    <p class="mictip">여러 개는 띄어 쓰면 한 번에 담겨요<span class="micpart"> · <span aria-hidden="true">🎤</span>로 말해도 돼요</span></p>
+    <p class="hint" id="hint" aria-live="polite">목록에 없으면 이름을 쓰고 <b>추가</b>를 눌러요</p>
+    
     ${state.isort && state.iflat ? "" : `<div class="itabs" id="itabs" role="tablist" aria-label="재료 분류">${GROUPS.map(([g], gi) => [String(gi), ITAB_N[g] || g]).map(([k, t]) => `<button type="button" role="tab" data-itab="${k}" aria-selected="${ingTab === k}">${t}<span class="tc">${gItems(k).filter(x => state.sel.includes(x)).length || ""}</span></button>`).join("")}</div>`}
     ${sortBar()}
     ${state.custom.length ? `<section class="group"><h3>직접 추가한 재료 <small>누르면 빠져요</small></h3><div class="tiles">${customChips}</div></section>` : ""}
