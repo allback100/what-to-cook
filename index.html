@@ -232,6 +232,10 @@ body.has-bar .timers{bottom:92px}
 .whomini{padding:12px 14px;gap:8px}.wmh{margin:0;font-size:13px;color:var(--muted);font-weight:600}.wmchips{display:flex;gap:8px;flex-wrap:wrap}.wmchip{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 14px;border-radius:22px;border:1.5px solid var(--ink);background:var(--surface);font-weight:700;font-size:15px;color:var(--ink);white-space:nowrap}.wmchip i{font-style:normal;color:var(--accent);font-size:12px}.wmsub{font-size:13px;color:var(--muted)}.wm{display:flex;align-items:center;gap:10px}.wmt{flex:1;min-width:0;display:flex;flex-direction:column;line-height:1.45}.wmt b{font-size:15px;font-weight:800}.wmt small{font-size:13px;color:var(--muted)}
 .wmbtn{flex:none;min-height:40px;padding:0 14px;border-radius:20px;border:1.5px solid var(--line);background:var(--soft);font-weight:700;font-size:14px;color:var(--ink)}
 .expmini{display:flex;align-items:center;gap:8px;width:100%;min-height:42px;padding:0 12px;border:1px solid var(--line);border-radius:12px;background:var(--surface);font-size:14px;font-weight:700;color:var(--ink);text-align:left}.expmini svg{width:20px;height:20px;flex:none;fill:none;stroke:var(--accent);stroke-width:2;stroke-linecap:round}.expmini .et{flex:1}.expmini .es{font-size:13px;font-weight:600;color:var(--muted)}.expmini .chev{color:var(--muted)}
+.setcard{border:1px solid var(--line);border-radius:16px;background:var(--surface);box-shadow:0 1px 3px rgba(20,34,30,.06);overflow:hidden;margin:0 0 16px}
+.srow{display:flex;align-items:center;gap:10px;width:100%;min-height:54px;padding:0 16px;border:0;border-top:1px solid var(--line);background:transparent;font-size:15px;color:var(--ink);text-align:left}
+.srow:first-child{border-top:0}.srow .si{width:24px;text-align:center;font-size:18px;flex:none}.srow .sl{font-weight:800;flex:none}.srow .sv{flex:1;min-width:0;text-align:right;color:var(--muted);font-weight:600;font-size:14px}.srow .sv .es{font-size:14px}.srow i{font-style:normal;color:var(--accent);font-size:20px;flex:none}
+.srow.need .sv{color:var(--accent);font-weight:800}
 .whodone{margin-top:4px}
 .group.who{border:2px solid var(--ink);border-radius:16px;box-shadow:0 2px 6px rgba(20,34,30,.1)}
 .sheet-b .group.who{border:0}
@@ -1797,7 +1801,7 @@ const tile = n => `<button type="button" class="tile" aria-pressed="${state.sel.
 const allergyPicker = () => `<div class="ages al${state.alnone ? " off" : ""}" id="alBox">${Object.keys(ALLERGY).map(a => `<button type="button" class="age" aria-pressed="${state.allergy.includes(a)}" data-allergy="${a}" ${state.alnone ? "disabled" : ""}><b>${a}</b></button>`).join("")}</div>`;
 // 처음 화면에는 자주 쓰는 재료만, 나머지는 분류 탭으로 하나씩 (한 화면에 다 펼치지 않게)
 const FAVS = ["계란","양파","대파","김치","두부","밥","감자","당근","돼지고기","애호박","버섯","참치캔","마늘","양배추","콩나물","어묵","스팸","닭고기","우유","라면"];
-let ingTab = "fav", whoOpen = false, whoEdit = false, whoPop = "", recTab = "";
+let ingTab = "0", whoOpen = false, whoEdit = false, whoPop = "", recTab = "";
 const ITAB_N = {"고기·해산물": "고기·생선", "계란·두부·유제품": "계란·두부", "밥·면·떡": "밥·면·떡", "기본 양념": "양념"};
 const gItems = k => k === "recent" ? state.recent : k === "all" ? ALL_ING : k === "fav" ? FAVS : (GROUPS[+k] || [0, []])[1];
 // 재료 나열 순서: 기본(분류 안 원래 순서) · 오름차순(ㄱ→ㅎ) · 내림차순(ㅎ→ㄱ). 한글 음절은 문자 코드 순서가 곧 가나다순이다
@@ -1916,7 +1920,8 @@ function whoMini(){
   const a = state.age === 0 ? ageName() : AGES[state.age][0];
   const al = state.alnone ? "알레르기 없음" : state.allergy.length ? "알레르기 " + state.allergy.length + "개 뺌" : "알레르기 확인 안 함";
   const sub = [state.dislike.length ? `싫어하는 재료 ${state.dislike.length}개` : ""].filter(Boolean).join(" · ");
-  return `<section class="group who whomini"><p class="wmh">눌러서 바꿀 수 있어요</p><div class="wmchips"><button type="button" class="wmchip" data-whoedit="age" aria-label="누가 먹나요: ${esc(a)}. 바꾸기"><span aria-hidden="true">👤</span> ${esc(a)} · ${state.serv === 4 ? "4명+" : state.serv + "명"}${state.age === 0 ? "" : state.spmax === 0 ? " · 안 맵게" : state.spmax === 1 ? " · 조금 맵게" : ""} <i aria-hidden="true">▾</i></button><button type="button" class="wmchip" data-whoedit="al" aria-label="${al}. 알레르기 바꾸기"><span aria-hidden="true">⚠</span> ${al} <i aria-hidden="true">▾</i></button></div>${sub ? `<small class="wmsub">${sub}</small>` : ""}${state.expOn ? `<button type="button" class="expmini" data-go="expiry"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></svg><span class="et">유통기한 입력</span>${expSummary()}<span aria-hidden="true" class="chev">›</span></button>` : ""}</section>${whoPopHtml()}`;
+  const who = state.whoSet ? `${esc(a)} · ${state.serv === 4 ? "4명+" : state.serv + "명"}${state.age === 0 ? "" : state.spmax === 0 ? " · 안 맵게" : state.spmax === 1 ? " · 조금 맵게" : ""}` : "골라 주세요";
+  return `<section class="setcard" aria-label="내 설정"><button type="button" class="srow${state.whoSet ? "" : " need"}" data-whoedit="age" aria-label="누가 먹나요: ${state.whoSet ? esc(a) : "아직 안 골랐어요"}. 바꾸기"><span class="si" aria-hidden="true">👤</span><span class="sl">누가 먹나요</span><span class="sv">${who}</span><i aria-hidden="true">›</i></button><button type="button" class="srow" data-whoedit="al" aria-label="${al}. 알레르기 바꾸기"><span class="si" aria-hidden="true">⚠</span><span class="sl">알레르기</span><span class="sv">${al}</span><i aria-hidden="true">›</i></button>${state.expOn ? `<button type="button" class="srow" data-go="expiry" aria-label="유통기한 입력"><span class="si" aria-hidden="true">📅</span><span class="sl">유통기한</span><span class="sv">${expSummary()}</span><i aria-hidden="true">›</i></button>` : ""}</section>${sub ? `<small class="wmsub">${sub}</small>` : ""}${whoPopHtml()}`;
 }
 // 나이·알레르기 바꾸기 팝업 (요약 상자의 버튼마다 따로)
 function whoPopHtml(){
@@ -1932,14 +1937,12 @@ function famPicker(){
   return `<div class="fam"><h4 id="famPT">보통 몇 명이 먹나요?</h4><div class="famrow" role="radiogroup" aria-labelledby="famPT">${pp}</div><small>요리 재료량이 이 인원에 맞춰져요. 요리 화면에서 그때그때 바꿀 수도 있어요.</small>
     ${state.age === 0 ? "" : `<h4 id="famST">매운 정도</h4><div class="famrow" role="radiogroup" aria-labelledby="famST">${sp}</div><small>${state.spmax >= 3 ? "매운 요리도 함께 추천해요." : "이보다 매운 요리는 추천에서 빼요."} 맵기는 참고용이니, 고춧가루·청양고추는 입맛에 맞게 줄여 주세요.</small>`}</div>`;
 }
-function closeWhoPop(){ const k = whoPop; whoPop = ""; const y = window.scrollY; route(); window.scrollTo(0, y); const c = document.querySelector(`[data-whoedit="${k}"]`); if (c) c.focus({preventScroll: true}); }
+function closeWhoPop(){ const k = whoPop; whoPop = ""; if (!state.whoSet) { state.whoSet = true; save(); } const y = window.scrollY; route(); window.scrollTo(0, y); const c = document.querySelector(`[data-whoedit="${k}"]`); if (c) c.focus({preventScroll: true}); }
 function viewIngredients(){
   steps(0);
   const customChips = sortI(state.custom).map(c => `<button type="button" class="tile custom" aria-pressed="true" data-rm="${esc(c)}" aria-label="${esc(c)} 빼기"><span class="tile-pic">${icon(c)}</span><span class="tile-n">${esc(c)}</span></button>`).join("");
   $view.innerHTML = `
-    ${!state.whoSet || whoEdit ? `<section class="group who"><h3>누가 먹나요? <small>나이에 맞는 요리만 추천해요</small></h3>${agePicker()}${stagePicker()}${famPicker()}
-      <div class="alhead"><h3 id="alH" class="${state.alnone ? "off" : ""}"><span aria-hidden="true">⚠</span> 알레르기 있는 재료</h3><label class="alnone"><input type="checkbox" data-alnone ${state.alnone ? "checked" : ""}> 알레르기 없음</label></div><p class="alsub${state.alnone ? " off" : ""}" id="alSub">${state.alnone ? "알레르기 걸러내기를 쓰지 않아요." : "골라 두면 그 재료가 주재료인 요리는 빼요"}</p>${allergyPicker()}<button type="button" class="cta wide whodone" data-whodone>${state.whoSet ? "완료" : "다 골랐어요"}</button></section>
-    ${state.expOn ? `<button type="button" class="expbtn" data-go="expiry"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></svg><span class="et"><b>유통기한 입력</b><small>기한이 지나면 앱을 열 때 알려 줘요</small></span>${expSummary()}</button><p class="expnote">이 기능은 <a href="#settings" data-go="settings">설정</a>에서 켜고 끌 수 있어요.</p>` : ""}` : whoMini()}
+    ${whoMini()}
     <h2>지금 집에 있는 재료를 골라 주세요</h2>
     <p class="lead">${state.fresh ? "예시로 몇 가지를 골라 두었어요. 우리 집 냉장고에 맞게 바꿔 보세요." : "지난번에 고른 재료를 그대로 두었어요."}</p>
 
@@ -1952,11 +1955,11 @@ function viewIngredients(){
     <div class="multi" id="multiBox" aria-live="polite" hidden></div>
     <p class="hint" id="hint" aria-live="polite">찾는 재료가 목록에 없으면 '추가'를 누르세요.</p>
     <p class="mictip"><span aria-hidden="true">🎤</span> 마이크를 누르고 "계란 두부 대파"처럼 말하거나, 띄어 쓰면 한 번에 담겨요.</p>
-    ${state.isort && state.iflat ? "" : `<div class="itabs" id="itabs" role="tablist" aria-label="재료 분류">${[["fav", "자주 쓰는"], ...GROUPS.map(([g], gi) => [String(gi), ITAB_N[g] || g])].map(([k, t]) => `<button type="button" role="tab" data-itab="${k}" aria-selected="${ingTab === k}">${t}<span class="tc">${gItems(k).filter(x => state.sel.includes(x)).length || ""}</span></button>`).join("")}</div>`}
+    ${state.isort && state.iflat ? "" : `<div class="itabs" id="itabs" role="tablist" aria-label="재료 분류">${GROUPS.map(([g], gi) => [String(gi), ITAB_N[g] || g]).map(([k, t]) => `<button type="button" role="tab" data-itab="${k}" aria-selected="${ingTab === k}">${t}<span class="tc">${gItems(k).filter(x => state.sel.includes(x)).length || ""}</span></button>`).join("")}</div>`}
     ${sortBar()}
     ${state.custom.length ? `<section class="group"><h3>직접 추가한 재료 <small>누르면 빠져요</small></h3><div class="tiles">${customChips}</div></section>` : ""}
     ${state.isort && state.iflat ? `<section class="group" data-g="all"><h3 class="gh"><span class="gt">전체 재료 <small>${state.isort === "desc" ? "ㅎ→ㄱ" : "ㄱ→ㅎ"}</small></span> <small class="cnt">${ALL_ING.filter(n => state.sel.includes(n)).length}/${ALL_ING.length}</small></h3>
-      <div class="tiles">${sortI(ALL_ING).map(tile).join("")}</div></section>` : [["자주 쓰는 재료", FAVS, "fav"], ...GROUPS.map(([g, items], gi) => [g, items, gi])].map(([g, items, gi]) => `<section class="group" data-g="${gi}"><h3 class="gh"><span class="gt">${g}</span> <small class="cnt">${items.filter(n=>state.sel.includes(n)).length}/${items.length}</small><span class="gbtns">${g==="기본 양념"?`<button type="button" class="gclr gdef" data-gdef="1" aria-label="흔한 양념 체크" ${COMMON_SEA.every(n=>state.sel.includes(n))?"disabled":""}>흔한 양념<span class="lg">&nbsp;체크</span></button>`:""}<button type="button" class="gclr gall" data-gall="${gi}" aria-label="${g} 전체 선택" ${items.every(n=>state.sel.includes(n))?"disabled":""}>전체 선택</button><button type="button" class="gclr" data-gclr="${gi}" aria-label="${g} 재료 선택해제" ${items.some(n=>state.sel.includes(n))?"":"disabled"}><span class="lg">재료&nbsp;</span>선택해제</button></span></h3>
+      <div class="tiles">${sortI(ALL_ING).map(tile).join("")}</div></section>` : GROUPS.map(([g, items], gi) => [g, items, gi]).map(([g, items, gi]) => `<section class="group" data-g="${gi}"><h3 class="gh"><span class="gt">${g}</span> <small class="cnt">${items.filter(n=>state.sel.includes(n)).length}/${items.length}</small><span class="gbtns">${g==="기본 양념"?`<button type="button" class="gclr gdef" data-gdef="1" aria-label="흔한 양념 체크" ${COMMON_SEA.every(n=>state.sel.includes(n))?"disabled":""}>흔한 양념<span class="lg">&nbsp;체크</span></button>`:""}<button type="button" class="gclr gall" data-gall="${gi}" aria-label="${g} 전체 선택" ${items.every(n=>state.sel.includes(n))?"disabled":""}>전체 선택</button><button type="button" class="gclr" data-gclr="${gi}" aria-label="${g} 재료 선택해제" ${items.some(n=>state.sel.includes(n))?"":"disabled"}><span class="lg">재료&nbsp;</span>선택해제</button></span></h3>
       <div class="tiles">${sortI(items).map(tile).join("")}</div></section>`).join("")}
     <p class="empty" id="noHit" hidden></p>
     <p class="fblink">앱을 쓰다 불편한 점이 있으면 ${fbLink("✉ 의견 보내기", "")}</p>`;
@@ -1978,7 +1981,7 @@ function setWho(open){
 function bar(){
   const n = picked(), {ready, near} = ranked();
   const ws = document.getElementById("whoSum"); if (ws) ws.innerHTML = whoText();
-  const es = document.querySelector && document.querySelector(".expbtn .es, .expmini .es"); if (es) es.outerHTML = expSummary();   // 재료를 고르거나 빼면 유통기한 개수도 바로 바뀌게
+  const es = document.querySelector && document.querySelector(".expbtn .es, .expmini .es, .srow .es"); if (es) es.outerHTML = expSummary();   // 재료를 고르거나 빼면 유통기한 개수도 바로 바뀌게
   $bar.hidden = false;
   $barIn.innerHTML = `<p><b>재료 ${n}개 선택</b>${n ? `<span class="barcnt" title="바로 만들 수 있는 요리 ${ready.length}개, 재료가 조금만 더 있으면 되는 요리 ${near.length}개">바로 ${ready.length}개 · 조금 더 ${near.length}개</span>` : "재료를 한 개 이상 골라 주세요"}</p>
     ${n || state.custom.length ? `<button type="button" class="clearbtn" id="clear" aria-label="고른 재료 모두 해제">모두 해제</button>` : ""}
@@ -3451,7 +3454,7 @@ try {
 document.addEventListener("click", e => {
   const b = e.target.closest("button, .sheet-bg"); if (!b) return;
   if (b.dataset.whoopen){ setWho(true); return; }
-  if (b.hasAttribute("data-whoedit")){ const k = b.dataset.whoedit; if (state.whoSet && (k === "age" || k === "al")) { whoPop = k; const y = window.scrollY; route(); window.scrollTo(0, y); const f = document.querySelector('#whoPop [aria-checked="true"], #whoPop button'); if (f) f.focus({preventScroll: true}); return; } whoEdit = true; route(); return; }
+  if (b.hasAttribute("data-whoedit")){ const k = b.dataset.whoedit; if (k === "age" || k === "al") { whoPop = k; const y = window.scrollY; route(); window.scrollTo(0, y); const f = document.querySelector('#whoPop [aria-checked="true"], #whoPop button'); if (f) f.focus({preventScroll: true}); return; } whoEdit = true; route(); return; }
   if (b.dataset.whopop !== undefined){ closeWhoPop(); return; }
   if (b.dataset.people){ state.serv = +b.dataset.people; save(); const y = window.scrollY; route(); window.scrollTo(0, y); const f = document.querySelector(`#whoPop [data-people="${state.serv}"]`); if (f) f.focus({preventScroll: true}); return; }
   if (b.dataset.spmax !== undefined){ state.spmax = +b.dataset.spmax; save(); const y = window.scrollY; route(); window.scrollTo(0, y); const f = document.querySelector(`#whoPop [data-spmax="${state.spmax}"]`); if (f) f.focus({preventScroll: true}); return; }
