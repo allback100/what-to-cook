@@ -50,6 +50,7 @@ html{scroll-padding-bottom:calc(110px + var(--dock, 0px))}
 .brand{display:flex;align-items:baseline;justify-content:space-between;gap:12px}
 .brand h1{font-family:var(--display);font-weight:400;font-size:34px;line-height:1;margin:0;letter-spacing:-.5px}
 .brand h1 span{color:var(--accent)}
+.brand h1 .logo{all:unset;cursor:pointer;display:inline-block;font:inherit;color:inherit;letter-spacing:inherit;min-height:44px;line-height:44px;-webkit-tap-highlight-color:transparent}.brand h1 .logo:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:8px}
 .brand{align-items:center}
 .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;list-style:none;margin:0;padding:0}
 .steps button{width:100%;border:0;background:transparent;padding:0;text-align:left;display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:700;color:var(--muted)}
@@ -604,6 +605,7 @@ html[data-fs="1"] .topnav,html[data-fs="2"] .topnav{grid-template-columns:repeat
 .rmine{background:var(--accent);color:var(--accent-ink);border-radius:999px;font-size:11px;padding:2px 8px;font-weight:700}
 .rsp{margin-left:auto;color:var(--accent);letter-spacing:1px;font-size:12px}
 .lead .rsp{margin-left:0}
+.rspl{font-weight:700;color:var(--muted);letter-spacing:0;margin-right:2px}.rsp{display:inline-flex;align-items:center;gap:3px}.spice.s5 svg{width:13px;height:13px}
 .rchips{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}
 .rchip{border:1.5px solid var(--line);border-radius:999px;padding:3px 9px;font-size:12.5px;font-weight:700;background:var(--bg);color:var(--ink)}
 .rchip.g{border-color:#2f8f4e;color:#2f8f4e}.rchip.b{border-color:#c0392b;color:#c0392b}
@@ -722,7 +724,7 @@ h2{font-family:var(--body);font-weight:800;font-size:22px;line-height:1.35;lette
 <div class="app">
   <header class="top">
     <div class="brand">
-      <h1>냉장고 <span>털기</span></h1>
+      <h1><button type="button" class="logo" data-go="ingredients" aria-label="냉장고 털기 메인 화면으로">냉장고 <span>털기</span></button></h1>
       <nav class="topnav" id="topnav"></nav>
     </div>
     <ol class="steps" id="steps"></ol>
@@ -1731,6 +1733,8 @@ function icon(name){
   }
   return `<svg class="ico" viewBox="0 0 48 48" aria-hidden="true">${g}</svg>`;
 }
+const CHILI = `<svg viewBox="0 0 16 16" class="CLS" aria-hidden="true"><path d="M10.5 3.5c-1 4-4 7.5-8 9.5 5 .8 10-2.5 10.5-9z"/><path d="M10.5 3.5c.3-1.3 1.3-2 2.5-2.3" class="stem"/></svg>`;
+const spice5 = n => `<span class="spice s5" role="img" aria-label="맵기 5단계 중 ${n}단계">${[1,2,3,4,5].map(i => CHILI.replace("CLS", i<=n?"on":"")).join("")}</span>`;
 const spice = (lv, big) => `<span class="spice${big?" big":""}" role="img" aria-label="맵기 ${SPICE[lv]}">${[1,2,3].map(i => `<svg viewBox="0 0 16 16" class="${i<=lv?"on":""}" aria-hidden="true"><path d="M10.5 3.5c-1 4-4 7.5-8 9.5 5 .8 10-2.5 10.5-9z"/><path d="M10.5 3.5c.3-1.3 1.3-2 2.5-2.3" class="stem"/></svg>`).join("")}<b>${SPICE[lv]}</b></span>`;
 const agePicker = () => `<div class="ages agew" role="radiogroup" aria-label="누가 먹나요">${AGES.map((a,i) => `<button type="button" role="radio" class="age" aria-checked="${state.age===i}" data-age="${i}" aria-label="${a[0]} ${a[1]}"><b>${a[0] === "초등학생" ? "초등" : a[0].replace(/^(.+·)/, '<span class="nw">$1</span><wbr>')}</b><small>${a[1].replace("~", "~<wbr>")}</small></button>`).join("")}</div>`;
 const stagePicker = () => state.age !== 0 ? "" : `<div class="bst"><p class="bsth">이유식 단계 <small>단계에 맞는 질감의 요리만 보여줘요</small></p><div class="ages agew bstw" role="radiogroup" aria-label="이유식 단계">${BSTAGES.map(([n, m], i) => `<button type="button" role="radio" class="age" aria-checked="${state.bst === i + 1}" data-bst="${i + 1}" aria-label="${n} ${m}"><b>${n}</b><small>${m.replace("~", "~<wbr>")}</small></button>`).join("")}</div><p class="agenote"><b>${BSTAGES[state.bst - 1][0]}</b> ${BSTAGES[state.bst - 1][2]}</p><p class="bstsub">시작 시기와 진행 속도는 아기마다 달라요. 궁금한 점은 소아청소년과에 물어보세요.</p></div>`;
@@ -2010,7 +2014,7 @@ function viewIngredients(){
     ${`<div class="itabs" id="itabs" role="tablist" aria-label="재료 분류"><button type="button" role="tab" data-itab="all" aria-selected="${state.iflat}">전체<span class="tc">${ALL_ING.filter(x => state.sel.includes(x)).length || ""}</span></button>${GROUPS.map(([g], gi) => [String(gi), ITAB_N[g] || g]).map(([k, t]) => `<button type="button" role="tab" data-itab="${k}" aria-selected="${!state.iflat && ingTab === k}">${t}<span class="tc">${gItems(k).filter(x => state.sel.includes(x)).length || ""}</span></button>`).join("")}</div>`}
     ${sortBar()}
     ${state.custom.length ? `<section class="group"><h3>직접 추가한 재료 <small>누르면 빠져요</small></h3><div class="tiles">${customChips}</div></section>` : ""}
-    ${state.iflat ? `<section class="group" data-g="all"><h3 class="gh"><span class="gt">전체 재료 <small>${state.isort === "desc" ? "ㅎ→ㄱ" : state.isort === "asc" ? "ㄱ→ㅎ" : "기본순"}</small></span> <small class="cnt">${ALL_ING.filter(n => state.sel.includes(n)).length}/${ALL_ING.length}</small></h3>
+    ${state.iflat ? `<section class="group" data-g="all"><h3 class="gh"><span class="gt">전체 재료 <small>${state.isort === "desc" ? "ㅎ→ㄱ" : state.isort === "asc" ? "ㄱ→ㅎ" : "기본순"}</small></span> <small class="cnt">${ALL_ING.filter(n => state.sel.includes(n)).length}/${ALL_ING.length}</small><span class="gbtns"><button type="button" class="gclr gall" data-gall="all" aria-label="전체 재료 전체 선택" ${ALL_ING.every(n=>state.sel.includes(n))?"disabled":""}>전체 선택</button><button type="button" class="gclr" data-gclr="all" aria-label="전체 재료 전체 해제" ${ALL_ING.some(n=>state.sel.includes(n))?"":"disabled"}>전체 해제</button></span></h3>
       <div class="tiles">${sortI(ALL_ING).map(tile).join("")}</div></section>` : GROUPS.map(([g, items], gi) => [g, items, gi]).map(([g, items, gi]) => `<section class="group" data-g="${gi}"><h3 class="gh"><span class="gt">${g}</span> <small class="cnt">${items.filter(n=>state.sel.includes(n)).length}/${items.length}</small><span class="gbtns">${g==="기본 양념"?`<button type="button" class="gclr gdef" data-gdef="1" aria-label="흔한 양념 체크" ${COMMON_SEA.every(n=>state.sel.includes(n))?"disabled":""}>흔한 양념<span class="lg">&nbsp;체크</span></button>`:""}<button type="button" class="gclr gall" data-gall="${gi}" aria-label="${g} 전체 선택" ${items.every(n=>state.sel.includes(n))?"disabled":""}>전체 선택</button><button type="button" class="gclr" data-gclr="${gi}" aria-label="${g} 재료 선택해제" ${items.some(n=>state.sel.includes(n))?"":"disabled"}><span class="lg">재료&nbsp;</span>선택해제</button></span></h3>
       <div class="tiles">${sortI(items).map(tile).join("")}</div></section>`).join("")}
     <p class="empty" id="noHit" hidden></p>
@@ -2863,7 +2867,7 @@ function viewRamen(){
   if (ramenTab === "p" || ramenTab === "f") {
     const shown = ramenTab === "f" ? list.filter(x => state.rfav.includes(x.p.id)) : list;
     body = ramenTab === "f" && !shown.length ? `<div class="empty">라면 상세 페이지에서 ♡를 누르면 여기에 모여요.</div>` : `<div class="grid one">${shown.map(({ p, f, mine }) => `<button type="button" class="rcard" data-go="ramen-${p.id}">
-      <div class="rtop"><b>${esc(p.n)}</b>${state.rfav.includes(p.id) ? '<span class="rfv" aria-label="즐겨찾기">♥</span>' : ""}${mine ? '<span class="rmine">내 라면</span>' : ""}<span class="rsp" aria-label="맵기 ${p.sp}단계">${SPOT(p.sp)}</span></div>
+      <div class="rtop"><b>${esc(p.n)}</b>${state.rfav.includes(p.id) ? '<span class="rfv" aria-label="즐겨찾기">♥</span>' : ""}${mine ? '<span class="rmine">내 라면</span>' : ""}<span class="rsp"><span class="rspl">맵기</span> ${spice5(p.sp)}</span></div>
       <small>${esc(RSTYLE[p.s].n)} · ${esc(p.d)}</small>
       <div class="rchips">${rchips(f.goods.slice(0, 5), "g", "✓")}${rchips(f.bads.slice(0, 3), "b", "✕")}${!f.goods.length && !f.bads.length ? '<span class="rchip">고른 재료 중 특별히 맞는 재료는 없어요</span>' : ""}</div>
       <em>${nutrLine(p) ? esc(nutrLine(p)) + " · " : ""}지금 만들 수 있는 조합 ${f.okc}개${state.rmemo[p.id] ? " · 메모 있음" : ""}</em></button>`).join("")}</div>`;
@@ -2883,7 +2887,7 @@ function viewRamen(){
       <div class="mchips">${RAMEN.filter(p => !p.two).map(p => `<button type="button" class="mchip" aria-pressed="${have.includes(p.id)}" data-rhave="${p.id}">${esc(p.n)}</button>`).join("")}</div></section>
     <div class="mtabs" role="group" aria-label="보기 방식"><button type="button" aria-pressed="${ramenTab === "p"}" data-rtab="p">라면별</button><button type="button" aria-pressed="${ramenTab === "i"}" data-rtab="i">재료별</button><button type="button" aria-pressed="${ramenTab === "f"}" data-rtab="f">♥ 즐겨찾기 ${state.rfav.length}</button></div>
     ${body}
-    <p class="note">맛 설명과 맵기는 일반적인 느낌이에요. 제품이나 시기에 따라 다를 수 있고, 궁합은 취향에 따라 달라요.</p>`;
+    <p class="note">맵기는 고추 5개 중 빨갛게 찬 개수예요(많을수록 매워요). 맛 설명과 맵기는 일반적인 느낌이에요. 제품이나 시기에 따라 다를 수 있고, 궁합은 취향에 따라 달라요.</p>`;
 }
 function viewRamenDetail(id){
   const p = RAMEN.find(x => x.id === id); if (!p) { location.hash = "ramen"; return; }
@@ -2898,7 +2902,7 @@ function viewRamenDetail(id){
   $view.innerHTML = `
     <button type="button" class="back" data-go="ramen">← 라면 목록</button>
     <div class="titlerow"><h2>${esc(p.n)}</h2><button type="button" class="favbtn" data-rfav="${p.id}" aria-pressed="${state.rfav.includes(p.id)}">${state.rfav.includes(p.id) ? "♥ 즐겨찾기" : "♡ 즐겨찾기"}</button></div>
-    <p class="lead">${esc(st.n)} · 맵기 <span class="rsp">${SPOT(p.sp)}</span><br>${esc(p.d)}</p>
+    <p class="lead">${esc(st.n)} · 맵기 <span class="rsp">${spice5(p.sp)}</span><br>${esc(p.d)}</p>
     <section class="block"><h3>기본 끓이는 법 ${RCS[p.id] ? (RCV[p.id] === 'm' ? '<small>제조사 표기 기준</small>' : '<small>참고 자료 기준</small>') : '<small>정확한 물 양·시간은 봉지 확인</small>'}</h3><ol class="rsteps">${(RCS[p.id] ? RCS[p.id] : p.cup ? RCUP : p.two ? ["짜파게티와 너구리 면을 함께 끓는 물에 넣고 봉지 표기 시간만큼 삶아요.","물을 몇 숟가락만 남기고 따라 버려요.","두 제품의 분말·유성 스프를 취향껏 넣고 센불에서 1분 비벼요."] : RCOOK[st.cook]).map(t => `<li>${esc(t)}</li>`).join("")}</ol>
       <p class="note">${RCS[p.id] ? (RCV[p.id] === "m" ? "판매 페이지에 적힌 제조사 조리법 기준이에요. 제품 개정으로 바뀔 수 있으니 봉지와 다르면 봉지를 따르세요." : "기사·블로그 등 참고 자료 기준이라 제조사 표기와 다를 수 있어요. 봉지와 다르면 봉지를 따르세요.") : "이 제품의 정확한 물 양과 시간은 확인하지 못해 일반적인 방법으로 적었어요. 봉지에 적힌 대로 끓이세요."}</p></section>
     ${nutrBlock(p)}
@@ -3683,6 +3687,7 @@ document.addEventListener("click", e => {
   } else if (b.id === "clear"){
     state.sel = []; state.custom = []; state.exp = {}; state.fresh = false; save(); viewIngredients();
   } else if (b.dataset.go !== undefined && b.dataset.go !== ""){
+    if (b.classList.contains("logo")) window.scrollTo(0, 0);
     if (location.hash.replace("#","") === b.dataset.go) route(); else location.hash = b.dataset.go;
   }
 });
