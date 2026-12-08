@@ -396,6 +396,7 @@ details.block.more[open]{padding-bottom:14px}
 .sortbtns button small{font-size:11px;font-weight:600;opacity:.75}
 .sortbtns button[aria-checked="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .sortbar .flatchk{font-size:13px;padding:2px}
+.sortbar .flatbtn{border:1.5px solid var(--accent);background:var(--surface);color:var(--accent);border-radius:999px;padding:6px 12px;font-size:13px;font-weight:800;white-space:nowrap}.sortbar .flatbtn[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink)}
 .fitrow{flex-wrap:nowrap!important}.fitrow,.fitrow button,.fitrow b,.fitrow small,.fitrow label,.fitrow h3{white-space:nowrap}.fitrow h3{flex-wrap:nowrap}
 .fitrow .gbtns{flex-wrap:nowrap}
 .fitshort .lg{display:none}
@@ -1855,7 +1856,7 @@ const gItems = k => k === "recent" ? state.recent : k === "all" ? ALL_ING : k ==
 const ALL_ING = [...new Set(KNOWN)];
 const byName = (a, b) => a < b ? -1 : a > b ? 1 : 0;
 const sortI = list => state.isort ? [...list].sort((a, b) => state.isort === "desc" ? byName(b, a) : byName(a, b)) : list;
-const sortBar = () => `<div class="sortbar"><span class="sl" id="sortL">나열</span><div class="sortbtns" role="radiogroup" aria-labelledby="sortL">${[["", "기본순", ""], ["asc", "오름차순", "ㄱ→ㅎ"], ["desc", "내림차순", "ㅎ→ㄱ"]].map(([k, l, s]) => `<button type="button" role="radio" aria-checked="${state.isort === k}" data-isort="${k}">${l}${s ? ` <small>${s}</small>` : ""}</button>`).join("")}</div>${state.isort ? `<label class="alnone flatchk"><input type="checkbox" data-iflat ${state.iflat ? "checked" : ""}> 분류 없이 한 번에 보기</label>` : ""}</div>`;
+const sortBar = () => `<div class="sortbar"><span class="sl" id="sortL">나열</span><div class="sortbtns" role="radiogroup" aria-labelledby="sortL">${[["", "기본순", ""], ["asc", "오름차순", "ㄱ→ㅎ"], ["desc", "내림차순", "ㅎ→ㄱ"]].map(([k, l, s]) => `<button type="button" role="radio" aria-checked="${state.isort === k}" data-isort="${k}">${l}${s ? ` <small>${s}</small>` : ""}</button>`).join("")}</div></div>`;
 function reIngredients(){   // 검색어와 스크롤 위치를 지킨 채 재료 화면만 다시 그린다
   const inp = document.getElementById("addInput"), q = inp ? inp.value : "", y = window.scrollY;
   const ae = document.activeElement, fsel = ae && ae.dataset ? (ae.dataset.isort !== undefined ? `[data-isort="${ae.dataset.isort}"]` : ae.hasAttribute("data-iflat") ? "[data-iflat]" : "") : "";
@@ -2006,10 +2007,10 @@ function viewIngredients(){
     <p class="mictip">여러 개는 띄어 쓰면 한 번에 담겨요<span class="micpart"> · <span aria-hidden="true">🎤</span>로 말해도 돼요</span></p>
     <p class="hint" id="hint" aria-live="polite">목록에 없으면 이름을 쓰고 <b>추가</b>를 눌러요</p>
     
-    ${state.isort && state.iflat ? "" : `<div class="itabs" id="itabs" role="tablist" aria-label="재료 분류">${GROUPS.map(([g], gi) => [String(gi), ITAB_N[g] || g]).map(([k, t]) => `<button type="button" role="tab" data-itab="${k}" aria-selected="${ingTab === k}">${t}<span class="tc">${gItems(k).filter(x => state.sel.includes(x)).length || ""}</span></button>`).join("")}</div>`}
+    ${`<div class="itabs" id="itabs" role="tablist" aria-label="재료 분류"><button type="button" role="tab" data-itab="all" aria-selected="${state.iflat}">전체<span class="tc">${ALL_ING.filter(x => state.sel.includes(x)).length || ""}</span></button>${GROUPS.map(([g], gi) => [String(gi), ITAB_N[g] || g]).map(([k, t]) => `<button type="button" role="tab" data-itab="${k}" aria-selected="${!state.iflat && ingTab === k}">${t}<span class="tc">${gItems(k).filter(x => state.sel.includes(x)).length || ""}</span></button>`).join("")}</div>`}
     ${sortBar()}
     ${state.custom.length ? `<section class="group"><h3>직접 추가한 재료 <small>누르면 빠져요</small></h3><div class="tiles">${customChips}</div></section>` : ""}
-    ${state.isort && state.iflat ? `<section class="group" data-g="all"><h3 class="gh"><span class="gt">전체 재료 <small>${state.isort === "desc" ? "ㅎ→ㄱ" : "ㄱ→ㅎ"}</small></span> <small class="cnt">${ALL_ING.filter(n => state.sel.includes(n)).length}/${ALL_ING.length}</small></h3>
+    ${state.iflat ? `<section class="group" data-g="all"><h3 class="gh"><span class="gt">전체 재료 <small>${state.isort === "desc" ? "ㅎ→ㄱ" : state.isort === "asc" ? "ㄱ→ㅎ" : "기본순"}</small></span> <small class="cnt">${ALL_ING.filter(n => state.sel.includes(n)).length}/${ALL_ING.length}</small></h3>
       <div class="tiles">${sortI(ALL_ING).map(tile).join("")}</div></section>` : GROUPS.map(([g, items], gi) => [g, items, gi]).map(([g, items, gi]) => `<section class="group" data-g="${gi}"><h3 class="gh"><span class="gt">${g}</span> <small class="cnt">${items.filter(n=>state.sel.includes(n)).length}/${items.length}</small><span class="gbtns">${g==="기본 양념"?`<button type="button" class="gclr gdef" data-gdef="1" aria-label="흔한 양념 체크" ${COMMON_SEA.every(n=>state.sel.includes(n))?"disabled":""}>흔한 양념<span class="lg">&nbsp;체크</span></button>`:""}<button type="button" class="gclr gall" data-gall="${gi}" aria-label="${g} 전체 선택" ${items.every(n=>state.sel.includes(n))?"disabled":""}>전체 선택</button><button type="button" class="gclr" data-gclr="${gi}" aria-label="${g} 재료 선택해제" ${items.some(n=>state.sel.includes(n))?"":"disabled"}><span class="lg">재료&nbsp;</span>선택해제</button></span></h3>
       <div class="tiles">${sortI(items).map(tile).join("")}</div></section>`).join("")}
     <p class="empty" id="noHit" hidden></p>
@@ -3524,6 +3525,8 @@ document.addEventListener("click", e => {
   if (b.dataset.whoclose){ setWho(false); return; }
   if (b.tagName !== "BUTTON") return;
   if (b.dataset.itab !== undefined){
+    if (b.dataset.itab === "all") { if (!state.iflat) { state.iflat = true; save(); reIngredients(); } return; }
+    if (state.iflat) { state.iflat = false; ingTab = b.dataset.itab; save(); reIngredients(); return; }
     ingTab = b.dataset.itab;
     document.querySelectorAll("[data-itab]").forEach(t => t.setAttribute("aria-selected", t.dataset.itab === ingTab));
     const inp = document.getElementById("addInput"); filterTiles(inp ? inp.value : ""); fitSoon();
@@ -3652,6 +3655,8 @@ document.addEventListener("click", e => {
   } else if (b.dataset.tclose){
     toApp({ type: "timer:cancel", id: b.dataset.tclose });
     TIMERS = TIMERS.filter(x => String(x.id) !== b.dataset.tclose); renderTimers();
+  } else if (b.dataset.iflat !== undefined){
+    state.iflat = !state.iflat; save(); reIngredients();
   } else if (b.dataset.isort !== undefined){
     if (state.isort !== b.dataset.isort) { state.isort = b.dataset.isort; save(); reIngredients(); }
   } else if (b.dataset.gdef !== undefined){
