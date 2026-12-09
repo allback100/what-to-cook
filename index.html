@@ -208,6 +208,8 @@ body.has-bar .timers{bottom:92px}
 .topnav button[aria-current="page"] b.n2{background:var(--bg);color:var(--ink)}
 .alhead{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-top:4px}
 .alhead h3{color:var(--accent);margin:0}
+.alall{display:flex;gap:6px;margin:0 0 8px}.alall .gclr{margin-left:0}
+.gclr{min-width:68px;justify-content:center}
 .alhead h3.off{color:var(--muted)}
 .alnone{display:inline-flex;align-items:center;gap:6px;font-size:14px;font-weight:700;padding:6px 2px;cursor:pointer}
 .alnone input{width:20px;height:20px;accent-color:var(--ink);margin:0}
@@ -1884,7 +1886,7 @@ const alP = a => a === "대두" ? "대두(콩)" : AL_LONG[a] || a;
 const alL = a => a === "대두" ? "대두(콩)" : a;
 const ingAlg = n => alOn().filter(a => (ALLERGY[a] || []).includes(n) || (SEA_AL[n] || []).includes(a));
 const tile = n => { const al = ingAlg(n); return `<button type="button" class="tile${al.length ? " hasal" : ""}" aria-pressed="${state.sel.includes(n)}" data-ing="${n}"${al.length ? ` aria-label="${n}, 알레르기 ${al.map(alL).join("·")} 포함"` : ""}><span class="tile-pic">${icon(n)}</span><span class="tile-n">${n}</span>${al.length ? `<span class="tal">알레르기 ${al.map(alL).join("·")} 포함</span>` : ""}</button>`; };
-const allergyPicker = () => `<div class="ages al${state.alnone ? " off" : ""}" id="alBox">${Object.keys(ALLERGY).map(a => `<button type="button" class="age" aria-pressed="${state.allergy.includes(a)}" data-allergy="${a}" ${state.alnone ? "disabled" : ""}><b>${alP(a)}</b></button>`).join("")}</div>`;
+const allergyPicker = () => `<div class="alall" id="alAll"><button type="button" class="gclr" data-algall="1" ${state.alnone ? "disabled" : ""}>전체 선택</button><button type="button" class="gclr" data-alclr="1" ${state.alnone ? "disabled" : ""}>전체 해제</button></div><div class="ages al${state.alnone ? " off" : ""}" id="alBox">${Object.keys(ALLERGY).map(a => `<button type="button" class="age" aria-pressed="${state.allergy.includes(a)}" data-allergy="${a}" ${state.alnone ? "disabled" : ""}><b>${alP(a)}</b></button>`).join("")}</div>`;
 // 처음 화면에는 자주 쓰는 재료만, 나머지는 분류 탭으로 하나씩 (한 화면에 다 펼치지 않게)
 const FAVS = ["계란","양파","대파","김치","두부","밥","감자","당근","돼지고기","애호박","버섯","참치캔","마늘","양배추","콩나물","어묵","스팸","닭고기","우유","라면"];
 let ingTab = "0", whoOpen = false, whoEdit = false, whoPop = "", recTab = "";
@@ -3652,6 +3654,9 @@ document.addEventListener("click", e => {
     mealTab = b.dataset.mtab; viewMeal();
   } else if (b.dataset.share){
     doShare(b.dataset.share);
+  } else if (b.dataset.algall !== undefined || b.dataset.alclr !== undefined){
+    state.allergy = b.dataset.algall !== undefined ? Object.keys(ALLERGY) : []; save();
+    document.querySelectorAll("#alBox [data-allergy]").forEach(x => x.setAttribute("aria-pressed", state.allergy.includes(x.dataset.allergy))); bar();
   } else if (b.dataset.allergy){
     const a = b.dataset.allergy; state.allergy = state.allergy.includes(a) ? state.allergy.filter(x => x !== a) : [...state.allergy, a];
     b.setAttribute("aria-pressed", state.allergy.includes(a)); save(); bar();
@@ -3772,6 +3777,7 @@ document.addEventListener("change", e => {
   if (e.target.hasAttribute && e.target.hasAttribute("data-alnone")) {
     state.alnone = e.target.checked; save();
     const box = document.getElementById("alBox"), hd = document.getElementById("alH"), sub = document.getElementById("alSub");
+    document.querySelectorAll("#alAll button").forEach(b => { b.disabled = state.alnone; });
     if (box) { box.classList.toggle("off", state.alnone); box.querySelectorAll("button").forEach(b => { b.disabled = state.alnone; }); }
     if (hd) hd.classList.toggle("off", state.alnone);
     if (sub) { sub.classList.toggle("off", state.alnone); sub.textContent = state.alnone ? "알레르기 걸러내기를 쓰지 않아요." : "골라 두면 그 재료가 주재료인 요리는 빼요"; }
