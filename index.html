@@ -1428,6 +1428,22 @@ function applyDisplay(){ const d = document.documentElement; d.setAttribute("dat
   sendTheme(); }
 /* 화면 크기에 맞춰 글자·버튼·사진을 함께 키우거나 줄인다: 폭 412px 휴대폰이 기준(1배), 좁으면 최소 0.9배, 태블릿처럼 넓으면 최대 1.3배.
    가로로 눕힌 휴대폰은 높이가 낮으니 키우지 않는다. 설정에서 끌 수 있다 */
+/* 화면 정보(두 기기 비교용): 화면 폭, 적용 배율, 폰의 시스템 글자 배율(안드로이드 설정의 글꼴 크기)을 보여준다 */
+function sysTextScale(){
+  try {
+    if (!document.body) return 1;
+    const t = document.createElement("span"), r = document.createElement("div");
+    t.style.cssText = "position:absolute;visibility:hidden;left:-9999px;top:0;font-size:100px;line-height:1;white-space:nowrap;padding:0;border:0";
+    r.style.cssText = "position:absolute;visibility:hidden;left:-9999px;top:0;height:100px;width:1px";
+    t.textContent = "가"; document.body.append(t, r);
+    const v = t.getBoundingClientRect().height / (r.getBoundingClientRect().height || 100); t.remove(); r.remove();
+    return v > 0.5 && v < 3 ? Math.round(v * 100) / 100 : 1;
+  } catch (e) { return 1; }
+}
+function dispInfo(){
+  const w = window.innerWidth || 0, z = parseFloat(document.documentElement.style.zoom) || 1;
+  return `이 기기: 화면 폭 ${w}px · 적용 배율 ${z.toFixed(2)}배 · 기기 글꼴 배율 ${sysTextScale().toFixed(2)}배 · 화소비 ${(window.devicePixelRatio || 1).toFixed(2)}`;
+}
 function screenScale(){
   if (!state.fit) return 1;
   const sw = (window.screen && screen.width) || 1e4, sh = (window.screen && screen.height) || 1e4;
@@ -3002,7 +3018,8 @@ function viewSettings(){
       <div class="optrow" role="radiogroup" aria-label="글자 크기">${fs.map(([i, l]) => `<button type="button" role="radio" aria-checked="${state.fs === i}" data-setfs="${i}">${l}</button>`).join("")}</div>
       <p class="note">고른 크기가 앱 전체에 바로 적용돼요.</p>
       <label class="alnone oftenrow"><input type="checkbox" data-fit ${state.fit ? "checked" : ""}> 화면 크기에 맞춰 글자·버튼·사진 크기 자동 조절</label>
-      <p class="note">좁은 휴대폰에서는 조금 작게, 태블릿처럼 넓은 화면에서는 크게 보여줘요.</p></section>
+      <p class="note">좁은 휴대폰에서는 조금 작게, 태블릿처럼 넓은 화면에서는 크게 보여줘요.</p>
+      <p class="note" id="dispInfo">${dispInfo()}</p></section>
     <section class="block"><h3>유통기한 알림 <small>기한이 지난 재료를 알려 줘요</small></h3>
       <label class="alnone oftenrow"><input type="checkbox" data-expon ${state.expOn ? "checked" : ""}> 유통기한 기능 쓰기</label>
       <p class="note">켜 두면 앱을 열 때 기한이 지난 재료가 있는지 알려 주고, 확인을 누르면 재료에서 빼요.</p>
