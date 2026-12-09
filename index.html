@@ -725,6 +725,20 @@ h2{font-family:var(--body);font-weight:800;font-size:22px;line-height:1.35;lette
 .xm-b p{margin:0 0 16px;font-size:16px;line-height:1.5}
 .xm-a{display:flex;gap:8px;justify-content:flex-end}
 .xm-a button{min-height:48px;padding:0 18px}
+
+/* ===== 버튼 크기 통일 (한 곳에서 관리) =====
+   탭·선택 칩 40px / 작은 동작 버튼 32px / 일반 버튼 44px / 큰 버튼 48px, 글꼴은 모두 본문 글꼴 */
+.rcats button,.mtabs button,.xtabs button,.itabs button,.sortbtns button,.mchip{min-height:40px;font-size:14px;font-weight:700;border-radius:20px;display:inline-flex;align-items:center;justify-content:center}
+.itabs button[aria-selected="true"],.mtabs button[aria-pressed="true"]{font-weight:800}
+.sortbtns button,.mchip,.xtabs button{padding-top:0;padding-bottom:0}
+.gclr,.clearbtn,.exprow .eq button{min-height:32px;font-size:13px;font-weight:700;border-radius:999px;padding:0 12px;display:inline-flex;align-items:center;justify-content:center;line-height:1.2}
+.clearbtn{border-width:1px}
+.ghost,.back{min-height:44px;font-size:15px}
+.ghost{display:inline-flex;align-items:center;justify-content:center}
+.cta,.addform button,.addform .micbtn{min-height:48px;border-radius:14px}
+.addform button[type=submit]{font-size:16px;font-weight:800}
+/* 목록 줄의 재료 그림은 모두 40px (그리드 타일은 52px) */
+.row .ico,.row .ico-txt{width:40px;height:40px}
 </style>
 </head>
 <body>
