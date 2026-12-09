@@ -737,6 +737,10 @@ h2{font-family:var(--body);font-weight:800;font-size:22px;line-height:1.35;lette
 .ghost{display:inline-flex;align-items:center;justify-content:center}
 .cta,.addform button,.addform .micbtn{min-height:48px;border-radius:14px}
 .addform button[type=submit]{font-size:16px;font-weight:800}
+/* 설정 화면: 선택 버튼 52px 한 줄, 큰 버튼 52px·16px, 글자형 버튼 40px */
+.optrow button{min-height:52px;display:flex;align-items:center;justify-content:center;text-align:center}
+.bkrow>*,.resetbox .ghost{min-height:52px;font-size:16px;border-radius:14px}
+.block .linkbtn,.block .textbtn{min-height:40px;font-size:14px;font-weight:700;display:inline-flex;align-items:center}
 /* 목록 줄의 재료 그림은 모두 40px (그리드 타일은 52px) */
 .row .ico,.row .ico-txt{width:40px;height:40px}
 </style>
@@ -3071,7 +3075,7 @@ document.addEventListener("keydown", e => { if (e.key === "Escape" && document.g
 
 function viewSettings(){
   steps(-1); $bar.hidden = true;
-  const th = [["auto","기기 설정 따라가기"],["light","밝게"],["dark","어둡게"]], fs = [[3,"작게"],[0,"보통"],[1,"크게"],[2,"아주 크게"]];
+  const th = [["auto","기기 설정"],["light","밝게"],["dark","어둡게"]], fs = [[3,"작게"],[0,"보통"],[1,"크게"],[2,"아주 크게"]];
   $view.innerHTML = `
     <h2>${ui("gear", 36)}설정</h2>
     ${backupBlock()}
