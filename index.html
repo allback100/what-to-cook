@@ -1431,7 +1431,7 @@ function applyDisplay(){ const d = document.documentElement; d.setAttribute("dat
 /* 화면 정보(두 기기 비교용): 화면 폭, 적용 배율, 폰의 시스템 글자 배율(안드로이드 설정의 글꼴 크기)을 보여준다 */
 function sysTextScale(){
   try {
-    if (!document.body) return 1;
+    if (!document.body) return 0;
     const t = document.createElement("span"), r = document.createElement("div");
     t.style.cssText = "position:absolute;visibility:hidden;left:-9999px;top:0;font-size:100px;line-height:1;white-space:nowrap;padding:0;border:0";
     r.style.cssText = "position:absolute;visibility:hidden;left:-9999px;top:0;height:100px;width:1px";
@@ -1440,16 +1440,25 @@ function sysTextScale(){
     return v > 0.5 && v < 3 ? Math.round(v * 100) / 100 : 1;
   } catch (e) { return 1; }
 }
+/* 폰의 글꼴 크기 설정(안드로이드 WebView 글자 배율)이 기기마다 달라 같은 앱 글씨가 다르게 보이므로, 그만큼 되돌려서 모든 기기에서 같은 크기로 보이게 한다 */
+let _tz = 0;
+function textFactor(){
+  if (!state.fit) return 1;
+  if (!_tz) _tz = sysTextScale();
+  if (!_tz || Math.abs(_tz - 1) < 0.03) return 1;
+  return Math.max(0.8, Math.min(1.4, _tz));
+}
+document.addEventListener("visibilitychange", () => { _tz = 0; try { applyDisplay(); } catch (e) {} });
 function dispInfo(){
   const w = window.innerWidth || 0, z = parseFloat(document.documentElement.style.zoom) || 1;
-  return `이 기기: 화면 폭 ${w}px · 적용 배율 ${z.toFixed(2)}배 · 기기 글꼴 배율 ${sysTextScale().toFixed(2)}배 · 화소비 ${(window.devicePixelRatio || 1).toFixed(2)}`;
+  return `이 기기: 화면 폭 ${w}px · 적용 배율 ${z.toFixed(2)}배 · 기기 글꼴 배율 ${(sysTextScale() || 1).toFixed(2)}배 · 화소비 ${(window.devicePixelRatio || 1).toFixed(2)}`;
 }
 function screenScale(){
   if (!state.fit) return 1;
   const sw = (window.screen && screen.width) || 1e4, sh = (window.screen && screen.height) || 1e4;
   const w = Math.min(window.innerWidth || sw, sw), hgt = Math.min(window.innerHeight || sh, sh);
   if (!w || !hgt) return 1;
-  return Math.max(0.9, Math.min(1.3, w / 412, hgt / 640));
+  return Math.max(0.9, Math.min(1.3, w / 412, hgt / 640)) / textFactor();
 }
 let scW = 0;
 let wideW = 0;
