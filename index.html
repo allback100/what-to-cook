@@ -250,7 +250,7 @@ body.has-bar .timers{bottom:92px}
 .expmini{display:flex;align-items:center;gap:8px;width:100%;min-height:42px;padding:0 12px;border:1px solid var(--line);border-radius:12px;background:var(--surface);font-size:14px;font-weight:700;color:var(--ink);text-align:left}.expmini svg{width:20px;height:20px;flex:none;fill:none;stroke:var(--accent);stroke-width:2;stroke-linecap:round}.expmini .et{flex:1}.expmini .es{font-size:13px;font-weight:600;color:var(--muted)}.expmini .chev{color:var(--muted)}
 .setcard{border:1px solid var(--line);border-radius:16px;background:var(--surface);box-shadow:0 1px 3px rgba(20,34,30,.06);overflow:hidden;margin:0 0 16px}
 .srow{display:flex;align-items:center;gap:10px;width:100%;min-height:54px;padding:0 16px;border:0;border-top:1px solid var(--line);background:transparent;font-size:15px;color:var(--ink);text-align:left}
-.srow:first-child{border-top:0}.srow .si{width:38px;height:38px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex:none}.srow .si svg{width:26px;height:26px;display:block}.srow .sl{font-weight:800;flex:none}.srow .sv{flex:1;min-width:0;text-align:right;color:var(--muted);font-weight:600;font-size:14px}.srow .sv .es{font-size:14px}.srow i{font-style:normal;color:var(--accent);font-size:20px;flex:none}
+.srow:first-child{border-top:0}.srow .si{width:38px;height:38px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex:none}.srow .si svg{width:26px;height:26px;display:block}.srow .sl{font-weight:800;flex:none}.srow .sv{flex:1;min-width:0;text-align:right;color:var(--muted);font-weight:600;font-size:14px;white-space:nowrap;letter-spacing:-.02em}.srow .sv .es{font-size:14px}.srow i{font-style:normal;color:var(--accent);font-size:20px;flex:none}
 .srow.need .sv{color:var(--accent);font-weight:800}
 .whodone{margin-top:4px}
 .group.who{border:2px solid var(--ink);border-radius:16px;box-shadow:0 2px 6px rgba(20,34,30,.1)}
@@ -2000,7 +2000,7 @@ function whoMini(){
   const a = state.age === 0 ? ageName() : AGES[state.age][0];
   const al = state.alnone ? "알레르기 없음" : state.allergy.length ? "알레르기 " + state.allergy.length + "개 뺌" : "알레르기 확인 안 함";
   const sub = [state.dislike.length ? `싫어하는 재료 ${state.dislike.length}개` : ""].filter(Boolean).join(" · ");
-  const who = state.whoSet ? `${esc(a)} · ${state.serv === 4 ? "4명+" : state.serv + "명"}${state.age === 0 ? "" : state.spmax === 0 ? " · 안 맵게" : state.spmax === 1 ? " · 조금 맵게" : ""}` : "골라 주세요";
+  const who = state.whoSet ? `${esc(a)} · ${state.serv === 4 ? "4명+" : state.serv + "명"}${state.age === 0 ? "" : state.spmax === 0 ? " · 안 맵게" : state.spmax === 1 ? " · 조금 맵게" : " · 매워도 OK"}` : "골라 주세요";
   return `<section class="setcard" aria-label="내 설정"><button type="button" class="srow${state.whoSet ? "" : " need"}" data-whoedit="age" aria-label="누가 먹나요: ${state.whoSet ? esc(a) : "아직 안 골랐어요"}. 바꾸기"><span class="si">${ui("family", 44)}</span><span class="sl">누가 먹나요</span><span class="sv">${who}</span><i aria-hidden="true">›</i></button><button type="button" class="srow" data-whoedit="al" aria-label="${al}. 알레르기 바꾸기"><span class="si">${ui("nut", 44)}</span><span class="sl">알레르기</span><span class="sv">${al}</span><i aria-hidden="true">›</i></button>${state.expOn ? `<button type="button" class="srow" data-go="expiry" aria-label="유통기한 입력"><span class="si">${ui("cal", 44)}</span><span class="sl">유통기한</span><span class="sv">${expSummary()}</span><i aria-hidden="true">›</i></button>` : ""}</section>${sub ? `<small class="wmsub">${sub}</small>` : ""}${whoPopHtml()}`;
 }
 // 나이·알레르기 바꾸기 팝업 (요약 상자의 버튼마다 따로)
@@ -2496,7 +2496,15 @@ function fitText(){
     while (el.scrollWidth > el.clientWidth + 0.5 && fs - 0.5 >= min) { fs -= 0.5; el.style.fontSize = (fs / tz) + "px"; }
     if (el.scrollWidth > el.clientWidth + 0.5) wrapFit();
   });
-  fitRows(); fitPh(); fitNav();
+  fitRows(); fitPh(); fitNav(); fitWho();
+}
+// "누가 먹나요" 줄: 나이·인원·맵기가 한 줄에 다 들어가도록, 넘치면 글자를 조금씩 줄인다 (최소 10.5px)
+function fitWho(){
+  document.querySelectorAll(".srow .sv").forEach(el => {
+    el.style.fontSize = ""; if (!el.clientWidth) return;
+    let fs = parseFloat(getComputedStyle(el).fontSize) || 14;
+    while (el.scrollWidth > el.clientWidth + 0.5 && fs - 0.5 >= 10.5) { fs -= 0.5; el.style.fontSize = fs + "px"; }
+  });
 }
 // 위 메뉴 7칸: 칸보다 긴 이름이 있으면 7개 모두 같은 크기로 조금씩 줄인다 (한 줄 유지, 숫자 배지는 그대로)
 function fitNav(){
