@@ -2453,7 +2453,8 @@ const FIT = [["#view .tile-n", 10.5], ["#view .nut b", 11], ["#view .gh .gt", 12
 // 한 줄에 있어야 하는 줄(버튼 묶음): 넘치면 통째로 조금씩 줄이고(최소 50%), 그래도 넘치면 원래처럼 줄바꿈
 const ROWS = ["#topnav", "#barIn", "#view .sortbtns", "#view .who > h3", "#view .alhead", "#steps", "#view .block > h3", "#view .gh", "#view .expnote", "#view .shopsel", "#view .mtabs", "#view .wm", "#view .rcats"];
 // 휴대폰 글꼴 크기 설정(앱 WebView의 글자 확대)이 있으면 지정한 px보다 크게 그려진다. 그 배율을 재서 맞춘다
-const textZoom = () => { try { const p = document.createElement("span"); p.style.cssText = "position:absolute;visibility:hidden;font-size:100px"; document.body.appendChild(p); const v = parseFloat(getComputedStyle(p).fontSize) / 100; p.remove(); return v > 0.5 && v < 4 ? v : 1; } catch(e) { return 1; } };
+const textZoom = () => { try { if (typeof textFactor === "function" && textFactor() !== 1) return 1;   // 기기 글꼴 배율은 화면 전체 배율에서 이미 되돌렸으니 여기서는 다시 맞추지 않는다
+     const p = document.createElement("span"); p.style.cssText = "position:absolute;visibility:hidden;font-size:100px"; document.body.appendChild(p); const v = parseFloat(getComputedStyle(p).fontSize) / 100; p.remove(); return v > 0.5 && v < 4 ? v : 1; } catch(e) { return 1; } };
 const overX = el => el.scrollWidth > el.clientWidth + 1 || [...el.querySelectorAll("*")].some(c => c.scrollWidth > c.clientWidth + (getComputedStyle(c).textOverflow === "ellipsis" ? 0 : 1) && c.getClientRects().length > 0);
 function fitRows(){
   for (const sel of ROWS) document.querySelectorAll(sel).forEach(el => {
