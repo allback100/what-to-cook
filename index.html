@@ -811,7 +811,7 @@ body.has-bar .timers{bottom:calc(var(--tab) + 76px)}
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .soon{color:var(--yolk)!important}}
 :root[data-theme="dark"] .soon{color:var(--yolk)!important}
 .tipcard{display:flex;align-items:center;gap:12px;width:100%;min-height:68px;border:0;border-radius:18px;background:var(--surface);box-shadow:0 1px 3px rgba(20,34,30,.09);padding:12px 16px;text-align:left;margin:14px 0 0}
-.tipcard>span:nth-child(2){flex:1;min-width:0;display:flex;flex-direction:column;line-height:1.35}.tipcard b{font-size:15.5px;font-weight:800}.tipcard small{font-size:13px;color:var(--muted)}
+.tipcard>span:nth-child(2){flex:1;min-width:0;display:flex;flex-direction:column;line-height:1.35}.tipcard b{font-size:15.5px;font-weight:800}.nbell{width:40px;height:40px;flex:none;display:grid;place-items:center;font-size:22px;border-radius:50%;background:var(--soft)}.notitip{margin:0 0 14px}.agenote+.expauto{margin-top:14px}.tipcard.notitip i{font-size:14px;font-weight:800;color:var(--accent);flex:none}.tipcard small{font-size:13px;color:var(--muted)}
 .buygrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
 .buychip{display:flex;align-items:center;gap:8px;min-height:60px;border:0;border-radius:16px;background:var(--surface);box-shadow:0 1px 3px rgba(20,34,30,.09);padding:8px 10px;text-align:left;min-width:0}
 .buychip .tile-pic{width:40px;height:40px;flex:none}
@@ -1574,9 +1574,10 @@ const KEEP = {
 /* ---------- 상태 ---------- */
 const LS = "naengteol-v1";
 let toastT = null, toastAct = null;   // 안내 + 되돌리기 (아래 toast)
-const DEF = { spmax: 3, serv: 2, shop: [], fav: [], log: {}, recent: [], allergy: [], alnone: false, dislike: [], tmax: 0, often: true, isort: "", iflat: false, bst: 2, memo: {}, plan: [[],[],[],[],[],[],[]], meal: [], ramen: [], rfav: [], rmemo: {}, theme: "auto", fs: 0, fit: true, goal: 2000, expOn: true, exp: {}, used: [], whoSet: false };
+const DEF = { spmax: 3, serv: 2, shop: [], fav: [], log: {}, recent: [], allergy: [], alnone: false, dislike: [], tmax: 0, often: true, isort: "", iflat: false, bst: 2, memo: {}, plan: [[],[],[],[],[],[],[]], meal: [], ramen: [], rfav: [], rmemo: {}, theme: "auto", fs: 0, fit: true, goal: 2000, expOn: true, expNoti: false, expHour: 17, exp: {}, used: [], whoSet: false };
+const EXP_HOURS = [[8, "아침 8시"], [12, "낮 12시"], [17, "오후 5시"], [20, "저녁 8시"]];   // 유통기한 폰 알림 시각
 const DEF_JSON = JSON.stringify(DEF);
-let state = Object.assign({ sel: [...SEASON.filter(x => !RARE_SEA.includes(x)), ...EXAMPLE], custom: [], fresh: true, age: 4 }, JSON.parse(DEF_JSON));
+let state = Object.assign({ sel: [...SEASON.filter(x => !RARE_SEA.includes(x)), ...EXAMPLE], custom: [], fresh: true, age: 4 }, JSON.parse(DEF_JSON), { exp: Object.create(null) });
 // 저장된 값은 형식이 깨져 있을 수 있으니 항목마다 검사해서 쓸 수 있는 것만 살린다
 function clean(s){
   /* 예전 재료 이름 바꾸기(달걀→계란 등)는 재료 이름 칸에만 적용한다. 메모·요리 이름 같은 글은 건드리지 않는다 */
@@ -1584,7 +1585,7 @@ function clean(s){
     const mig = x => typeof x === "string" ? (x === "햄" ? "스팸" : x.replace(/달걀|요구르트|토르티야|머스터드|프라이/g, m => RN[m])) : x;
     const migA = v => Array.isArray(v) ? v.map(mig) : v;
     s = Object.assign({}, s, { sel: migA(s.sel), custom: migA(s.custom), recent: migA(s.recent), dislike: migA(s.dislike),
-      shop: Array.isArray(s.shop) ? s.shop.map(x => x && typeof x === "object" ? Object.assign({}, x, { n: mig(x.n) }) : x) : s.shop }); } catch(e){}
+      shop: Array.isArray(s.shop) ? s.shop.map(x => x && typeof x === "object" ? Object.assign({}, x, { n: Object.hasOwn(RN, x.n) ? RN[x.n] : x.n }) : x)   /* 장보기는 이름 전체가 같을 때만: '호상요구르트'처럼 레시피에 적힌 이름은 그대로 */ : s.shop }); } catch(e){}
   const isObj = v => v && typeof v === "object" && !Array.isArray(v);
   const strs = (v, ok) => Array.isArray(v) ? [...new Set(v.filter(x => typeof x === "string" && x && (!ok || ok(x))))] : [];
   const names = new Set(RECIPES.map(r => r.name));
@@ -1606,7 +1607,7 @@ function clean(s){
   // 유통기한: 켜기/끄기, 재료 이름 → 날짜(YYYY-MM-DD). 실제 있는 날짜만 남긴다
   // 다 쓴 재료(1)·버린 재료(0) 기록: 최근 500개까지
   out.used = Array.isArray(s.used) ? s.used.filter(x => isObj(x) && typeof x.n === "string" && x.n && /^\d{4}-\d{2}-\d{2}$/.test(x.d) && (x.k === 0 || x.k === 1)).slice(-500).map(x => ({ n: x.n.slice(0, 20), d: x.d, k: x.k })) : [];
-  out.expOn = s.expOn !== false; out.exp = {};
+  out.expOn = s.expOn !== false; out.expNoti = s.expNoti === true; out.expHour = EXP_HOURS.some(x => x[0] === s.expHour) ? s.expHour : 17; out.exp = Object.create(null);   /* 'constructor' 같은 이름을 넣어도 기본 속성과 겹치지 않게 */
   if (isObj(s.exp)) for (const [k, v] of Object.entries(s.exp)) if (typeof k === "string" && k.length <= 20 && typeof v === "string" && /^\d{4}-\d{2}-\d{2}$/.test(v) && !isNaN(Date.parse(v + "T00:00:00Z")) && new Date(v + "T00:00:00Z").toISOString().slice(0, 10) === v && Object.keys(out.exp).length < 300) out.exp[k] = v;
   return out;
 }
@@ -1671,7 +1672,9 @@ let wideW = 0;
 window.addEventListener("resize", () => { const v = Math.round(screenScale() * 100), w = Math.round(window.innerWidth / 50); if (v !== scW || w !== wideW) { scW = v; wideW = w; applyDisplay(); } });
 try { const mq = window.matchMedia && matchMedia("(prefers-color-scheme: dark)"); if (mq) (mq.addEventListener ? mq.addEventListener("change", sendTheme) : mq.addListener(sendTheme)); } catch(e){}
 applyDisplay();
-function save(){ if (toastAct) hideToast(); try{ const {fresh, ...keep} = state; localStorage.setItem(LS, JSON.stringify(keep)); }catch(e){} }
+function save(){ if (toastAct) hideToast(); try{ const {fresh, ...keep} = state; localStorage.setItem(LS, JSON.stringify(keep)); }catch(e){} notiSoon(); }
+var notiT = 0, notiKey = null, notiNo = false;   // 유통기한 폰 알림: 예약 대기, 마지막으로 보낸 목록, 폰에서 막혀 있음
+function notiSoon(){ if (!window.__APP_CAN_EXPIRY) return; clearTimeout(notiT); notiT = setTimeout(() => notiSync(), 600); }
 
 const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 function has(name){
@@ -3221,12 +3224,56 @@ function expRow(n){
     <span class="eq">${[[3, "+3일"], [7, "+1주"], [30, "+1달"]].map(([d, l]) => `<button type="button" data-expadd="${esc(n)}" data-days="${d}" aria-label="${esc(n)} 유통기한 ${l.slice(1)} 늘리기">${l}</button>`).join("")}${v ? `<button type="button" data-expclr="${esc(n)}" aria-label="${esc(n)} 유통기한 지우기">지우기</button>` : ""}</span></li>`;
 }
 function updExpRow(n){ const li = [...document.querySelectorAll("[data-exprow]")].find(x => x.dataset.exprow === n); if (li) { li.outerHTML = expRow(n); const q = document.getElementById("expQ"); if (q && q.value) expFilter(q.value); fitSoon(); } }
+/* 유통기한 폰 알림 (새 안드로이드 앱에서만): 하루 전과 당일, 하루에 한 번만 묶어서 보낸다.
+   글과 날짜는 여기서 정하고 앱은 예약만 하므로, 바꿔도 새로 빌드할 필요가 없다 */
+const canNoti = () => !!window.__APP_CAN_EXPIRY && inApp();
+function expNotices(now = new Date()){
+  if (!state.expOn || !state.expNoti) return [];
+  const by = {}, put = (d, k, n) => { (by[d] = by[d] || [[], []])[k].push(n); };
+  expItems().forEach(n => { const v = state.exp[n]; if (!v) return; put(v, 0, n); put(addDays(v, -1), 1, n); });
+  const list = a => a.slice(0, 3).join("·") + (a.length > 3 ? ` 외 ${a.length - 3}개` : "");
+  return Object.keys(by).sort().filter(d => new Date(`${d}T${String(state.expHour).padStart(2, "0")}:00:00`) > now).slice(0, 30).map(d => {
+    const [t, m] = by[d];
+    return { d, h: state.expHour, t: t.length ? `${list(t)} 오늘까지예요` : `${list(m)} 내일까지예요`, b: `${t.length && m.length ? `${list(m)} 내일까지예요. ` : ""}눌러서 남은 재료를 확인하세요.` };
+  });
+}
+function notiSync(ask){
+  clearTimeout(notiT); if (!canNoti()) return;
+  const items = expNotices(), key = JSON.stringify(items); if (!ask && key === notiKey) return;
+  notiKey = key; toApp({ type: "expiry:sync", ask: !!ask, items });
+}
+function notiDraw(){ const h = HASH(), y = window.scrollY; if (h === "settings") viewSettings(); else if (h === "expiry") viewExpiry(); else return; window.scrollTo(0, y); }
+function notiOn(on){ state.expNoti = on; notiNo = false; save(); notiSync(on); notiDraw(); }
+window.__appExpiry = r => {   // 앱의 대답: 폰에서 알림을 막아 두었는지
+  if (!r || typeof r !== "object") return;
+  const was = notiNo; notiNo = state.expNoti && r.ok !== true;
+  if (r.ask || was !== notiNo) notiDraw();   // 날짜를 고칠 때마다 다시 그리면 검색어와 자리가 날아가므로 상태가 바뀔 때만
+  if (r.ask) toast(notiNo ? "폰에서 알림이 막혀 있어요." : r.n ? "알림을 켰어요. 하루 전과 당일에 알려 드려요." : "알림을 켰어요. 유통기한을 넣으면 알려 드려요.");
+};
+const notiHour = () => (EXP_HOURS.find(x => x[0] === state.expHour) || EXP_HOURS[2])[1];
+const notiBlocked = () => `<p class="agenote"><b>폰에서 알림이 막혀 있어요</b> 폰 설정 → 앱 → 냉장고 털기 → 알림을 켠 뒤 눌러 주세요. <button type="button" class="textbtn" data-noti="1">다시 확인</button></p>`;
+function notiSet(){   // 설정 화면
+  if (!state.expOn) return "";
+  if (!canNoti()) return inApp() ? `<p class="note">앱을 꺼 두어도 오는 폰 알림은 다음 앱 버전부터 쓸 수 있어요.</p>` : "";
+  return `<label class="alnone oftenrow"><input type="checkbox" data-notick ${state.expNoti ? "checked" : ""}> 하루 전과 당일에 폰 알림 받기</label>
+      ${state.expNoti ? (notiNo ? notiBlocked() : "") + `<div class="optrow" role="radiogroup" aria-label="알림 시각">${EXP_HOURS.map(([v, l]) => `<button type="button" role="radio" aria-checked="${state.expHour === v}" data-notih="${v}">${l}</button>`).join("")}</div><p class="note">하루에 한 번만 묶어서 보내요. 폰이 절전 중이면 조금 늦을 수 있어요.</p>` : ""}`;
+}
+function notiBar(){   // 유통기한 화면
+  if (!canNoti() || !state.expOn || !expItems().some(n => state.exp[n])) return "";
+  if (state.expNoti) return notiNo ? notiBlocked() : `<p class="tastenote">하루 전과 당일 ${notiHour()}에 알려 드려요 <button type="button" class="textbtn" data-go="settings">바꾸기</button></p>`;
+  return `<button type="button" class="tipcard notitip" data-noti="1"><span class="nbell" aria-hidden="true">🔔</span><span><b>끝나기 하루 전에 알려 드릴까요?</b><small>앱을 꺼 두어도 폰 알림이 와요</small></span><i aria-hidden="true">켜기</i></button>`;
+}
+document.addEventListener("click", e => {
+  const b = e.target.closest && e.target.closest("[data-noti],[data-notih]"); if (!b) return;
+  if (b.dataset.noti) notiOn(true); else { state.expHour = +b.dataset.notih; save(); notiDraw(); }
+});
 function viewExpiry(){
   $bar.hidden = true;
   const its = expItems().sort((a, b) => (state.exp[a] || "9").localeCompare(state.exp[b] || "9")), au = autoExp();
   $view.innerHTML = `
     ${seg("fridge", "expiry")}
     <p class="lead">가까운 날짜부터 보여요. 3일 안에 끝나는 재료는 요리 추천에 먼저 나와요.</p>
+    ${notiBar()}
     ${au.length ? `<button type="button" class="ghost wide expauto" data-expauto="1">날짜 없는 재료 ${au.length}개 한 번에 채우기</button><p class="note" style="margin-bottom:14px">오늘 샀다고 보고 일반 보관 기간으로 계산한 어림값이에요. 포장지에 날짜가 있으면 그 날짜로 바꿔 주세요.</p>` : ""}
     ${state.expOn ? "" : `<p class="agenote"><b>꺼져 있어요</b> 설정에서 유통기한 기능을 켜야 알림이 떠요. <button type="button" class="textbtn" data-go="settings">설정 열기</button></p>`}
     ${its.length ? `<label class="expsearch">${ui("search", 26)}<input id="expQ" type="search" maxlength="12" placeholder="재료 검색 (예: 계란)" aria-label="유통기한 넣을 재료 검색" autocomplete="off"></label>
@@ -3259,7 +3306,7 @@ function expDecide(yes, eaten){
     addUsed(late, eaten ? 1 : 0); dropIngs(late); save(); route(); toast(`${late.length}개를 냉장고에서 뺐어요.`); }
   d.remove();
 }
-document.addEventListener("visibilitychange", () => { if (!document.hidden) expCheck(); });
+document.addEventListener("visibilitychange", () => { if (!document.hidden) expCheck(); notiSync(); });   // 앱을 나가기 직전에도 알림 예약을 맞춘다
 document.addEventListener("keydown", e => { if (e.key === "Escape" && document.getElementById("expAsk")) expDecide(false); });
 
 function viewSettings(){
@@ -3281,6 +3328,7 @@ function viewSettings(){
     <section class="block"><h3>유통기한 알림 <small>기한이 지난 재료를 알려 줘요</small></h3>
       <label class="alnone oftenrow"><input type="checkbox" data-expon ${state.expOn ? "checked" : ""}> 유통기한 기능 쓰기</label>
       <p class="note">켜 두면 앱을 열 때 기한이 지난 재료를 알려 주고, 급한 재료를 쓰는 요리를 먼저 추천해요.</p>
+      ${notiSet()}
       ${state.expOn ? `<button type="button" class="textbtn" data-go="expiry">유통기한 입력하기 ›</button>` : ""}</section>
     <section class="block"><h3>하루 목표 칼로리</h3>
       <div class="goalrow"><button type="button" data-goal="-100" aria-label="100 줄이기" ${state.goal <= 1000 ? "disabled" : ""}>−</button><b>${state.goal.toLocaleString()} kcal</b><button type="button" data-goal="100" aria-label="100 늘리기" ${state.goal >= 4000 ? "disabled" : ""}>＋</button></div>
@@ -4082,7 +4130,7 @@ document.addEventListener("click", e => {
     state.fresh = false; save(); bar(); nav();
   } else if (b.dataset.reset !== undefined){
     const a = b.dataset.reset;
-    if (a === "yes") { try { localStorage.removeItem(LS); } catch(e){} state = Object.assign({ sel: [...SEASON.filter(x => !RARE_SEA.includes(x)), ...EXAMPLE], custom: [], fresh: true, age: 4 }, JSON.parse(DEF_JSON)); mealTab = "all"; resetAsk = false; randName = null; save(); applyDisplay(); nav(); ingTab = null; COURSE = null; pickI = 0; findQ = ""; findCat = ""; location.hash = "home"; route(); window.scrollTo(0,0); }
+    if (a === "yes") { try { localStorage.removeItem(LS); } catch(e){} state = Object.assign({ sel: [...SEASON.filter(x => !RARE_SEA.includes(x)), ...EXAMPLE], custom: [], fresh: true, age: 4 }, JSON.parse(DEF_JSON), { exp: Object.create(null) }); mealTab = "all"; resetAsk = false; randName = null; save(); applyDisplay(); nav(); ingTab = null; COURSE = null; pickI = 0; findQ = ""; findCat = ""; location.hash = "home"; route(); window.scrollTo(0,0); }
     else { resetAsk = a === "ask"; viewSettings(); }
   } else if (b.dataset.undislike !== undefined){
     state.dislike = state.dislike.filter(x => x !== b.dataset.undislike); save(); viewSettings();
@@ -4226,7 +4274,7 @@ document.addEventListener("click", e => {
   } else if (b.dataset.rm){
     const p = snap(); state.custom = state.custom.filter(c => c !== b.dataset.rm); delete state.exp[b.dataset.rm]; save(); reIngredients(); toast(`${b.dataset.rm}${josa(b.dataset.rm, "을/를")} 뺐어요.`, "되돌리기", undoTo(p));
   } else if (b.id === "clear"){
-    const p = snap(); state.sel = state.sel.filter(n => SEASON.includes(n)); state.custom = []; state.exp = {}; state.fresh = false; save(); viewIngredients(); nav(); toast("냉장고를 비웠어요. 양념은 남겨 뒀어요.", "되돌리기", undoTo(p));
+    const p = snap(); state.sel = state.sel.filter(n => SEASON.includes(n)); state.custom = []; state.exp = Object.create(null); state.fresh = false; save(); viewIngredients(); nav(); toast("냉장고를 비웠어요. 양념은 남겨 뒀어요.", "되돌리기", undoTo(p));
   } else if (b.dataset.go !== undefined && b.dataset.go !== ""){
     // 탭끼리 오갈 때는 뒤로 가기 기록을 쌓지 않는다: 휴대폰 뒤로 가기를 누르면 '오늘'로, 한 번 더 누르면 앱이 닫힌다
     const h = b.dataset.go, cur = HASH();
@@ -4245,6 +4293,7 @@ document.addEventListener("change", e => {
   const mi = e.target.dataset && e.target.dataset.mon;
   if (mi !== undefined) { const m = state.meal[+mi]; if (m) { m.on = e.target.checked; save(); viewMeal(); nav(); } return; }
   if (e.target.hasAttribute && e.target.hasAttribute("data-often")) { state.often = e.target.checked; save(); return; }
+  if (e.target.hasAttribute && e.target.hasAttribute("data-notick")) { notiOn(e.target.checked); return; }
   if (e.target.hasAttribute && e.target.hasAttribute("data-expon")) { state.expOn = e.target.checked; save(); const y = window.scrollY; viewSettings(); window.scrollTo(0, y); return; }
   if (e.target.hasAttribute && e.target.hasAttribute("data-expd")) { const n = e.target.dataset.expd, v = e.target.value; if (/^\d{4}-\d{2}-\d{2}$/.test(v)) state.exp[n] = v; else delete state.exp[n]; save(); updExpRow(n); return; }
   if (e.target.hasAttribute && e.target.hasAttribute("data-fit")) { state.fit = e.target.checked; save(); applyDisplay(); return; }
@@ -4305,6 +4354,7 @@ document.addEventListener("focusout", () => { setTimeout(() => { if (!typing(doc
 document.addEventListener("keydown", e => { if (e.key === "Escape" && document.getElementById("xm")) modalClose(); });
 route();
 setTimeout(expCheck, 400);
+setTimeout(() => notiSync(), 900);
 </script>
 </body>
 </html>
