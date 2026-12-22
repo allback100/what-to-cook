@@ -811,7 +811,11 @@ body.has-bar .timers{bottom:calc(var(--tab) + 76px)}
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .soon{color:var(--yolk)!important}}
 :root[data-theme="dark"] .soon{color:var(--yolk)!important}
 .tipcard{display:flex;align-items:center;gap:12px;width:100%;min-height:68px;border:0;border-radius:18px;background:var(--surface);box-shadow:0 1px 3px rgba(20,34,30,.09);padding:12px 16px;text-align:left;margin:14px 0 0}
-.tipcard>span:nth-child(2){flex:1;min-width:0;display:flex;flex-direction:column;line-height:1.35}.tipcard b{font-size:15.5px;font-weight:800}.nbell{width:40px;height:40px;flex:none;display:grid;place-items:center;font-size:22px;border-radius:50%;background:var(--soft)}.notitip{margin:0 0 14px}.agenote+.expauto{margin-top:14px}.tipcard.notitip i{font-size:14px;font-weight:800;color:var(--accent);flex:none}.tipcard small{font-size:13px;color:var(--muted)}
+.tipcard>span:nth-child(2){flex:1;min-width:0;display:flex;flex-direction:column;line-height:1.35}.tipcard b{font-size:15.5px;font-weight:800}.nbell{width:40px;height:40px;flex:none;display:grid;place-items:center;font-size:22px;border-radius:50%;background:var(--soft)}.notitip{margin:0 0 14px}.qa{margin:0 0 14px}.qa .addform{margin-bottom:0}.qa .hint{margin:0}.qa .hint:not(:empty){margin:8px 2px 0}
+.qchips{display:flex;gap:6px;align-items:center;overflow-x:auto;scrollbar-width:none;margin:8px -16px 0;padding:0 16px}.qchips::-webkit-scrollbar{display:none}.qchips:empty{display:none}.qchips>b{flex:none;font-size:13px;color:var(--muted);font-weight:700}
+.qchip{flex:none;min-height:40px;display:flex;align-items:center;gap:5px;border:1px solid var(--line);border-radius:999px;background:var(--surface);padding:0 13px 0 6px;font-size:14px;font-weight:700;white-space:nowrap}.qchip .tile-pic{width:28px;height:28px;display:block;flex:none}.qchip:disabled{opacity:.6}
+.qdone{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0 10px;margin-top:8px;padding:4px 14px;min-height:48px;background:var(--surface);border-radius:14px;font-size:14.5px;font-weight:700}.qdact{display:flex;gap:14px;margin-left:auto}.qdone .textbtn{min-height:40px;white-space:nowrap}.qdone .go{color:var(--accent);font-weight:800}
+.agenote+.expauto{margin-top:14px}.tipcard.notitip i{font-size:14px;font-weight:800;color:var(--accent);flex:none}.tipcard small{font-size:13px;color:var(--muted)}
 .buygrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
 .buychip{display:flex;align-items:center;gap:8px;min-height:60px;border:0;border-radius:16px;background:var(--surface);box-shadow:0 1px 3px rgba(20,34,30,.09);padding:8px 10px;text-align:left;min-width:0}
 .buychip .tile-pic{width:40px;height:40px;flex:none}
@@ -1574,7 +1578,8 @@ const KEEP = {
 /* ---------- 상태 ---------- */
 const LS = "naengteol-v1";
 let toastT = null, toastAct = null;   // 안내 + 되돌리기 (아래 toast)
-const DEF = { spmax: 3, serv: 2, shop: [], fav: [], log: {}, recent: [], allergy: [], alnone: false, dislike: [], tmax: 0, often: true, isort: "", iflat: false, bst: 2, memo: {}, plan: [[],[],[],[],[],[],[]], meal: [], ramen: [], rfav: [], rmemo: {}, theme: "auto", fs: 0, fit: true, goal: 2000, expOn: true, expNoti: false, expHour: 17, exp: {}, used: [], whoSet: false };
+const DEF = { spmax: 3, serv: 2, shop: [], fav: [], log: {}, recent: [], allergy: [], alnone: false, dislike: [], tmax: 0, often: true, isort: "", iflat: false, bst: 2, memo: {}, plan: [[],[],[],[],[],[],[]], meal: [], ramen: [], rfav: [], rmemo: {}, theme: "auto", fs: 0, fit: true, goal: 2000, expOn: true, expNoti: false, expHour: 17, start: "home", exp: {}, used: [], whoSet: false };
+const STARTS = [["home", "오늘"], ["ingredients", "냉장고"], ["recipes", "요리"], ["shop", "장보기"]];   // 앱을 열면 먼저 보일 화면
 const EXP_HOURS = [[8, "아침 8시"], [12, "낮 12시"], [17, "오후 5시"], [20, "저녁 8시"]];   // 유통기한 폰 알림 시각
 const DEF_JSON = JSON.stringify(DEF);
 let state = Object.assign({ sel: [...SEASON.filter(x => !RARE_SEA.includes(x)), ...EXAMPLE], custom: [], fresh: true, age: 4 }, JSON.parse(DEF_JSON), { exp: Object.create(null) });
@@ -1607,6 +1612,7 @@ function clean(s){
   // 유통기한: 켜기/끄기, 재료 이름 → 날짜(YYYY-MM-DD). 실제 있는 날짜만 남긴다
   // 다 쓴 재료(1)·버린 재료(0) 기록: 최근 500개까지
   out.used = Array.isArray(s.used) ? s.used.filter(x => isObj(x) && typeof x.n === "string" && x.n && /^\d{4}-\d{2}-\d{2}$/.test(x.d) && (x.k === 0 || x.k === 1)).slice(-500).map(x => ({ n: x.n.slice(0, 20), d: x.d, k: x.k })) : [];
+  out.start = STARTS.some(x => x[0] === s.start) ? s.start : "home";
   out.expOn = s.expOn !== false; out.expNoti = s.expNoti === true; out.expHour = EXP_HOURS.some(x => x[0] === s.expHour) ? s.expHour : 17; out.exp = Object.create(null);   /* 'constructor' 같은 이름을 넣어도 기본 속성과 겹치지 않게 */
   if (isObj(s.exp)) for (const [k, v] of Object.entries(s.exp)) if (typeof k === "string" && k.length <= 20 && typeof v === "string" && /^\d{4}-\d{2}-\d{2}$/.test(v) && !isNaN(Date.parse(v + "T00:00:00Z")) && new Date(v + "T00:00:00Z").toISOString().slice(0, 10) === v && Object.keys(out.exp).length < 300) out.exp[k] = v;
   return out;
@@ -2154,8 +2160,9 @@ function micUI(on, msg){
   const h = document.getElementById("hint"); if (h && msg !== undefined) h.textContent = msg;
 }
 function micText(t, fin){
-  const inp = document.getElementById("addInput"); if (!inp) return;
+  const qa = document.getElementById("qaAdd"), inp = document.getElementById("addInput") || qa; if (!inp) return;
   inp.value = String(t || "").replace(/[.?!]+$/g, "").slice(0, 80);
+  if (inp === qa) { qaDraw(); if (fin) micUI(false, inp.value ? "맞으면 '추가'를 눌러 주세요." : "잘 못 들었어요. 다시 눌러 말해 주세요."); return; }
   const many = multiPreview(inp.value); filterTiles(inp.value);
   if (fin) micUI(false, many ? "들은 재료를 확인하고 '모두 담기'를 눌러 주세요." : inp.value ? `'${inp.value}'(으)로 찾았어요. 맞으면 재료를 누르거나 '추가'를 눌러 주세요.` : "잘 못 들었어요. 다시 눌러 말해 주세요.");
 }
@@ -2182,7 +2189,7 @@ function micStart(){
       webRec.start(); return;
     } catch(e){}
   }
-  const inp = document.getElementById("addInput"); if (inp) inp.focus();
+  const inp = document.getElementById("addInput") || document.getElementById("qaAdd"); if (inp) inp.focus();
   micUI(false, "휴대폰 키보드의 🎤 마이크 버튼을 눌러 \"계란 두부 대파\"처럼 말해 주세요. (앱을 새로 업데이트하면 이 버튼으로 바로 말할 수 있어요)");
 }
 function multiAdd(){
@@ -2755,7 +2762,7 @@ function fitNav(){
   while (over() && fs > 9 && n++ < 20) { fs -= 0.5; bs.forEach(b => b.style.setProperty("font-size", fs + "px", "important")); }
 }
 // 검색칸 안내 글자가 칸보다 길면 잘리지 않게 짧은 문구로
-const PH = { addInput: ["재료 검색 (예: 계란 두부 대파)", "재료 검색 (예: 계란 두부)", "재료 검색 (예: 계란)", "재료 검색"], shopAdd: ["살 것 쓰기 (예: 우유 계란)", "살 것 (예: 우유)", "살 것"], findQ: ["요리·재료 이름 (예: 두부 김치)", "요리·재료 이름", "찾기"], mealQ: ["요리 이름 (예: 김치)", "요리 이름"] };
+const PH = { qaAdd: ["산 재료 쓰기 (예: 두부 대파)", "산 재료 (예: 두부 대파)", "산 재료 (예: 두부)", "산 재료"], addInput: ["재료 검색 (예: 계란 두부 대파)", "재료 검색 (예: 계란 두부)", "재료 검색 (예: 계란)", "재료 검색"], shopAdd: ["살 것 쓰기 (예: 우유 계란)", "살 것 (예: 우유)", "살 것"], findQ: ["요리·재료 이름 (예: 두부 김치)", "요리·재료 이름", "찾기"], mealQ: ["요리 이름 (예: 김치)", "요리 이름"] };
 function fitPh(){
   for (const [id, list] of Object.entries(PH)) { const el = document.getElementById(id); if (!el || !el.clientWidth || el.value) continue;
     // 글자를 잠깐 칸에 넣어 보고 넘치는지 직접 잰다 (검색칸 지우기 버튼 자리·글꼴 확대까지 그대로 반영)
@@ -3269,10 +3276,11 @@ document.addEventListener("click", e => {
 });
 function viewExpiry(){
   $bar.hidden = true;
-  const its = expItems().sort((a, b) => (state.exp[a] || "9").localeCompare(state.exp[b] || "9")), au = autoExp();
+  expNew = expNew.filter(n => expItems().includes(n));
+  const its = expItems().sort((a, b) => expNew.includes(b) - expNew.includes(a) || (state.exp[a] || "9").localeCompare(state.exp[b] || "9")), au = autoExp();
   $view.innerHTML = `
     ${seg("fridge", "expiry")}
-    <p class="lead">가까운 날짜부터 보여요. 3일 안에 끝나는 재료는 요리 추천에 먼저 나와요.</p>
+    <p class="lead">${expNew.length ? "방금 넣은 재료를 맨 위에 모았어요. 날짜를 넣어 주세요." : "가까운 날짜부터 보여요. 3일 안에 끝나는 재료는 요리 추천에 먼저 나와요."}</p>
     ${notiBar()}
     ${au.length ? `<button type="button" class="ghost wide expauto" data-expauto="1">날짜 없는 재료 ${au.length}개 한 번에 채우기</button><p class="note" style="margin-bottom:14px">오늘 샀다고 보고 일반 보관 기간으로 계산한 어림값이에요. 포장지에 날짜가 있으면 그 날짜로 바꿔 주세요.</p>` : ""}
     ${state.expOn ? "" : `<p class="agenote"><b>꺼져 있어요</b> 설정에서 유통기한 기능을 켜야 알림이 떠요. <button type="button" class="textbtn" data-go="settings">설정 열기</button></p>`}
@@ -3334,6 +3342,9 @@ function viewSettings(){
       <div class="goalrow"><button type="button" data-goal="-100" aria-label="100 줄이기" ${state.goal <= 1000 ? "disabled" : ""}>−</button><b>${state.goal.toLocaleString()} kcal</b><button type="button" data-goal="100" aria-label="100 늘리기" ${state.goal >= 4000 ? "disabled" : ""}>＋</button></div>
       <p class="note">칼로리 계산기에서 목표 대비 얼마나 먹는지 보여줘요. 하루 나트륨 기준은 2,000mg이에요.</p></section>
     <h3 class="sechd">화면</h3>
+    <section class="block"><h3>첫 화면 <small>앱을 열면 먼저 보일 화면</small></h3>
+      <div class="optrow" role="radiogroup" aria-label="첫 화면">${STARTS.map(([k, l]) => `<button type="button" role="radio" aria-checked="${state.start === k}" data-start="${k}">${l}</button>`).join("")}</div>
+      <p class="note">다음에 앱을 열 때부터 바뀌어요.</p></section>
     <section class="block"><h3>글자 크기</h3>
       <div class="optrow" role="radiogroup" aria-label="글자 크기">${fs.map(([i, l]) => `<button type="button" role="radio" aria-checked="${state.fs === i}" data-setfs="${i}">${l}</button>`).join("")}</div>
       <p class="note">고른 크기가 앱 전체에 바로 적용돼요.</p>
@@ -3562,6 +3573,7 @@ document.addEventListener("input", e => {
   if (e.target.id === "mealQ") { const m = document.getElementById("mealAdd"); if (m) m.innerHTML = mealChips(e.target.value); return; }
   if (e.target.id === "dislikeInput") { dislikeSug(e.target.value); return; }
   if (e.target.id === "expQ") { expFilter(e.target.value); return; }
+  if (e.target.id === "qaAdd") { qaDraw(); return; }
   if (e.target.id === "addInput") { multiPreview(e.target.value); filterTiles(e.target.value); }
   if (e.target.dataset && e.target.dataset.rmemo) {
     const n = e.target.dataset.rmemo, v = e.target.value; clearTimeout(memoT);
@@ -3874,6 +3886,55 @@ function monthStat(){
   return { cook: days.length, eat: u.filter(x => x.k === 1).length, waste: u.filter(x => x.k === 0).length };
 }
 function buyRow(u){ return `<button type="button" class="buychip" data-shop="${esc(u.n)}" data-from="" aria-label="${esc(u.n)} 장보기에 담기, 요리 ${u.rs.length}가지 추가"><span class="tile-pic">${icon(u.n)}</span><span class="bt"><b>${esc(u.n)}</b><small>요리 +${u.rs.length}가지</small></span><i aria-hidden="true">＋</i></button>`; }
+/* 오늘 화면의 '산 재료 바로 넣기': 쓰기·말하기·자주 사는 재료 누르기 */
+let qaMsg = null, expNew = [];   // 방금 넣은 재료 / 유통기한 화면에서 맨 위에 보여 줄 재료
+function qaOften(){   // 다 쓴 재료(다시 살 것)와 최근에 넣은 재료를 앞에, 모자라면 누구나 많이 쓰는 재료로
+  const sc = new Map(), up = (n, v) => sc.set(n, (sc.get(n) || 0) + v);
+  state.used.forEach(x => up(x.n, 1)); state.recent.forEach((n, i) => up(n, 0.9 - i * 0.1));
+  const bl = blocked(), ok = n => KNOWN.includes(n) && !SEASON.includes(n) && !has(n) && !bl.has(n) && !state.dislike.some(d => sameIng(n, canon(d)));
+  const mine = [...sc].sort((a, b) => b[1] - a[1]).map(x => x[0]).filter(ok);
+  return { own: mine.length > 0, list: [...new Set([...mine, ...FAVS.filter(ok)])].slice(0, 8) };
+}
+const qaLast = v => { const p = v.split(/[\s,，、·]+/); return p[p.length - 1]; };   // 쓰고 있는 마지막 낱말
+const qaFind = q => ALL_ING.filter(n => ingMatch(n, q)).sort((a, b) => b.startsWith(q) - a.startsWith(q) || a.length - b.length);
+function qaChips(v){
+  const q = qaLast(v), of = qaOften(), l = q ? qaFind(q).slice(0, 8) : of.list;
+  if (!l.length) return "";
+  return `<b>${q ? "찾은 재료" : of.own ? "자주 사요" : "바로 넣기"}</b>${l.map(n => { const on = has(n); return `<button type="button" class="qchip" data-qa="${esc(n)}" ${on ? "disabled" : ""} aria-label="${esc(n)} ${on ? "이미 있어요" : "냉장고에 넣기"}"><span class="tile-pic">${icon(n)}</span>${esc(n)}${on ? " ✓" : ""}</button>`; }).join("")}`;
+}
+function qaDraw(){ const c = document.getElementById("qaChips"); if (c) { c.innerHTML = qaChips(document.getElementById("qaAdd").value); c.scrollLeft = 0; } }
+function qaBox(){
+  const m = qaMsg && qaMsg.filter(n => state.sel.includes(n) || state.custom.includes(n)), dated = m && state.expOn && m.some(n => !SEASON.includes(n));
+  return `<section class="qa" aria-label="산 재료 바로 넣기"><form class="addform" id="qaForm" autocomplete="off">
+      <input id="qaAdd" type="search" maxlength="80" placeholder="산 재료 쓰기 (예: 두부 대파)" aria-label="냉장고에 넣을 재료">
+      <button type="button" class="micbtn" data-mic aria-label="말로 재료 입력" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button>
+      <button type="submit">추가</button></form>
+    <p class="hint" id="hint" aria-live="polite"></p>
+    ${m && m.length ? `<div class="qdone" role="status"><span>✓ ${esc(m.slice(0, 3).join(", "))}${m.length > 3 ? ` 외 ${m.length - 3}개` : ""} 넣었어요</span><span class="qdact"><button type="button" class="textbtn" data-qaundo="1">되돌리기</button>${dated ? `<button type="button" class="textbtn go" data-qaexp="1">유통기한 넣기</button>` : ""}</span></div>` : ""}
+    <div class="qchips" id="qaChips">${qaChips("")}</div></section>`;
+}
+function qaPut(names){   // 넣은 것만 돌려준다 (이미 있던 것은 그대로)
+  const add = names.filter(n => !state.sel.includes(n) && !state.custom.includes(n));
+  add.forEach(n => { if (KNOWN.includes(n)) { state.sel.push(n); if (!SEASON.includes(n)) state.recent = [n, ...state.recent.filter(x => x !== n)].slice(0, 8); } else state.custom.push(n); });
+  if (add.length) { qaMsg = [...(qaMsg || []).filter(n => !add.includes(n)), ...add]; save(); }
+  return add;
+}
+function qaRedraw(keep){   // 쓰던 글은 지키고 다시 그린다
+  const y = window.scrollY, i = document.getElementById("qaAdd"), foc = i && document.activeElement === i; if (foc && !keep) i.blur();
+  viewHome(); nav(); const n = document.getElementById("qaAdd");
+  if (n && keep) { n.value = keep; qaDraw(); if (foc) n.focus({ preventScroll: true }); }
+  window.scrollTo(0, y);
+}
+document.addEventListener("click", e => {
+  const b = e.target.closest && e.target.closest("[data-qa],[data-qaundo],[data-qaexp],[data-start]"); if (!b) return;
+  if (b.dataset.qa) {
+    const i = document.getElementById("qaAdd"), v = i ? i.value : "", q = qaLast(v); qaPut([b.dataset.qa]);
+    qaRedraw(q ? v.slice(0, v.length - q.length) : v);   // 찾던 낱말만 지운다
+  } else if (b.dataset.qaundo) {
+    const l = qaMsg || []; dropIngs(l); state.recent = state.recent.filter(n => !l.includes(n)); qaMsg = null; save(); qaRedraw(); toast("되돌렸어요.");
+  } else if (b.dataset.qaexp) { expNew = qaMsg || []; goTo("expiry"); }
+  else { state.start = b.dataset.start; save(); const y = window.scrollY; viewSettings(); window.scrollTo(0, y); const f = document.querySelector(`[data-start="${state.start}"]`); if (f) f.focus({ preventScroll: true }); }
+});
 function viewHome(){
   $bar.hidden = true;
   const rk = ranked(), picks = homePicks(rk), n = picked(), ug = urgent(), un = unlocks().slice(0, 4), d0 = courseDay(0);
@@ -3882,6 +3943,7 @@ function viewHome(){
   const start = state.fresh || !state.whoSet;
   $view.innerHTML = `
     <div class="hh"><h2>오늘 ${mealTime()}, 뭐 해 먹지?</h2><button type="button" class="hsum" data-go="${n ? "recipes" : "ingredients"}" data-tab="1">${n ? `재료 ${n}개로 <b>바로 ${rk.ready.length}가지</b> · 조금 더 사면 ${rk.near.length}가지` : "냉장고에 있는 재료부터 골라 주세요"} <span aria-hidden="true">›</span></button></div>
+    ${state.fresh ? "" : qaBox()}
     ${start ? `<section class="block startbox"><h3>처음이라면 두 가지만 맞춰 주세요</h3>
       <button type="button" class="sstep" data-go="ingredients" data-tab="1"><span class="sno${state.fresh ? "" : " ok"}">${state.fresh ? 1 : "✓"}</span><span><b>냉장고 재료 고르기</b><small>${state.fresh ? "지금은 예시 재료가 골라져 있어요" : `${n}개 골랐어요`}</small></span><i aria-hidden="true">›</i></button>
       <button type="button" class="sstep" data-whoedit="age"><span class="sno${state.whoSet ? " ok" : ""}">${state.whoSet ? "✓" : 2}</span><span><b>누가 먹는지 고르기</b><small>나이와 매운 정도에 맞춰 추천해요</small></span><i aria-hidden="true">›</i></button></section>` : ""}
@@ -4021,6 +4083,7 @@ function restoreList(){
 }
 window.addEventListener("hashchange", () => {
   const from = lastHash.replace("#", ""), to = location.hash.replace("#", "");
+  if (from !== to) { qaMsg = null; if (from === "expiry") expNew = []; }
   whoPop = "";   // 다른 화면으로 가면 설정 창은 닫는다
   if (/^(recipe|ext)-/.test(to) && !/^(recipe|ext)-/.test(from)) fromList = BACK_T[from || "home"] ? from || "home" : "recipes";
   if (TABS[from]) listY[from || "home"] = lastY;
@@ -4276,10 +4339,10 @@ document.addEventListener("click", e => {
   } else if (b.id === "clear"){
     const p = snap(); state.sel = state.sel.filter(n => SEASON.includes(n)); state.custom = []; state.exp = Object.create(null); state.fresh = false; save(); viewIngredients(); nav(); toast("냉장고를 비웠어요. 양념은 남겨 뒀어요.", "되돌리기", undoTo(p));
   } else if (b.dataset.go !== undefined && b.dataset.go !== ""){
-    // 탭끼리 오갈 때는 뒤로 가기 기록을 쌓지 않는다: 휴대폰 뒤로 가기를 누르면 '오늘'로, 한 번 더 누르면 앱이 닫힌다
+    // 탭끼리 오갈 때는 뒤로 가기 기록을 쌓지 않는다: 휴대폰 뒤로 가기를 누르면 첫 화면으로, 한 번 더 누르면 앱이 닫힌다
     const h = b.dataset.go, cur = HASH();
     if (cur === h || (h === "home" && !cur)) { route(); window.scrollTo(0, 0); }
-    else if (b.dataset.tab && TABS[cur] && TABS[cur] !== "home") location.replace("#" + h);
+    else if (b.dataset.tab && TABS[cur] && (cur || "home") !== BASE) location.replace("#" + h);
     else location.hash = h;
   }
 });
@@ -4329,6 +4392,14 @@ document.addEventListener("submit", e => {
     add.forEach(n => state.shop.push({ n, from: "", b: false })); save(); route(); const i = document.getElementById("shopAdd"); if (i) i.focus();
     toast(add.length ? `${add.join(", ")} 담았어요.` : "이미 담겨 있어요."); return;
   }
+  if (e.target.id === "qaForm") {
+    e.preventDefault(); const v = document.getElementById("qaAdd").value.trim();
+    if (!v) { toast("산 재료의 이름을 써 주세요."); return; }
+    const cho = [], l = parseMulti(v).map(x => { if (!isCho(x.n)) return x.n; const f = qaFind(x.n); if (f.length === 1) return f[0]; cho.push(x.n); return ""; }).filter(Boolean), add = qaPut([...new Set(l)]);
+    if (l.length) qaRedraw(cho.join(" "));
+    if (cho.length) toast("초성으로 찾은 재료는 아래에서 눌러 주세요."); else if (!add.length) toast("이미 냉장고에 있어요.");
+    return;
+  }
   if (e.target.id !== "addForm") return;
   e.preventDefault();
   if (parseMulti(document.getElementById("addInput").value).length >= 2) { multiAdd(); return; }
@@ -4352,6 +4423,9 @@ const typing = t => t && ((t.tagName === "INPUT" && /^(text|search|)$/.test(t.ty
 document.addEventListener("focusin", e => { document.body.classList.toggle("kb", !!typing(e.target)); });
 document.addEventListener("focusout", () => { setTimeout(() => { if (!typing(document.activeElement)) document.body.classList.remove("kb"); }, 80); });
 document.addEventListener("keydown", e => { if (e.key === "Escape" && document.getElementById("xm")) modalClose(); });
+// 첫 화면: 주소에 화면 이름이 없을 때(앱을 새로 열 때)만 설정에서 고른 화면으로
+const BASE = state.start;
+if (!HASH() && BASE !== "home") { try { history.replaceState(null, "", "#" + BASE); } catch(e){ location.replace("#" + BASE); } lastHash = location.hash; }
 route();
 setTimeout(expCheck, 400);
 setTimeout(() => notiSync(), 900);

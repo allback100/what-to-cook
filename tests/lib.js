@@ -20,7 +20,7 @@ async function open(browser, opts = {}) {
   const errs = [];
   page.on('pageerror', e => errs.push('pageerror: ' + e.message));
   page.on('console', m => { if (m.type() === 'error') errs.push('console: ' + m.text()); });
-  if (opts.state) await page.addInitScript(s => localStorage.setItem('naengteol-v1', s), JSON.stringify(opts.state));
+  if (opts.state) await page.addInitScript(s => { if (location.hostname === 'localhost') localStorage.setItem('naengteol-v1', s); }, JSON.stringify(opts.state));
   await page.goto(`http://localhost:${PORT}/index.html` + (opts.hash || ''));
   await page.waitForSelector('#view *', { timeout: 10000 });
   return { ctx, page, errs };
