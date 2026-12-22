@@ -7,7 +7,7 @@ add(){ P=$((P+1)); JOBS+=("PORT=$P $*"); }
 add node unit.js; add node integ.js; add node layout.js; add node flat.js; add node scale_sizes.js
 for w in 320,338 360,390 411,412 600,800; do add W=$w node device_matrix.js; done
 if [ "$1" = full ]; then
-  for x in flow search_syn expiry roulette tablet touch_targets control; do add node $x.js; done
+  for x in flow noti search_syn expiry roulette tablet touch_targets control; do add node $x.js; done
   for i in 0 1 2 3; do add PART=$i/4 node click_all.js; done
   for i in 1 2 3 4; do add SEED=$i node fuzz.js; done
 fi
