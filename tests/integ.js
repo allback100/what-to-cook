@@ -2,7 +2,7 @@
 const { serve, open, reporter, chromium } = require('./lib');
 (async () => {
   const s = await serve(); const b = await chromium.launch(); const t = reporter('integ');
-  const { page, errs } = await open(b);
+  const { page, errs } = await open(b, { hash: '#ingredients' });
   const view = () => page.locator('#view').innerText();
   // 1 재료 화면
   t.ok(await page.locator('[data-ing]').count() >= 150, '재료 타일 수');
@@ -25,7 +25,7 @@ const { serve, open, reporter, chromium } = require('./lib');
   const bad = await page.evaluate(() => { const out = []; for (const r of RECIPES) { try { location.hash = '#recipe-' + r.id; route(); if (document.getElementById('view').innerText.length < 80) out.push(r.name + ' 내용 짧음'); } catch (e) { out.push(r.name + ': ' + e.message); } } return out; });
   t.ok(bad.length === 0, '상세 렌더 실패 ' + bad.slice(0, 5).join(' | '));
   // 7 나머지 화면
-  for (const h of ['ramen', 'expiry', 'settings', 'meal', 'shop', 'mine', 'plan']) { await page.evaluate(h => location.hash = '#' + h, h); await page.waitForTimeout(150); t.ok((await view()).length > 30, h + ' 화면 비어 있음'); }
+  for (const h of ['home', 'search', 'course', 'ramen', 'expiry', 'settings', 'meal', 'shop', 'mine', 'plan']) { await page.evaluate(h => location.hash = '#' + h, h); await page.waitForTimeout(150); t.ok((await view()).length > 30, h + ' 화면 비어 있음'); }
   // 8 저장값
   const ls = await page.evaluate(() => JSON.parse(localStorage.getItem('naengteol-v1') || 'null')); t.ok(ls && typeof ls === 'object', '저장값 있음');
   // 9 알레르기: 계란 알레르기면 주재료에 계란이 든 요리가 추천에서 빠져야 함
@@ -33,7 +33,7 @@ const { serve, open, reporter, chromium } = require('./lib');
   for (const [a, [total, left]] of Object.entries(al.res)) t.ok(left === 0, '알레르기 ' + a + ': 해당 요리 ' + total + '개 중 ' + left + '개가 안 빠짐');
   t.ok(Object.values(al.res).some(([total]) => total > 0), '알레르기 검사가 실제 요리를 대상으로 함'); console.log('  참고: 알레르기 종류', al.names.join(','));
   // 10 나쁜 저장값 복구
-  const p2 = await open(b, {}); await p2.page.evaluate(() => localStorage.setItem('naengteol-v1', '{"fs":"x","sel":"no","fav":5,"plan":3}')); await p2.page.reload(); await p2.page.waitForSelector('#view *');
+  const p2 = await open(b, { hash: '#ingredients' }); await p2.page.evaluate(() => localStorage.setItem('naengteol-v1', '{"fs":"x","sel":"no","fav":5,"plan":3}')); await p2.page.reload(); await p2.page.waitForSelector('#view *');
   t.ok((await p2.page.locator('[data-ing]').count()) > 100, '나쁜 저장값에서도 화면 뜸');
   const real = errs.concat(p2.errs).filter(e => !/ERR_TUNNEL|ERR_CONNECTION|Failed to load resource/.test(e)); t.ok(real.length === 0, '콘솔 오류 ' + real.slice(0, 3).join(' | '));
   t.done(); await b.close(); s.close();
