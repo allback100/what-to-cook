@@ -1,11 +1,12 @@
 #!/bin/bash
-# 검사 묶음. bash tests/run_all.sh        → 기본 검사 (약 1분)
+# 검사 묶음. bash tests/run_all.sh        → 기본 검사 (약 1분, 글자 대비 포함)
 #           bash tests/run_all.sh full   → 전수테스트 (기본 + 모든 버튼·무작위·검색·유통기한·뽑기·태블릿·터치)
 # 포트를 나눠 최대 4개씩 동시에 돌린다. 하나라도 실패하면 종료 코드 1
 cd "$(dirname "$0")"; P=8800; OUT=$(mktemp -d); JOBS=()
 add(){ P=$((P+1)); JOBS+=("PORT=$P $*"); }
 add node unit.js; add node integ.js; add node layout.js; add node flat.js; add node scale_sizes.js
 for w in 320,338 360,390 411,412 600,800; do add W=$w node device_matrix.js; done
+for x in dark light; do add THEME=$x node contrast.js; done
 if [ "$1" = full ]; then
   for x in flow quickadd noti search_syn expiry roulette tablet touch_targets control; do add node $x.js; done
   for i in 0 1 2 3; do add PART=$i/4 node click_all.js; done
