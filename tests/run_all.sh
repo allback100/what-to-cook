@@ -4,7 +4,7 @@
 # 포트를 나눠 최대 4개씩 동시에 돌린다. 하나라도 실패하면 종료 코드 1
 cd "$(dirname "$0")"; P=8800; OUT=$(mktemp -d); JOBS=()
 add(){ P=$((P+1)); JOBS+=("PORT=$P $*"); }
-add node unit.js; add node integ.js; add node layout.js; add node flat.js; add node scale_sizes.js; add node photo.js
+add node unit.js; add node integ.js; add node layout.js; add node flat.js; add node scale_sizes.js; add node photo.js; add node icons.js
 for w in 320,338 360,390 411,412 600,800; do add W=$w node device_matrix.js; done
 for x in dark light; do add THEME=$x node contrast.js; done
 if [ "$1" = full ]; then
