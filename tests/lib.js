@@ -17,10 +17,10 @@ async function open(browser, opts = {}) {
   const ctx = await browser.newContext({ viewport: { width: opts.w || 390, height: opts.h || 800 }, deviceScaleFactor: 1, isMobile: !!opts.mobile, hasTouch: !!opts.mobile });
   if (!opts.net) await ctx.route(/^https?:\/\/(?!localhost)/, r => r.abort());   // 바깥 사진·글꼴은 막고 앱만 검사 (빠르고 결과가 일정함)
   const page = await ctx.newPage();
-  const errs = [];
+  const errs = []; page.setDefaultTimeout(opts.timeout || 30000);
   page.on('pageerror', e => errs.push('pageerror: ' + e.message));
   page.on('console', m => { if (m.type() === 'error') errs.push('console: ' + m.text()); });
-  if (opts.state) await page.addInitScript(s => { if (location.hostname === 'localhost') localStorage.setItem('naengteol-v1', s); }, JSON.stringify(opts.state));
+  if (opts.state) await page.addInitScript(([s, once]) => { if (location.hostname !== 'localhost' || (once && sessionStorage.getItem('seeded'))) return; sessionStorage.setItem('seeded', '1'); localStorage.setItem('naengteol-v1', s); }, [JSON.stringify(opts.state), !!opts.once]);   // once: 처음 한 번만 넣는다(다시 열기 검사용)
   await page.goto(`http://localhost:${PORT}/index.html` + (opts.hash || ''));
   await page.waitForSelector('#view *', { timeout: 10000 });
   return { ctx, page, errs };
