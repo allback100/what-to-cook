@@ -5,7 +5,7 @@
 cd "$(dirname "$0")"; P=8800; OUT=$(mktemp -d); JOBS=()
 add(){ P=$((P+1)); JOBS+=("PORT=$P $*"); }
 add node unit.js; add node integ.js; add node layout.js; add node flat.js; add node scale_sizes.js; add node photo.js; add node icons.js
-add node allergy.js; add node expired.js; add node cookmode.js; add node timer.js; add node store.js
+add node allergy.js; add node expired.js; add node cookmode.js; add node timer.js; add node store.js; add node qa2.js; add node qa3.js
 for w in 320,338 360,390 411,412 600,800; do add W=$w node device_matrix.js; done
 for x in dark light; do add THEME=$x node contrast.js; done
 if [ "$1" = full ]; then

@@ -5,7 +5,7 @@ const BASE = { whoSet: true, custom: [] };
 (async () => {
   const s = await serve(), b = await chromium.launch(), R = reporter('allergy');
   const start = async (allergy, sel, extra = {}) => { const o = await open(b, { state: { ...BASE, allergy, sel: [...sel, ...SEA], ...extra } }); await o.page.evaluate(() => loadExt()); return o; };
-  const find = async (page, q) => { await go(page, 'search'); await page.fill('#findQ', q); await page.waitForTimeout(260); for (;;) { const m = page.locator('[data-findmore]'); if (!await m.count()) break; await m.click(); } return page.evaluate(() => [...document.querySelectorAll('#findOut .card')].map(c => ({ go: c.dataset.go, t: c.innerText }))); };
+  const find = async (page, q) => { await go(page, 'search'); await page.fill('#findQ', q); await page.evaluate(async () => { await loadExt(); clearTimeout(renderFind.t); renderFind(); }); for (;;) { const m = page.locator('[data-findmore]'); if (!await m.count()) break; await m.click(); } return page.evaluate(() => [...document.querySelectorAll('#findOut .card')].map(c => ({ go: c.dataset.go, t: c.innerText }))); };
   const body = (page, sel) => page.evaluate(q => { const e = document.querySelector(q); return e ? e.innerText : ''; }, sel);
 
   // 1) 공공 요리: 순서에만 적힌 재료도 찾기·추천에서 빠진다 (원본 재료 목록이 비었거나 빠진 것)

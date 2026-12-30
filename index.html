@@ -319,6 +319,11 @@ body.cooking{overflow:hidden}
 .cook-bar{height:6px;border-radius:3px;background:var(--line);margin:12px auto 0;max-width:560px;width:100%;overflow:hidden}
 .cook-bar i{display:block;height:100%;background:var(--accent)}
 .cook-top,.cook-bar,.ck-tabs,.cook-lock,.cook-nav{flex:none}
+.timer.twarn{font-size:12px;line-height:1.4}.twarn .tw-s{display:none}.timers .timer.twarn{order:-1;position:sticky;top:0;left:0;z-index:1}   /* 타이머가 많아 넘겨 보아도 늘 보이게 */
+/* 낮은 화면: 타이머를 옆으로 한 줄로 모아 이전·다음 단추를 밀어내지 않게 */
+.cook.low .ck-dock .timers{flex-direction:row;overflow-x:auto;overflow-y:hidden;max-height:none;margin:4px 0;flex:none}
+.cook.low .ck-dock .timer{width:auto;flex:none;padding:5px 8px;gap:6px}.cook.low .ck-dock .timer .t-l{max-width:72px}.cook.low .ck-dock .timer .t-t{font-size:17px}.cook.low .twarn .tw-l{display:none}.cook.low .twarn .tw-s{display:block;width:62px}
+.cook.low .cook-lock{display:none}.cook.flatland .cook-bar{display:none}
 .cook-body{flex:1;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;display:flex;flex-direction:column;max-width:560px;width:100%;margin:0 auto;padding:4px 0 10px;outline:0}
 .cook-in{margin:auto 0;width:100%}   /* 짧으면 가운데, 길면 위에서부터 스크롤 */
 .cook.more .cook-body{-webkit-mask-image:linear-gradient(#000 calc(100% - 22px),transparent);mask-image:linear-gradient(#000 calc(100% - 22px),transparent);padding-bottom:26px}
@@ -340,7 +345,7 @@ body.cooking{overflow:hidden}
 .cook.low .ck-dock .timers{max-height:112px}
 .cook.flatland .cook-top,.cook.flatland .cook-bar,.cook.flatland .ck-tabs,.cook.flatland .cook-body,.cook.flatland .ck-panel,.cook.flatland .ck-dock,.cook.flatland .cook-nav{max-width:860px}
 .cook.flatland .cook-in{display:grid;grid-template-columns:auto 1fr;column-gap:14px;align-items:start}.cook.flatland .cook-in>*{grid-column:2}.cook.flatland .cook-no{grid-column:1;grid-row:1}.cook.flatland .cook-body p{margin-top:0}
-.cook.flatland .ck-dock .timers{flex-direction:row;overflow-x:auto;overflow-y:hidden}.cook.flatland .ck-dock .timer{width:auto;flex:1 0 300px}
+.cook.flatland .ck-dock .timers{flex-direction:row;overflow-x:auto;overflow-y:hidden}.cook.flatland .ck-dock .timer{width:auto;flex:1 0 300px}.cook.flatland .ck-dock .timer.twarn{flex:none}
 .bk .bkrow{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .bk .bkrow button{min-height:48px;font-weight:800}
 .bk .bkrow .cta small{display:block;font-size:11px;font-weight:700;opacity:.85}
@@ -857,6 +862,7 @@ html[data-wide] .buygrid{grid-template-columns:repeat(auto-fill,minmax(190px,1fr
 .hstat{display:grid;grid-template-columns:repeat(3,1fr);width:100%;border:0;border-radius:var(--r-l);background:color-mix(in srgb,var(--ok) 12%,var(--surface));margin:16px 0 0;padding:12px 6px}
 .hstat span{display:flex;flex-direction:column;align-items:center;font-size:12.5px;color:var(--muted);font-weight:600;line-height:1.35}.hstat b{font-size:20px;color:var(--ink);font-weight:800}
 html[data-mid] .pickart .art{aspect-ratio:auto;height:148px}   /* 사진이 화면을 다 차지해 버튼이 메뉴 아래로 밀리지 않게 */
+html[data-mid] .hplan+.pick{display:grid;grid-template-columns:2fr 3fr}html[data-mid] .hplan+.pick .pickart>:first-child{position:absolute;inset:0;width:100%;height:100%}html[data-mid] .hplan+.pick .pickart .art{height:100%}   /* 오늘 식단이 위에 있어도 버튼이 메뉴 위에 보이게 */
 html[data-wide] .pick{display:grid;grid-template-columns:1fr 1fr}html[data-wide] .pickart .art{height:100%;aspect-ratio:auto;min-height:240px}
 
 /* 냉장고 화면: 설정 두 칸 한 줄, 분류 2줄 고정 */
@@ -961,6 +967,7 @@ input[type=search]:placeholder-shown::-webkit-search-cancel-button{display:none}
 :is([data-expadd],[data-expclr],.seg button,.mchip,.dsg,.qchip,.servs button,.pchip .linkish,.px,.mstep button,[data-reccat],[data-findcat],.gclr,.clearbtn,.delx,.tbtn,.mtabs button,[data-rectab],.mdel,[data-goal],.favbtn,.seeall,.textbtn,.linkbtn,.hsum,.buylink,.row-n.linkish,.chk,.timer button,.toast button,.cook-top button,.ck-tabs button){position:relative}
 :is([data-expadd],[data-expclr],.seg button,.mchip,.dsg,.qchip,.servs button,.pchip .linkish,.px,.mstep button,[data-reccat],[data-findcat],.gclr,.clearbtn,.delx,.tbtn,.mtabs button,[data-rectab],.mdel,[data-goal],.favbtn,.seeall,.textbtn,.linkbtn,.hsum,.buylink,.row-n.linkish,.chk,.timer button,.toast button,.cook-top button,.ck-tabs button)::after{content:"";position:absolute;left:50%;top:50%;width:max(100%,45px);height:max(100%,45px);transform:translate(-50%,-50%)}
 .exprow .eq{row-gap:13px}
+.coursetop .servs{flex-wrap:wrap}.coursetop .servs button[data-cdays]{min-width:52px;min-height:44px}
 </style>
 </head>
 <body>
@@ -1623,13 +1630,15 @@ const EXP_HOURS = [[8, "아침 8시"], [12, "낮 12시"], [17, "오후 5시"], [
 const DEF_JSON = JSON.stringify(DEF);
 let state = Object.assign({ sel: [...SEASON.filter(x => !RARE_SEA.includes(x)), ...EXAMPLE], custom: [], fresh: true, age: 4 }, JSON.parse(DEF_JSON), { exp: Object.create(null) });
 // 저장된 값은 형식이 깨져 있을 수 있으니 항목마다 검사해서 쓸 수 있는 것만 살린다
+const RN = {"달걀":"계란","요구르트":"요거트","토르티야":"또띠아","머스터드":"머스타드","프라이":"후라이"};
+const shopN = n => Object.hasOwn(RN, n) ? RN[n] : n;   // 장보기에 적는 이름. 담을 때와 다시 열 때가 같아야 한다
 function clean(s){
   /* 예전 재료 이름 바꾸기(달걀→계란 등)는 재료 이름 칸에만 적용한다. 메모·요리 이름 같은 글은 건드리지 않는다 */
-  try { const RN = {"달걀":"계란","요구르트":"요거트","토르티야":"또띠아","머스터드":"머스타드","프라이":"후라이"};
+  try {
     const mig = x => typeof x === "string" ? (x === "햄" ? "스팸" : x.replace(/달걀|요구르트|토르티야|머스터드|프라이/g, m => RN[m])) : x;
     const migA = v => Array.isArray(v) ? v.map(mig) : v;
     s = Object.assign({}, s, { sel: migA(s.sel), custom: migA(s.custom), recent: migA(s.recent), dislike: migA(s.dislike),
-      shop: Array.isArray(s.shop) ? s.shop.map(x => x && typeof x === "object" ? Object.assign({}, x, { n: Object.hasOwn(RN, x.n) ? RN[x.n] : x.n }) : x)   /* 장보기는 이름 전체가 같을 때만: '호상요구르트'처럼 레시피에 적힌 이름은 그대로 */ : s.shop }); } catch(e){}
+      shop: Array.isArray(s.shop) ? s.shop.map(x => x && typeof x === "object" ? Object.assign({}, x, { n: shopN(x.n) }) : x)   /* 장보기는 이름 전체가 같을 때만: '호상요구르트'처럼 레시피에 적힌 이름은 그대로 */ : s.shop }); } catch(e){}
   const isObj = v => v && typeof v === "object" && !Array.isArray(v);
   const strs = (v, ok) => Array.isArray(v) ? [...new Set(v.filter(x => typeof x === "string" && x && (!ok || ok(x))))] : [];
   const names = new Set(RECIPES.map(r => r.name));
@@ -1647,14 +1656,17 @@ function clean(s){
   if (isObj(s.memo)) for (const [k, v] of Object.entries(s.memo)) if (okName(k) && typeof v === "string" && v.trim()) out.memo[k] = v.slice(0, 1000);
   if (Array.isArray(s.meal)) { const seen = new Set(); s.meal.forEach(x => { if (isObj(x) && typeof x.n === "string" && names.has(x.n) && !seen.has(x.n) && out.meal.length < 12) { seen.add(x.n); const p = Number(x.p); out.meal.push({ n: x.n, p: Number.isFinite(p) ? Math.min(5, Math.max(0.5, Math.round(p * 2) / 2)) : 1, on: x.on !== false }); } }); }
   if (Array.isArray(s.plan)) for (let i = 0; i < 7; i++) out.plan[i] = strs(s.plan[i], x => names.has(x));
-  out.custom = out.custom.filter(c => { const k = SYN[c] || c; if (KNOWN.includes(k)) { if (!out.sel.includes(k)) out.sel.push(k); return false; } return true; });
+  const moved = {};   // 이름이 바뀐 재료는 유통기한도 새 이름으로 옮긴다
+  out.custom = out.custom.filter(c => { const k = SYN[c] || c; if (KNOWN.includes(k)) { moved[c] = k; if (!out.sel.includes(k)) out.sel.push(k); return false; } return true; });
   // 유통기한: 켜기/끄기, 재료 이름 → 날짜(YYYY-MM-DD). 실제 있는 날짜만 남긴다
   // 다 쓴 재료(1)·버린 재료(0) 기록: 최근 500개까지
   out.used = Array.isArray(s.used) ? s.used.filter(x => isObj(x) && typeof x.n === "string" && x.n && /^\d{4}-\d{2}-\d{2}$/.test(x.d) && (x.k === 0 || x.k === 1)).slice(-500).map(x => ({ n: x.n.slice(0, 20), d: x.d, k: x.k })) : [];
   out.start = STARTS.some(x => x[0] === s.start) ? s.start : "home";
   out.expOn = s.expOn !== false; out.expNoti = s.expNoti === true; out.expHour = EXP_HOURS.some(x => x[0] === s.expHour) ? s.expHour : 17; out.exp = Object.create(null);   /* 'constructor' 같은 이름을 넣어도 기본 속성과 겹치지 않게 */
-  if (isObj(s.exp)) for (const [k, v] of Object.entries(s.exp)) if (typeof k === "string" && k.length <= 20 && typeof v === "string" && /^\d{4}-\d{2}-\d{2}$/.test(v) && !isNaN(Date.parse(v + "T00:00:00Z")) && new Date(v + "T00:00:00Z").toISOString().slice(0, 10) === v && Object.keys(out.exp).length < 300) out.exp[k] = v;
-  out.expEst = strs(s.expEst, x => x in out.exp);   // 앱이 어림잡아 넣은 날짜(직접 고치면 빠진다)
+  const expName = k => { const n = typeof k === "string" ? k.replace(/달걀|요구르트|토르티야|머스터드|프라이/g, m => ({"달걀":"계란","요구르트":"요거트","토르티야":"또띠아","머스터드":"머스타드","프라이":"후라이"})[m]) : k; return Object.hasOwn(moved, n) ? moved[n] : n; };
+  const from = Object.create(null);   // 두 재료가 한 이름으로 합쳐지면 더 이른 날짜를 남긴다
+  if (isObj(s.exp)) for (const [k, v] of Object.entries(s.exp)) if (typeof k === "string" && k.length <= 20 && typeof v === "string" && /^\d{4}-\d{2}-\d{2}$/.test(v) && !isNaN(Date.parse(v + "T00:00:00Z")) && new Date(v + "T00:00:00Z").toISOString().slice(0, 10) === v && Object.keys(out.exp).length < 300) { const n = expName(k); if (!(n in out.exp) || v < out.exp[n]) { out.exp[n] = v; from[n] = k; } }
+  out.expEst = [...new Set(strs(s.expEst).filter(k => from[expName(k)] === k).map(expName))];   // 앱이 어림잡아 넣은 날짜(직접 고치면 빠진다)
   return out;
 }
 try { const s = JSON.parse(localStorage.getItem(LS)); if (s && typeof s === "object" && !Array.isArray(s)) state = clean(s); } catch(e){}
@@ -2118,7 +2130,7 @@ function scaleAmt(str, f){
 function today(){ const d = new Date(); return d.getFullYear() + "-" + String(d.getMonth()+1).padStart(2,"0") + "-" + String(d.getDate()).padStart(2,"0"); }
 function daysAgo(ds){ const [y,m,d] = ds.split("-").map(Number); const n = Math.round((new Date(today()) - new Date(y, m-1, d)) / 864e5); return n <= 0 ? "오늘" : n === 1 ? "어제" : n + "일 전"; }
 function md(ds){ const [, m, d] = ds.split("-").map(Number); return m + "월 " + d + "일"; }
-const inShop = n => state.shop.some(x => x.n === n);
+const inShop = n => state.shop.some(x => x.n === shopN(n));
 const NAV = [
   ["home", "오늘", '<path d="M4 11.5 12 5l8 6.5"/><path d="M6.5 10v9h11v-9"/><path d="M10 19v-4.5h4V19"/>'],
   ["fridge", "냉장고", '<rect x="6" y="3.5" width="12" height="17" rx="2.5"/><path d="M6 10h12M9 6.2v1.6M9 12.8v3"/>'],
@@ -2191,42 +2203,55 @@ function beep(){
 function startTimer(sec, label){
   audioOn();
   const t = { id: Date.now() + Math.random(), label, total: sec, end: Date.now() + sec*1000, left: sec, paused: false, done: false, at: Date.now() };
-  TIMERS.push(t);
-  toApp({ type: "timer:start", id: String(t.id), seconds: Math.round(sec), label: String(label || "요리 타이머") });   // 앱이면 화면을 꺼도 알림이 울리게
+  TIMERS.push(t); bookTimer(t);
   if (!tick) tick = setInterval(renderTimers, 500);
   renderTimers();
 }
 /* 켜 둔 타이머는 따로 저장해 두었다가 다시 열면 이어서 센다. 앱 알림은 이미 예약돼 있으니 다시 보내지 않고, 닫혀 있는 동안 끝난 것은 소리 없이 '다 됐어요'로만 보여준다 */
-const TKEY = "naengteol-timers"; let tSaved = "";
+const TKEY = "naengteol-timers"; let tSaved = null, tFail = false;   // null: 저장된 것을 아직 못 읽음
 function saveTimers(){
+  if (tSaved === null && !readTimers()) { tFail = TIMERS.length > 0; return; }   // 저장된 것을 못 읽었으면 덮거나 지우지 않고 다시 읽어 본다
   const s = TIMERS.length ? JSON.stringify(TIMERS.map(t => ({ id: String(t.id), label: t.label, total: t.total, end: t.end, paused: t.paused, done: t.done, left: t.paused || t.done ? t.left : 0, at: t.at }))) : "";
-  if (s === tSaved) return; tSaved = s; try { if (s) localStorage.setItem(TKEY, s); else localStorage.removeItem(TKEY); } catch (e) {}
+  if (s === tSaved) { tFail = false; return; }
+  try { if (s) localStorage.setItem(TKEY, s); else localStorage.removeItem(TKEY); tSaved = s; tFail = false; } catch (e) { tFail = !!(s || tSaved); }   // 저장된 뒤에만 저장한 것으로 친다. 안 되면 다음 번에 다시
 }
-function loadTimers(){
-  let l = []; try { l = JSON.parse(localStorage.getItem(TKEY) || "[]"); } catch (e) {}
+const TIDS = "naengteol-timer-ids";   // 앱을 켠 동안 알림을 예약한 번호. 저장된 타이머를 못 읽어도 초기화할 때 알림을 끄려고 따로 적는다
+function bookTimer(t){   // 앱이면 화면을 꺼도 알림이 울리게. 처음 켤 때도, 멈췄다 이을 때도 여기로
+  try { sessionStorage.setItem(TIDS, (sessionStorage.getItem(TIDS) || "") + " " + t.id); } catch (e) {}
+  toApp({ type: "timer:start", id: String(t.id), seconds: Math.max(1, Math.round(t.left)), label: String(t.label || "요리 타이머") });
+}
+let tTry = 0;   // 읽기를 다시 해 본 횟수 (30초까지만)
+function readTimers(){   // 읽었으면 true. 그사이 켠 타이머는 그대로 두고 더한다
+  let raw = null, l = []; tTry++; try { raw = localStorage.getItem(TKEY); } catch (e) { return false; }
+  tSaved = raw || ""; try { l = JSON.parse(raw || "[]"); } catch (e) {}
   const now = Date.now(); if (!Array.isArray(l)) l = [];
-  TIMERS = l.filter(t => t && typeof t === "object" && /^[\w.-]{1,40}$/.test(String(t.id)) && t.total > 0 && t.total <= 86400 && Number.isFinite(t.end)).slice(0, 12).map(t => {
+  const on = new Set(TIMERS.map(t => String(t.id)));
+  TIMERS = TIMERS.concat(l.filter(t => t && typeof t === "object" && !on.has(String(t.id)) && /^[\w.-]{1,40}$/.test(String(t.id)) && t.total > 0 && t.total <= 86400 && Number.isFinite(t.end)).slice(0, 12).map(t => {
     const paused = t.paused === true && !t.done, over = !paused && (t.done === true || t.end <= now);
     return { id: String(t.id), label: String(t.label || "요리 타이머").slice(0, 80), total: +t.total, end: +t.end, paused, done: over, left: over ? 0 : paused ? Math.min(+t.total, Math.max(1, +t.left || 1)) : Math.ceil((t.end - now) / 1000), at: +t.at || now };
-  }).filter(t => t.left <= t.total && (t.paused ? now - t.at < 864e5 : now - t.end < 216e5));   // 멈춘 것은 하루, 끝난 것은 6시간까지만
-  if (TIMERS.length) { tick = tick || setInterval(renderTimers, 500); }
+  }).filter(t => t.left <= t.total && (t.paused ? now - t.at < 864e5 : now - t.end < 216e5)));   // 멈춘 것은 하루, 끝난 것은 6시간까지만
+  return true;
+}
+function loadTimers(){
+  readTimers(); if (TIMERS.length) { tick = tick || setInterval(renderTimers, 500); }
   renderTimers();
 }
 const mmss = s => s >= 3600 ? Math.floor(s/3600) + ":" + String(Math.floor(s%3600/60)).padStart(2,"0") + ":" + String(s%60).padStart(2,"0") : Math.floor(s/60) + ":" + String(Math.max(0, s%60)).padStart(2,"0");
 function renderTimers(){
   const box = document.getElementById("timers");
   TIMERS.forEach(t => { if (!t.paused && !t.done) { t.left = Math.ceil((t.end - Date.now())/1000); if (t.left <= 0) { t.left = 0; t.done = true; beep(); } } });
-  if (!TIMERS.length) { clearInterval(tick); tick = null; }
   saveTimers();
+  const again = tSaved === null && tTry < 60;
+  if (!TIMERS.length && !tFail && !again) { clearInterval(tick); tick = null; } else if ((TIMERS.length || tFail || again) && !tick) tick = setInterval(renderTimers, 500);
   document.body.classList.toggle("has-bar", !$bar.hidden);
   const extra = COOK ? 0 : TIMERS.length * 64;
   document.documentElement.style.setProperty("--dock", extra + "px");
-  const key = TIMERS.map(t => [t.id, t.paused, t.done].join()).join("|");   // 모양이 같으면 시간만 고친다(누르는 순간 버튼이 새로 그려져 놓치지 않게)
-  if (key && box.dataset.key === key && box.children.length === TIMERS.length) { TIMERS.forEach((t, i) => { const e = box.children[i]; if (!t.done) e.querySelector(".t-t").textContent = mmss(t.left); e.querySelector("i").style.width = (1 - t.left/t.total)*100 + "%"; }); return; }
+  const key = TIMERS.map(t => [t.id, t.paused, t.done].join()).join("|") + (tFail ? TIMERS.length ? "|!" : "|x" : "");   // 모양이 같으면 시간만 고친다(누르는 순간 버튼이 새로 그려져 놓치지 않게)
+  if (key && box.dataset.key === key && box.children.length === TIMERS.length + (tFail ? 1 : 0)) { TIMERS.forEach((t, i) => { const e = box.children[i]; if (!t.done) e.querySelector(".t-t").textContent = mmss(t.left); e.querySelector("i").style.width = (1 - t.left/t.total)*100 + "%"; }); return; }
   box.dataset.key = key;
   box.innerHTML = TIMERS.map(t => `<div class="timer${t.done?" done":""}"><span class="t-l">${esc(t.label)}</span><span class="t-t">${t.done ? "다 됐어요" : mmss(t.left)}</span>
     ${t.done ? "" : `<button type="button" data-tpause="${t.id}">${t.paused ? "계속" : "멈춤"}</button>`}<button type="button" data-tclose="${t.id}" aria-label="타이머 닫기">${t.done ? "확인" : "취소"}</button>
-    <i style="width:${(1 - t.left/t.total)*100}%"></i></div>`).join("");
+    <i style="width:${(1 - t.left/t.total)*100}%"></i></div>`).join("") + (tFail ? `<div class="timer twarn" role="alert"><span class="tw-l">${TIMERS.length ? "타이머를 저장하지 못했어요. 앱을 닫으면 이어지지 않아요. 계속 다시 저장해 볼게요." : "취소한 타이머를 지우지 못했어요. 앱을 다시 열면 또 보일 수 있어요. 계속 다시 지워 볼게요."}</span><span class="tw-s">⚠ 타이머 저장 안 됨</span></div>` : "");
 }
 
 /* ---------- 화면 ---------- */
@@ -2451,7 +2476,7 @@ function bar(){
 
 function card(m, inRec){
   const r = m.r;
-  const pill = m.miss.length ? `<span class="pill need">${esc(missT(m.miss))}만 더</span>` : `${inRec ? "" : `<span class="pill ok">바로 가능</span>`}${m.subs && m.subs.length ? `<span class="pill sub">${esc(m.subs.map(([n,sb]) => n + "→" + sb.expr).join(", "))}</span>` : ""}`;
+  const pill = alMain(r).length ? "" : m.miss.length ? `<span class="pill need">${esc(missT(m.miss))}만 더</span>` : `${inRec ? "" : `<span class="pill ok">바로 가능</span>`}${m.subs && m.subs.length ? `<span class="pill sub">${esc(m.subs.map(([n,sb]) => n + "→" + sb.expr).join(", "))}</span>` : ""}`;
   return `<button type="button" class="card" data-go="recipe-${r.id}">${state.fav.includes(r.name) ? `<span class="favmark" aria-label="즐겨찾기">♥</span>` : ""}${art(r.art, r.name)}
     <span class="card-b"><strong>${r.name}</strong><span class="meta">${r.min}분 · ${ageForR(r)}</span><span class="cardrow"><span class="lvl">난이도 ${stars(r.level)}</span><span class="lvl">맵기 ${spice(r.age[2])}</span></span>${pill}${alPill(ownLv(r), r)}${state.dislike.length && r.opt.some(disliked) ? `<span class="pill agechk">싫어하는 재료는 빼고</span>` : ""}${inRec ? (w => w ? `<span class="why"><span aria-hidden="true">💡</span> ${esc(w)}</span>` : "")(whyText(m)) : ""}</span></button>`;
 }
@@ -2527,7 +2552,12 @@ const EXT_FIX = {
 };
 // 공공데이터 재료 칸에 섞인 재료가 아닌 낱말(도구·설명)은 빼서 엉뚱한 그림이 나오지 않게
 const EXT_JUNK = new Set(["꼬치", "꼬치용꼬치", "나무막대기", "간맞출때", "믹서에갈아줌", "ghen", "블랙", "미니"]);
-function fixExt(x){ if (Array.isArray(x.i)) x.i = x.i.filter(n => !EXT_JUNK.has(normI(n))); const f = EXT_FIX[x.s]; if (!f) return x; if (f.n) x.n = f.n; if (f.pc) { x.pc = f.pc; x.p = `https://commons.wikimedia.org/wiki/Special:FilePath/${encodeURIComponent(f.pc[0])}?width=640`; } return x; }
+/* 원본의 재료 목록이 다른 요리의 것인 레시피: 목록을 비워 추천·자동 장보기에서 뺀다 (순서에 적힌 알레르기는 계속 찾는다) */
+const EXT_BAD_ING = [217, 588];
+function fixExt(x){ if (Array.isArray(x.i)) x.i = x.i.filter(n => !EXT_JUNK.has(normI(n)));
+  if (typeof x.d === "string" && !/[가-힣A-Za-z0-9]/.test(x.d)) x.d = "";
+  if (EXT_BAD_ING.includes(x.s)) { x.i = []; x.d = ""; x.sm = "원본의 재료 목록이 만드는 순서와 맞지 않아 빼 두었어요. 순서를 읽고 재료를 확인해 주세요."; }
+  const f = EXT_FIX[x.s]; if (!f) return x; if (f.n) x.n = f.n; if (f.pc) { x.pc = f.pc; x.p = `https://commons.wikimedia.org/wiki/Special:FilePath/${encodeURIComponent(f.pc[0])}?width=640`; } return x; }
 function migrateExtKeys(){
   EXT_ALIAS = {};
   EXT.forEach(x => (Array.isArray(x.a) ? x.a : []).forEach(o => { if (Number.isFinite(o)) EXT_ALIAS[o] = x.s; }));
@@ -2616,7 +2646,7 @@ function scoreExt(x, mine, cus){
    unk 원본에 재료 정보가 없어 판정할 수 없음 → 추천하지 않고, 찾기에서는 표시
    y: 어디에 나와도 그 재료인 말 / q: 재료 이름에 있으면 그 재료, 요리 이름·순서에만 있으면 확인 필요(두부크림·배추만두) / m: 제품마다 다른 말 / no: 글자만 같은 말 */
 const AL_W = {
-  "계란": { y: /계란|달걀|메추리알|마요|노른자|흰자|지단|머랭|수란|카스텔라|카스테라/, q: /스크램블|에그/, no: /두부\s*스크램블|두부\s*타르타르/g },
+  "계란": { y: /계란|달걀|메추리알|(유정|무정|구운|훈제|반숙|맥반석|감동|목초|방사|복지|초|청)란|[왕특대중소]란(?=$|[^가-힣]|한?판)|마요|노른자|흰자|지단|머랭|수란|카스텔라|카스테라/, q: /스크램블|에그/, no: /두부\s*스크램블|두부\s*타르타르/g },
   "우유": { y: /우유|치즈|버터|요거트|요구르트|요플레|생크림|휘핑|연유|분유|유청|라떼|파마산|파르메산|그라나파다노|모짜렐|모차렐라|리코타|마스카/, q: /크림|밀크|메산/, m: /카스텔라|카스테라|초콜릿|카레|커리|젤라또/, no: /(땅콩|피넛|피넷)\s*버[터서]|버터넛|(코코넛|아몬드)\s*(밀크|우유)|발사믹\s*크[림레]|(두부|두유|캐슈넛|콜리플라워)\s*크림|콜리플라워\s*카레크림|딸기우유\s*정도/g },
   "밀": { y: /밀가루|밀전병|통밀|중력분|강력분|박력분|부침가루|튀김가루|빵가루|식빵|버거빵|호밀|전립분|소면|우동|칼국수|스파게티|펜네|푸실리|탈리아텔레|마카로니|쿠스쿠스|라면|또띠아|토르티야|춘권피|바게트|바케트|치아바타|크래커|글루텐|메밀면|카스텔라|카스테라|타르트지/, q: /강력|박력|만두|국수|파스타|수제비|쫄면|빵|케이크|케익|피자|머핀|스콘|쿠키|비스킷|크루통|브레드|소보로|소보루|누들|라자냐/, m: /간장|고추장|된장|굴소스|해선장|카레|커리|떡볶이|어묵|맛살|소시지|소세지|스테이크\s*소스|돈가스\s*소스|양장피/, no: /곤약\s*(국수|면|파스타)|해조(비빔)?\s*국수|파스타치오|두부면\s*파스타|두부\s*크루통|(강력|박력)\s*쌀가루|머핀\s*틀|누룽지\s*피자|피자\s*(치즈|소스)|무밀가루|누들\s*떡볶이/g },
   "메밀": { y: /메밀|소바/ },
@@ -2657,6 +2687,8 @@ function extLv1(x, a){
 }
 const alTop = l => ["in", "cut", "unk", "may"].find(k => l.includes(k)) || "";
 const extLv = x => alTop(alOn().map(a => extLv1(x, a)));
+/* 제품에 따라 다른 말(그라놀라·국수·콩류) 때문에만 뺀 요리인지 */
+const extVar = x => { const c = s => String(s || "").replace(/그라놀라|국수|콩류|(완두|강낭|렌틸|병아리|껍질|까치|줄기|작두|동부|호랑이)콩/g, " "); return !alOn().some(a => x.i.some(i => alName(c(i), a) === "in") || alAmt(c(x.d), a) === "in" || alText(c(x.n), a) === "in" || x.m.some(m => alText(c(m), a) === "in")); };
 const extAllergic = x => extLv(x) === "in";
 /* 앱 요리: 주재료(또는 빼면 안 되는 재료) = in, 선택 재료·양념 = cut */
 const alMain = r => { const bl = blocked(); return [...r.main, ...(AL_KEY[r.name] || [])].filter(n => bl.has(n)); };
@@ -2729,7 +2761,7 @@ function extMatches(){
   const own = new Set(RECIPES.map(r => r.name));
   const dis = state.dislike.map(d => canon(d));
   const mineX = k => state.often ? (state.log["ext:" + k] || []).length + (state.fav.includes("ext:" + k) ? 2 : 0) : 0;
-  return EXT.filter(x => !own.has(x.n) && !["in", "unk"].includes(extLv(x)) && extAgeOk(x) && extSpiceOk(x) && !(dis.length && x.i.some(g => { const t = normI(g); return dis.some(c => t === c || sameIng(t, c)); })))
+  return EXT.filter(x => x.i.length && !own.has(x.n) && !["in", "unk"].includes(extLv(x)) && extAgeOk(x) && extSpiceOk(x) && !(dis.length && x.i.some(g => { const t = normI(g); return dis.some(c => t === c || sameIng(t, c)); })))
     .map(x => scoreExt(x, mine, cus))
     .filter(m => m.got.length).sort((a, b) => b.gotC - a.gotC || mineX(b.x.s) - mineX(a.x.s) || b.got.length - a.got.length || b.mainN - a.mainN || a.need - b.need || (!!b.x.p - !!a.x.p) || a.x.s - b.x.s);   // 조건이 같으면 사진 있는 레시피 먼저
 }
@@ -2743,7 +2775,7 @@ function extWhy(m){
   const have = Math.max(0, x.i.length - m.need);
   return {have, total: x.i.length, onlyMain: m.got.length > 0 && main.length === m.got.length, main};
 }
-const extWhyHtml = m => { const w = extWhy(m); return `<span class="pill cnt">재료 ${w.total}개 중 ${w.have}개 보유</span>${w.onlyMain ? `<span class="pill mainp">주재료 ${esc(w.main.slice(0, 2).join(", "))} 때문에 추천</span>` : ""}`; };
+const extWhyHtml = m => { if (!m.x.i.length) return "";   /* 재료 목록이 없으면 셀 것이 없다 */ const w = extWhy(m); return `<span class="pill cnt">재료 ${w.total}개 중 ${w.have}개 보유</span>${w.onlyMain ? `<span class="pill mainp">주재료 ${esc(w.main.slice(0, 2).join(", "))} 때문에 추천</span>` : ""}`; };
 // "사용"은 재료 목록에 실제로 있는 것만 쓴다. 요리 이름에만 있으면(연두부 요리의 '두부') 그렇게 따로 적는다
 function gotPill(m, max, pre){
   const ings = m.x.i.map(normI), used = m.got.filter(c => ings.some(g => sameIng(g, c))), l = used.length ? used : m.got;
@@ -3040,7 +3072,7 @@ function viewRecipe(id){
           ${log.length ? `<span class="made">지난번 만든 날 ${md(log[log.length-1])}(${daysAgo(log[log.length-1])}) · ${log.length}번 만들었어요</span>` : ""}
           <span class="meta">${r.min}분 · ${ageForR(r)}</span><span class="lvl">난이도 ${stars(r.level)}</span><span class="lvl">맵기 ${spice(r.age[2], true)}</span>
           ${state.age < 4 && fitsAge(r) && ageTip() && r.age[0] < state.age + 1 ? `<p class="agenote"><b>${ageName()}${state.age === 0 ? "에" : "에게"} 줄 때</b> ${r.age[2] > 0 || [...r.opt].includes("청양고추") ? "청양고추와 고춧가루는 빼거나 줄이세요. " : ""}${ageTip()}</p>` : ""}${cred(r.name)}
-          ${m.miss.length ? `<span class="pill need">${esc(missT(m.miss))}만 더 있으면 돼요</span>` : `<span class="pill ok">주재료가 모두 있어요</span>`}
+          ${alKey.length ? "" : m.miss.length ? `<span class="pill need">${esc(missT(m.miss))}만 더 있으면 돼요</span>` : `<span class="pill ok">주재료가 모두 있어요</span>`}
         </div></div>
       ${alFold(alItems(r))}
       <button type="button" class="cta wide startcook" data-cook="${r.id}"><span aria-hidden="true">🍳</span> 요리 시작 <small>요리 모드</small></button>
@@ -3053,8 +3085,8 @@ function viewRecipe(id){
         <p class="note">1큰술 = 밥숟가락 하나(15ml), 1작은술 = 찻숟가락 하나(5ml), 1컵 = 200ml</p></section>
       
       <section class="block"><div class="ingtop"><h3>만드는 순서</h3><button type="button" class="tbtn dark" data-cook="${r.id}">요리 모드로 보기</button></div>
-        ${canScale && state.serv !== BASE_SERV ? `<p class="agenote">순서 글은 2인분 기준이에요. ${state.serv}인분 양은 각 단계 바로 아래에 적어 두었어요.</p>` : ""}
-        <ol class="how">${r.steps.map((s, i) => { const al = alStep(s, r); return `<li><span>${al.html}${stepServHtml(s, r)}${alNoteHtml(al)}${stepTimers(s, `${r.name} ${i+1}단계`)}</span></li>`; }).join("")}</ol>
+        ${canScale && state.serv !== BASE_SERV ? `<p class="agenote">순서 글은 2인분 기준이에요. ${state.serv}인분 양은 각 단계 바로 위에 적어 두었어요.</p>` : ""}
+        <ol class="how">${r.steps.map((s, i) => { const al = alStep(s, r); return `<li><span>${stepServHtml(s, r)}${al.html}${alNoteHtml(al)}${stepTimers(s, `${r.name} ${i+1}단계`)}</span></li>`; }).join("")}</ol>
         <button type="button" class="cta wide" data-made="${r.name}">${log.includes(today()) ? "✓ 오늘 만들었어요 (누르면 취소)" : "다 만들었어요, 기록하기"}</button></section>
       <div class="quickshare"><button type="button" class="sbtn kakao" data-share="kakao"><span aria-hidden="true">💬</span> 카톡으로 보내기</button><button type="button" class="sbtn" data-fav="${r.name}" aria-pressed="${fav}">${fav ? "♥ 저장됨" : "♡ 내 요리에 저장"}</button></div>
       <h3 class="morehead">더 보기</h3>
@@ -3410,7 +3442,7 @@ function viewRamenDetail(id){
       const names = Object.keys(RROLE).filter(n => RROLE[n] === role && KNOWN.includes(n) && !bl.has(n)); if (!names.length || !st.why[role] || (want === 2 && alOn().some(a => alText(st.why[role], a)))) return;   // 알레르기 재료와 그 재료를 권하는 글은 빼고
       out.push({ role, names, why: st.why[role] }); }); return out; };
   const goodRoles = byRole(2), badRoles = byRole(0);
-  const row = (x, cls, mark) => `<li><div class="rchips">${x.names.slice(0, 8).map(n => `<span class="rchip ${cls}${state.sel.includes(n) ? " mine" : ""}">${mark} ${esc(n)}</span>`).join("")}</div><small>${esc(x.why)}</small></li>`;
+  const row = (x, cls, mark) => `<li><div class="rchips">${x.names.slice(0, 8).map(n => `<span class="rchip ${cls}${state.sel.includes(n) && !isLate(n) ? " mine" : ""}">${mark} ${esc(n)}${state.sel.includes(n) && isLate(n) ? " (기한 지남)" : ""}</span>`).join("")}</div><small>${esc(x.why)}</small></li>`;
   const combos = ramenCombos(p);
   $view.innerHTML = `
     <button type="button" class="back" data-go="ramen">← 라면 목록</button>
@@ -3569,6 +3601,7 @@ function viewSettings(){
       <label class="alnone oftenrow"><input type="checkbox" data-often ${state.often ? "checked" : ""}> 자주 만든 요리·즐겨찾기와 비슷한 요리를 먼저 보여주기</label></section>
     <section class="block"><h3>유통기한 알림 <small>기한이 지난 재료를 알려 줘요</small></h3>
       <label class="alnone oftenrow"><input type="checkbox" data-expon ${state.expOn ? "checked" : ""}> 유통기한 기능 쓰기</label>
+      ${(l => l.length ? `<p class="note"><b>${state.expOn ? "끄면" : "지금은 꺼져 있어"} 날짜가 지난 재료(${esc(l.slice(0, 5).join(", "))}${l.length > 5 ? ` 외 ${l.length - 5}개` : ""})도 다시 추천에 써요.</b> 날짜는 지워지지 않아요.${state.expOn && state.expNoti && canNoti() ? " 알림만 끄려면 아래 알림 설정을 바꾸세요." : ""}</p>` : "")(Object.keys(state.exp).filter(n => !SEASON.includes(n) && dLeft(state.exp[n]) < 0))}
       <p class="note">켜 두면 앱을 열 때 기한이 지난 재료를 알려 주고, 급한 재료를 쓰는 요리를 먼저 추천해요.</p>
       ${notiSet()}
       ${state.expOn ? `<button type="button" class="textbtn" data-go="expiry">유통기한 입력하기 ›</button>` : ""}</section>
@@ -3682,16 +3715,20 @@ function shopOrder(items){
   let last = -1; const many = new Set(items.map(x => g(x.n))).size > 1;
   return items.map((x, i) => [x, i, g(x.n)]).sort((a, b) => a[2] - b[2] || a[1] - b[1]).map(([x, i, k]) => { const hd = many && k !== last ? (k < GROUPS.length ? GROUPS[k][0] : "그 밖에") : ""; last = k; return [x, i, hd]; });
 }
+const shopAl = n => alOn().filter(a => alName(n, a));
+let shopAlSend = false;   // 고른 알레르기는 개인 정보라 직접 고를 때만 함께 보낸다
+document.addEventListener("change", e => { if (e.target && e.target.hasAttribute && e.target.hasAttribute("data-shopal")) shopAlSend = e.target.checked; });
 function viewShop(){
   $bar.hidden = true;
   const items = state.shop;
   $view.innerHTML = `
     <h2>장보기</h2>
     <form class="addform shopadd" id="shopForm" autocomplete="off"><input id="shopAdd" maxlength="80" enterkeyhint="done" placeholder="살 것 쓰기 (예: 우유 계란)" aria-label="장보기에 직접 추가"><button type="submit">담기</button></form>
-    ${items.length ? `<section class="block">${shopQ ? shopQueueBox(items) : ""}<div class="shopsel"><small class="cnt">${items.filter(x=>x.b).length}/${items.length}<span class="lg"> 체크</span></small><span class="gbtns"><button type="button" class="gclr" data-shopsel="${items.every(x=>x.b) ? 0 : 1}">${items.every(x=>x.b) ? "전체 해제" : "전체 선택"}</button><button type="button" class="gclr" data-shopclear aria-label="체크한 재료 지우기" ${items.some(x=>x.b)?"":"disabled"}>선택 지우기</button></span></div><ul class="ing shop-l">${shopOrder(items).map(([x, i, hd]) => `${hd ? `<li class="aisle">${hd}</li>` : ""}<li class="row${x.b ? " done" : ""}"><label class="chk"><input type="checkbox" id="sh${i}" data-bought="${i}" ${x.b?"checked":""}><span></span></label>${icon(x.n)}<label for="sh${i}" class="row-n">${esc(x.n)}${x.from ? `<small>${x.from === "이번 주 식단" ? "필요한 곳: 이번 주 식단" : "필요한 요리: " + esc(x.from)}</small>` : ""}</label><button type="button" class="buylink" data-buyrow="${esc(x.n)}" aria-expanded="${shopRow === x.n}" aria-label="${esc(x.n)} 구매처 보기">구매처 ${shopRow === x.n ? "▴" : "›"}</button><button type="button" class="row-s shop delx" data-unshop="${esc(x.n)}" aria-label="${esc(x.n)} 빼기">×</button></li>${shopRow === x.n ? `<li class="buyx"><a href="${esc(cpUrl(x.n))}" target="_blank" rel="noopener noreferrer${CP_LINKS[x.n]?" sponsored":""}" aria-label="${esc(x.n)} 쿠팡에서 보기">쿠팡에서 보기 ›</a><a href="${esc(klUrl(x.n))}" target="_blank" rel="noopener noreferrer${KL_LINKS[x.n]?" sponsored":""}" aria-label="${esc(x.n)} 컬리에서 보기">컬리에서 보기 ›</a></li>` : ""}`).join("")}</ul>
+    ${items.length ? `<section class="block">${shopQ ? shopQueueBox(items) : ""}<div class="shopsel"><small class="cnt">${items.filter(x=>x.b).length}/${items.length}<span class="lg"> 체크</span></small><span class="gbtns"><button type="button" class="gclr" data-shopsel="${items.every(x=>x.b) ? 0 : 1}">${items.every(x=>x.b) ? "전체 해제" : "전체 선택"}</button><button type="button" class="gclr" data-shopclear aria-label="체크한 재료 지우기" ${items.some(x=>x.b)?"":"disabled"}>선택 지우기</button></span></div><ul class="ing shop-l">${shopOrder(items).map(([x, i, hd]) => `${hd ? `<li class="aisle">${hd}</li>` : ""}<li class="row${x.b ? " done" : ""}"><label class="chk"><input type="checkbox" id="sh${i}" data-bought="${i}" ${x.b?"checked":""}><span></span></label>${icon(x.n)}<label for="sh${i}" class="row-n">${esc(x.n)}${(a => a.length ? `<small class="aln">⚠ 알레르기 주의 (${a.map(alL).join("·")}). 사기 전에 확인하세요</small>` : "")(shopAl(x.n))}${x.from ? `<small>${x.from === "이번 주 식단" ? "필요한 곳: 이번 주 식단" : "필요한 요리: " + esc(x.from)}</small>` : ""}</label><button type="button" class="buylink" data-buyrow="${esc(x.n)}" aria-expanded="${shopRow === x.n}" aria-label="${esc(x.n)} 구매처 보기">구매처 ${shopRow === x.n ? "▴" : "›"}</button><button type="button" class="row-s shop delx" data-unshop="${esc(x.n)}" aria-label="${esc(x.n)} 빼기">×</button></li>${shopRow === x.n ? `<li class="buyx"><a href="${esc(cpUrl(x.n))}" target="_blank" rel="noopener noreferrer${CP_LINKS[x.n]?" sponsored":""}" aria-label="${esc(x.n)} 쿠팡에서 보기">쿠팡에서 보기 ›</a><a href="${esc(klUrl(x.n))}" target="_blank" rel="noopener noreferrer${KL_LINKS[x.n]?" sponsored":""}" aria-label="${esc(x.n)} 컬리에서 보기">컬리에서 보기 ›</a></li>` : ""}`).join("")}</ul>
       ${cpHas() ? `<p class="cpnote">쿠팡 버튼은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>` : ""}${klHas() ? `<p class="cpnote">컬리 버튼은 컬리 큐레이터 활동의 일환으로, 구매 시 일정액의 리워드를 제공받습니다.</p>` : ""}
       <button type="button" class="cta wide" data-stock ${items.some(x=>x.b)?"":"disabled"}>산 재료 ${items.filter(x=>x.b).length}개 냉장고에 넣기</button>
       ${shopQ ? "" : shopQueueBox(items)}
+      ${items.some(x => shopAl(x.n).length) ? `<label class="alnone oftenrow"><input type="checkbox" data-shopal ${shopAlSend ? "checked" : ""}> 보낼 때 ‘⚠ 알레르기 주의’ 표시도 함께 보내기</label>` : ""}
       <button type="button" class="ghost wide sendbtn" data-shopshare><span aria-hidden="true">💬</span> 목록 보내기 <small>카톡·문자로</small></button>
       <p class="note" id="shopMsg" aria-live="polite"></p></section>` : `<div class="empty big">${ui("basket", 64)}아직 담은 재료가 없어요. 위에 직접 쓰거나, 레시피에서 '+ 담기'를 눌러 주세요.</div>`}
     ${(u => u.length ? `<div class="sec"><h3>${ui("plus", 28)}하나만 더 사면</h3><span class="meta">만들 수 있는 요리가 늘어요</span></div><div class="buygrid">${u.map(buyRow).join("")}</div>` : "")(picked() ? unlocks().slice(0, 4) : [])}`;
@@ -3771,9 +3808,9 @@ function renderCook(){
   o.innerHTML = `<div class="cook-top"><b>${esc(r.name)}</b><span>${i+1} / ${n}</span><button type="button" data-cookclose>닫기</button></div>
     <div class="cook-bar"><i style="width:${(i+1)/n*100}%"></i></div>
     <div class="ck-tabs" role="group" aria-label="요리 모드 보기"><button type="button" data-cookpanel="steps" aria-pressed="${COOK.panel === "steps"}">${ui("steps", 24)} 전체 단계</button><button type="button" data-cookpanel="ings" aria-pressed="${COOK.panel === "ings"}">${ui("veg", 24)} 재료 보기 (${cookServ(r)})</button></div>
-    ${COOK.panel === "steps" ? `<div class="ck-panel"><ol class="ck-list">${r.steps.map((x, k) => `<li><button type="button" data-cookjump="${k}" class="${k < i ? "done" : k === i ? "now" : ""}" ${k === i ? 'aria-current="step"' : ""}><span class="ck-n" aria-hidden="true">${k < i ? "✓" : k + 1}</span><span class="ck-t">${(z => z.html + stepServHtml(x, r.own) + alNoteHtml(z))(alStep(x, r.own))}</span>${k === i ? `<em>지금</em>` : ""}</button></li>`).join("")}</ol><p class="ck-hint">단계를 누르면 그 단계로 바로 가요.</p></div>`
+    ${COOK.panel === "steps" ? `<div class="ck-panel"><ol class="ck-list">${r.steps.map((x, k) => `<li><button type="button" data-cookjump="${k}" class="${k < i ? "done" : k === i ? "now" : ""}" ${k === i ? 'aria-current="step"' : ""}><span class="ck-n" aria-hidden="true">${k < i ? "✓" : k + 1}</span><span class="ck-t">${(z => stepServHtml(x, r.own) + z.html + alNoteHtml(z))(alStep(x, r.own))}</span>${k === i ? `<em>지금</em>` : ""}</button></li>`).join("")}</ol><p class="ck-hint">단계를 누르면 그 단계로 바로 가요.</p></div>`
     : COOK.panel === "ings" ? `<div class="ck-panel">${cookIngs(r)}</div>`
-    : `<div class="cook-body" tabindex="-1"><div class="cook-in"><span class="cook-no">${i+1}</span><p>${al.html}</p>${stepServHtml(s, r.own)}${alNoteHtml(al)}
+    : `<div class="cook-body" tabindex="-1"><div class="cook-in"><span class="cook-no">${i+1}</span>${stepServHtml(s, r.own)}<p>${al.html}</p>${alNoteHtml(al)}
       ${stepTimers(s, `${r.name} ${i+1}단계`, true)}</div></div>`}
     <div class="ck-dock"></div>
     <p class="cook-lock">${COOK.lock === null ? "" : COOK.lock ? "요리하는 동안 화면이 꺼지지 않게 해 두었어요." : "이 화면에서는 화면 켜짐 유지를 쓸 수 없어요. 휴대폰 화면 자동 꺼짐 시간을 늘려 주세요."}</p>
@@ -3794,7 +3831,7 @@ addEventListener("resize", cookFit);
 function cookServ(r){ return r.x ? "원본 분량" : SERV[r.name] || (state.serv === 4 ? "4인분" : state.serv + "인분"); }
 // 요리 모드 재료: 레시피 화면과 같은 인분 계산을 쓴다
 function cookIngs(r){
-  if (r.x) return `<h4>재료</h4><ul class="ck-ings">${r.x.i.map(n => `<li${alOn().some(a => alName(n, a) === "in") ? ' class="al"' : ""}><span>${esc(n)}${alOn().some(a => alName(n, a) === "in") ? `<small class="aln">알레르기 재료예요</small>` : ""}</span>${can(normI(n)) || can(n) ? "" : `<small>${has(normI(n)) || has(n) ? "기한 지남" : "없음"}</small>`}</li>`).join("")}</ul>${r.x.d ? `<h4>분량</h4><p class="extamt">${esc(r.x.d)}</p>` : ""}`;
+  if (r.x) return `${alFold(extAlItems(r.x))}${r.x.i.length ? "" : `<p class="note">원본에 맞는 재료 목록이 없어요. <button type="button" class="textbtn" data-cookpanel="steps">만드는 순서에서 재료 확인하기</button></p>`}<h4>재료</h4><ul class="ck-ings">${r.x.i.map(n => `<li${alOn().some(a => alName(n, a) === "in") ? ' class="al"' : ""}><span>${esc(n)}${alOn().some(a => alName(n, a) === "in") ? `<small class="aln">알레르기 재료예요</small>` : ""}</span>${can(normI(n)) || can(n) ? "" : `<small>${has(normI(n)) || has(n) ? "기한 지남" : "없음"}</small>`}</li>`).join("")}</ul>${r.x.d ? `<h4>분량</h4><p class="extamt">${esc(r.x.d)}</p>` : ""}`;
   r = r.own;
   const am = AMT[r.name] || {}, f = !SERV[r.name] ? state.serv / BASE_SERV : 1;
   const bl = blocked(), row = n => bl.has(n) ? `<li class="al"><span>${esc(n)}<small class="aln">알레르기 재료예요${alMain(r).includes(n) ? "" : ". 빼고 만드세요"}</small></span></li>` : `<li><span>${esc(n)}</span><b>${esc(scaleAmt(am[n] || "적당량", f))}</b>${n === "물" || can(n) ? "" : `<small>${has(n) ? "기한 지남" : "없음"}</small>`}</li>`;
@@ -3848,7 +3885,7 @@ function shareAl(d){
   return ["", "[알레르기 확인]", ...(mine.length ? ["⚠ 주의할 재료: " + mine.map(alL).join("·")] : []), ...(sure.length ? ["들어 있는 것: " + sure.map(alL).join("·")] : []), ...(chk.length ? ["제품 표시 확인: " + chk.map(alL).join("·")] : []), ...(d.unk ? ["원본에 재료 목록이 없어 빠진 것이 있을 수 있어요."] : [])];
 }
 let shareMemo = "";   // 메모도 함께 보내기로 고른 요리(다른 요리로 가면 꺼진다)
-const memoPick = key => `<label class="memopick" id="memoPick" ${(state.memo[key] || "").trim() ? "" : "hidden"}><input type="checkbox" data-sharememo="${esc(key)}"> 내 메모도 함께 보내기 <small>고르지 않으면 메모는 보내지 않아요</small></label>`;
+const memoPick = key => `<label class="memopick" id="memoPick" ${(state.memo[key] || "").trim() ? "" : "hidden"}><input type="checkbox" data-sharememo="${esc(key)}" ${shareMemo === key ? "checked" : ""}> 내 메모도 함께 보내기 <small>고르지 않으면 메모는 보내지 않아요</small></label>`;
 function shareText(r){
   const am = AMT[r.name] || {}, canScale = !SERV[r.name], f = canScale ? state.serv / BASE_SERV : 1;
   const bl = blocked(), bad = alMain(r), line = n => "- " + n + " " + scaleAmt(am[n] || "적당량", f) + (bl.has(n) ? bad.includes(n) ? " (⚠ 알레르기 재료)" : " (⚠ 알레르기 재료: 빼기)" : "");
@@ -3923,7 +3960,7 @@ async function doShare(kind){
 /* 백업 */
 /* ── 백업 · 기기 옮기기: 저장 내용 전체를 파일(또는 글) 하나로 내보내고 불러온다 ── */
 const BK_LS = "naengteol-lastbackup", BK_OLD = "naengteol-before-restore", BK_VER = 1;
-let bkPending = null;
+let bkPending = null, bkRead = 0;   // bkRead: 읽는 중인 백업 파일 번호(초기화하거나 새로 고르면 늦게 끝난 것은 버린다)
 function backupJson(){ return JSON.stringify({ app: "naengteol", v: BK_VER, at: new Date().toISOString(), data: keepOf() }); }
 function bkSummary(d){
   const n = v => Array.isArray(v) ? v.length : (v && typeof v === "object" ? Object.keys(v).length : 0);
@@ -3967,7 +4004,7 @@ function bkParse(txt){
   return { data, lost: Math.max(0, n(d.sel) - data.sel.length) + Math.max(0, n(d.fav) - data.fav.length), when: at && !isNaN(at) ? `${at.getFullYear()}년 ${at.getMonth()+1}월 ${at.getDate()}일` : "날짜 모름" };
 }
 function bkOld(){ try { const o = JSON.parse(localStorage.getItem(BK_OLD)); return o && o.data && typeof o.data === "object" && typeof o.when === "string" ? o : null; } catch(e){ return null; } }
-function bkReset(){ applyDisplay(); nav(); ingTab = null; COURSE = null; randName = null; bkRender(); }
+function bkReset(){ shopAlSend = false; applyDisplay(); nav(); ingTab = null; COURSE = null; randName = null; bkRender(); }
 function bkRender(){ const y = window.scrollY; route(); window.scrollTo(0, y); }
 document.addEventListener("click", async e => {
   const b = e.target.closest && e.target.closest("[data-bk]"); if (!b) return;
@@ -3991,22 +4028,25 @@ document.addEventListener("click", async e => {
     if (r.err) { bkPending = null; const ok = document.querySelector("#bkIn .bkok"); if (ok) ok.remove(); bkMsg(r.err); return; }
     bkPending = r; bkRender();
   } else if (k === "apply" && bkPending) {
-    const d = new Date(), before = snap(); let kept = true;
-    try { localStorage.setItem(BK_OLD, JSON.stringify({ when: `${d.getMonth()+1}월 ${d.getDate()}일 ${String(d.getHours()).padStart(2,"0")}:${String(d.getMinutes()).padStart(2,"0")}`, data: keepOf() })); } catch(e){ kept = false; }
+    const d = new Date(), before = snap(); let kept = true, prev = null;
+    try { prev = localStorage.getItem(BK_OLD); localStorage.setItem(BK_OLD, JSON.stringify({ when: `${d.getMonth()+1}월 ${d.getDate()}일 ${String(d.getHours()).padStart(2,"0")}:${String(d.getMinutes()).padStart(2,"0")}`, data: keepOf() })); } catch(e){ kept = false; }
+    if (!kept) { bkMsg("지금 내용을 따로 보관하지 못해 불러오지 못했어요. 지금 내용은 그대로예요. 저장 공간을 비우고 다시 눌러 주세요."); return; }   // 되돌릴 수 없으면 바꾸지 않는다
     state = clean(bkPending.data);
-    if (!save()) { state = clean(JSON.parse(before)); try { if (kept) localStorage.removeItem(BK_OLD); } catch(e){} save(); bkRender(); bkMsg("저장 공간이 부족해 불러오지 못했어요. 지금 내용은 그대로예요."); return; }
+    if (!save()) { state = unsnap(before); try { if (prev === null) localStorage.removeItem(BK_OLD); else localStorage.setItem(BK_OLD, prev); } catch(e){} save(); bkRender(); bkMsg("저장 공간이 부족해 불러오지 못했어요. 지금 내용은 그대로예요."); return; }
     bkPending = null; bkReset(); bkMsg("백업을 불러왔어요. 즐겨찾기와 기록이 돌아왔어요.");
   } else if (k === "undo") {
     const o = bkOld(); if (!o) return;
-    state = clean(o.data); if (save()) { try { localStorage.removeItem(BK_OLD); } catch(e){} bkReset(); bkMsg("불러오기 전 내용으로 되돌렸어요."); }
+    const before = snap(); state = clean(o.data);
+    if (save()) { try { localStorage.removeItem(BK_OLD); } catch(e){} bkReset(); bkMsg("불러오기 전 내용으로 되돌렸어요."); }
+    else { state = unsnap(before); saveUI(false); bkRender(); bkMsg("저장 공간이 부족해 되돌리지 못했어요. 지금 내용은 그대로예요."); }
   } else if (k === "cancel") { bkPending = null; bkRender(); }
 });
 document.addEventListener("change", e => {
   if (!e.target || e.target.id !== "bkFile" || !e.target.files || !e.target.files[0]) return;
   const f = e.target.files[0];
   if (f.size > 5e6) { bkMsg("파일이 너무 커요. 냉장고 털기 백업 파일인지 확인해 주세요."); return; }
-  const rd = new FileReader();
-  rd.onload = () => { const r = bkParse(String(rd.result || "")); if (r.err) { bkPending = null; const ok = document.querySelector("#bkIn .bkok"); if (ok) ok.remove(); bkMsg(r.err); return; } bkPending = r; bkRender(); };
+  const rd = new FileReader(), my = ++bkRead;
+  rd.onload = () => { if (my !== bkRead) return; const r = bkParse(String(rd.result || "")); if (r.err) { bkPending = null; const ok = document.querySelector("#bkIn .bkok"); if (ok) ok.remove(); bkMsg(r.err); return; } bkPending = r; bkRender(); };
   rd.onerror = () => bkMsg("파일을 읽지 못했어요.");
   rd.readAsText(f);
 });
@@ -4014,7 +4054,7 @@ document.addEventListener("change", e => {
 /* 장보기 목록 보내기: 새 앱은 안드로이드 공유 창, 웹 브라우저는 기기 공유 창, 둘 다 안 되면 복사 */
 function shopShareText(){
   const list = state.shop, todo = list.filter(x => !x.b), done = list.filter(x => x.b);
-  const line = x => "- " + x.n + (x.from ? " (" + x.from + ")" : "");
+  const line = x => "- " + x.n + (x.from ? " (" + x.from + ")" : "") + (shopAlSend && shopAl(x.n).length ? " (⚠ 알레르기 주의: " + shopAl(x.n).map(alL).join("·") + ")" : "");
   const L = ["🛒 장보기 목록 " + list.length + "개", ""];
   (todo.length ? todo : []).forEach(x => L.push(line(x)));
   if (done.length) { if (todo.length) L.push(""); L.push("[체크한 재료]"); done.forEach(x => L.push(line(x))); }
@@ -4079,7 +4119,8 @@ function toast(msg, label, fn, ms){
 }
 function hideToast(){ clearTimeout(toastT); toastAct = null; const b = document.getElementById("toast"); if (b) { b.hidden = true; b.innerHTML = ""; } }
 const snap = () => JSON.stringify(state);
-const undoTo = s => () => { state = clean(JSON.parse(s)); save(); const y = window.scrollY; route(); window.scrollTo(0, y); toast("되돌렸어요."); };
+const unsnap = s => { const o = JSON.parse(s); o.exp = Object.assign(Object.create(null), o.exp); return o; };   // 방금까지 쓰던 상태 그대로 (이름을 다시 고치지 않는다)
+const undoTo = s => () => { state = unsnap(s); save(); const y = window.scrollY; route(); window.scrollTo(0, y); toast("되돌렸어요."); };
 const goTo = h => { if (location.hash.replace("#", "") === h) route(); else location.hash = h; };
 
 /* ---------- 계산: 급한 재료 · 하나만 더 사면 · 냉털 코스 ---------- */
@@ -4182,13 +4223,15 @@ function qaBox(){
     ${m && m.length ? `<div class="qdone" role="status"><span>✓ ${esc(m.slice(0, 3).join(", "))}${m.length > 3 ? ` 외 ${m.length - 3}개` : ""} 넣었어요${saveBad ? " · 저장은 안 됐어요" : ""}</span><span class="qdact"><button type="button" class="textbtn" data-qaundo="1">되돌리기</button>${dated ? `<button type="button" class="textbtn go" data-qaexp="1">유통기한 넣기</button>` : ""}</span></div>` : ""}
     <div class="qchips" id="qaChips">${qaChips("")}</div></section>`;
 }
+let qaRecent = [];   // 넣기 전의 최근 재료 목록(되돌리기용)
 let qaOld = {};   // 기한 지난 재료를 다시 넣었을 때의 옛 날짜(되돌리기용)
-function expFresh(n){ if (isLate(n)) { qaOld[n] = state.exp[n]; delete state.exp[n]; state.expEst = state.expEst.filter(x => x !== n); return true; } return false; }   // 기한 지난 재료를 새로 사면 옛 날짜는 지운다
+function expFresh(n, undo){ if (isLate(n)) { if (undo) qaOld[n] = { d: state.exp[n], est: state.expEst.includes(n) }; delete state.exp[n]; state.expEst = state.expEst.filter(x => x !== n); return true; } return false; }   // 기한 지난 재료를 새로 사면 옛 날짜는 지운다
 function qaPut(names){   // 넣은 것만 돌려준다 (이미 있던 것은 그대로)
   if (names.some(n => !SEASON.includes(n))) dropExample();
   const add = names.filter(n => (!state.sel.includes(n) && !state.custom.includes(n)) || isLate(n));
-  add.forEach(n => { if (expFresh(n)) return; if (KNOWN.includes(n)) { state.sel.push(n); if (!SEASON.includes(n)) state.recent = [n, ...state.recent.filter(x => x !== n)].slice(0, 8); } else state.custom.push(n); });
-  if (add.length) { if (!qaMsg) for (const k in qaOld) if (!add.includes(k)) delete qaOld[k]; qaMsg = [...(qaMsg || []).filter(n => !add.includes(n)), ...add]; save(); }
+  if (!qaMsg) { qaOld = {}; qaRecent = state.recent; }   // 지난번 것이 이번 되돌리기에 섞이지 않게
+  add.forEach(n => { if (expFresh(n, true)) return; if (KNOWN.includes(n)) { state.sel.push(n); if (!SEASON.includes(n)) state.recent = [n, ...state.recent.filter(x => x !== n)].slice(0, 8); } else state.custom.push(n); });
+  if (add.length) { qaMsg = [...(qaMsg || []).filter(n => !add.includes(n)), ...add]; save(); }
   return add;
 }
 function qaRedraw(keep){   // 쓰던 글은 지키고 다시 그린다
@@ -4203,7 +4246,7 @@ document.addEventListener("click", e => {
     const i = document.getElementById("qaAdd"), v = i ? i.value : "", q = qaLast(v); qaPut([b.dataset.qa]);
     qaRedraw(q ? v.slice(0, v.length - q.length) : v);   // 찾던 낱말만 지운다
   } else if (b.dataset.qaundo) {
-    const l = qaMsg || [], was = l.filter(n => qaOld[n]); dropIngs(l.filter(n => !qaOld[n])); was.forEach(n => { state.exp[n] = qaOld[n]; }); qaOld = {}; state.recent = state.recent.filter(n => !l.includes(n)); qaMsg = null; save(); qaRedraw(); toast("되돌렸어요.");
+    const l = qaMsg || [], was = l.filter(n => qaOld[n]); dropIngs(l.filter(n => !qaOld[n])); was.forEach(n => { state.exp[n] = qaOld[n].d; if (qaOld[n].est && !state.expEst.includes(n)) state.expEst.push(n); }); qaOld = {}; state.recent = [...state.recent.filter(n => !l.includes(n) && !qaRecent.includes(n)), ...qaRecent].slice(0, 8); qaMsg = null; save(); qaRedraw(); toast("되돌렸어요.");
   } else if (b.dataset.qaexp) { expNew = qaMsg || []; goTo("expiry"); }
   else { state.start = b.dataset.start; save(); const y = window.scrollY; viewSettings(); window.scrollTo(0, y); const f = document.querySelector(`[data-start="${state.start}"]`); if (f) f.focus({ preventScroll: true }); }
 });
@@ -4241,35 +4284,36 @@ const choOf = s => [...String(s)].map(c => { const k = c.charCodeAt(0) - 0xAC00;
 const isCho = q => /^[ㄱ-ㅎ]+$/.test(q);
 let findQ = "", findCat = "", findShown = 24;
 function findToks(q){ return q.trim().split(/[\s,]+/).filter(Boolean).slice(0, 6); }
-function findHit(name, ings, toks, whole){
-  const nm = name.replace(/\s+/g, "");
-  if (isCho(whole)) return choOf(nm).includes(whole) ? 2 : 0;
+const findAlias = t => t.replace(/달걀/g, "계란").replace(/요구르트/g, "요거트").replace(/프라이/g, "후라이");   // 찾는 말과 요리 이름에 똑같이 쓴다
+function findHit(name, ings, toks, whole, toks0 = toks, whole0 = whole){   // 0이 붙은 것: 바꾸기 전 그대로 적은 말
+  const nm0 = name.replace(/\s+/g, ""), nm = findAlias(nm0);
+  if (isCho(whole)) return choOf(nm).includes(whole) || choOf(nm0).includes(whole) ? 2 : 0;
   if (nm === whole) return 4;
-  if (nm.includes(whole)) return 3;
+  if (nm.includes(whole) || nm0.includes(whole0)) return 3;
   let all = true, inName = false;
-  for (const t of toks) { const c = normI(t); if (nm.includes(t)) { inName = true; continue; } if (!(t.length >= 2 || KSET.has(c)) || !ings.some(g => sameIng(g, c))) { all = false; break; } }
+  for (const [i, t] of toks.entries()) { const c = normI(t); if (nm.includes(t) || nm0.includes(toks0[i])) { inName = true; continue; } if (!(t.length >= 2 || KSET.has(c)) || !ings.some(g => sameIng(g, c))) { all = false; break; } }
   return all ? (inName ? 2 : 1) : 0;
 }
 function findAll(){
-  const q = findQ.trim().replace(/달걀/g, "계란").replace(/요구르트/g, "요거트").replace(/프라이/g, "후라이"), toks = findToks(q), whole = q.replace(/[\s,]+/g, "");
-  const own = [], ext = []; let hid = 0;
-  RECIPES.forEach(r => { const s = q ? findHit(r.name, [...r.main, ...r.opt], toks, whole) : 1; if (!s || (findCat && catOf(r.name) !== findCat)) return; if (!fitsAge(r) || !fitsAllergy(r)) { hid++; return; } own.push({ m: match(r), s }); });
+  const q = findAlias(findQ.trim()), toks = findToks(q), whole = q.replace(/[\s,]+/g, ""), toks0 = findToks(findQ), whole0 = findQ.replace(/[\s,]+/g, "");
+  const own = [], ext = []; let hid = 0, hidAl = 0, hidVar = 0;
+  RECIPES.forEach(r => { const s = q ? findHit(r.name, [...r.main, ...r.opt], toks, whole, toks0, whole0) : 1; if (!s || (findCat && catOf(r.name) !== findCat)) return; if (!fitsAge(r) || !fitsAllergy(r)) { hid++; if (!fitsAllergy(r)) hidAl++; return; } own.push({ m: match(r), s }); });
   own.sort((a, b) => b.s - a.s || a.m.miss.length - b.m.miss.length || b.m.got - a.m.got || a.m.r.min - b.m.r.min);
   if (q && EXT && !findCat) {
     const { mine, cus } = myIngs(), names = new Set(RECIPES.map(r => r.name));
-    EXT.forEach(x => { if (names.has(x.n)) return; const s = findHit(x.n, x.i.map(normI), toks, whole); if (!s) return; if (extAllergic(x) || !extAgeOk(x)) { hid++; return; } const k = scoreExt(x, mine, cus); ext.push({ k, s }); });
+    EXT.forEach(x => { if (names.has(x.n)) return; const s = findHit(x.n, x.i.map(normI), toks, whole, toks0, whole0); if (!s) return; if (extAllergic(x) || !extAgeOk(x)) { hid++; if (extAllergic(x)) { hidAl++; if (extVar(x)) hidVar++; } return; } const k = scoreExt(x, mine, cus); ext.push({ k, s }); });
     ext.sort((a, b) => b.s - a.s || b.k.got.length - a.k.got.length || a.k.need - b.k.need || (!!b.k.x.p - !!a.k.x.p) || a.k.x.s - b.k.x.s);
   }
-  return { own, ext, hid };
+  return { own, ext, hid, hidAl, hidVar };
 }
 function renderFind(){
   const box = document.getElementById("findOut"); if (!box) return;
   const q = findQ.trim(); if (q && !EXT) loadExt().then(() => { if (document.getElementById("findOut")) renderFind(); });
-  const { own, ext, hid } = findAll(), cards = [...own.map(x => card(x.m)), ...ext.map(x => extCard(x.k))], tot = cards.length;
+  const { own, ext, hid, hidAl, hidVar } = findAll(), cards = [...own.map(x => card(x.m)), ...ext.map(x => extCard(x.k))], tot = cards.length;
   document.querySelectorAll("[data-findcat]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.findcat === findCat)));
   const clr = document.getElementById("findClr"); if (clr) clr.hidden = !findQ;
   const yt1 = q ? `<a href="${yt(q + " 레시피")}" target="_blank" rel="noopener">유튜브에서 '${esc(q)}' 찾아보기</a>` : "";
-  box.innerHTML = `<p class="hint" role="status">${q ? `'${esc(q)}' 요리 ${tot}가지${!EXT ? " · 더 찾는 중…" : ""}` : `${findCat ? REC_CATS.find(c => c[0] === findCat)[1] : "전체"} ${tot}가지`}${hid ? ` · 알레르기·나이에 맞지 않는 ${hid}가지는 뺐어요` : ""}</p>
+  box.innerHTML = `<p class="hint" role="status">${q ? `'${esc(q)}' 요리 ${tot}가지${!EXT ? " · 더 찾는 중…" : ""}` : `${findCat ? REC_CATS.find(c => c[0] === findCat)[1] : "전체"} ${tot}가지`}${hidVar ? " · 제품에 따라 다른 재료(그라놀라·국수·콩류 등)도 안전을 위해 뺐어요" : ""}${hid ? ` · ${!hidAl ? "나이" : hidAl === hid ? "알레르기" : "알레르기·나이"}에 맞지 않는 ${hid}가지는 뺐어요` : ""}</p>
     ${tot ? `<div class="grid">${cards.slice(0, findShown).join("")}</div>${tot > findShown ? `<button type="button" class="morebtn" data-findmore="1">더 보기 (${tot - findShown}가지 남음)</button>` : ""}${q ? `<p class="note findyt">찾는 요리가 없나요? ${yt1}</p>` : `<p class="note findyt">이름이나 재료를 검색하면 공공데이터 레시피 1,100여 가지도 함께 찾아요.</p>`}` : `<div class="empty">${EXT || !q ? `찾는 요리가 없어요. ${yt1}` : "찾는 중이에요…"}</div>`}`;
 }
 function viewSearch(){
@@ -4430,7 +4474,7 @@ document.addEventListener("click", e => {
   if (b.dataset.cplan){ const p = snap(); COURSE.names.forEach((n, i) => { const d = courseDay(i); if (!state.plan[d].includes(n)) state.plan[d].push(n); }); save(); goTo("plan"); toast(`${COURSE.names.length}일치를 식단에 넣었어요.`, "되돌리기", undoTo(p)); return; }
   if (b.dataset.usedt !== undefined){ b.setAttribute("aria-pressed", String(b.getAttribute("aria-pressed") !== "true")); const k = document.querySelectorAll('#xm [data-usedt][aria-pressed="true"]').length, ok = document.querySelector('#xm [data-usedok="1"]'); ok.disabled = !k; ok.textContent = k ? `${k}개 냉장고에서 빼기` : "다 쓴 재료 빼기"; return; }
   if (b.dataset.usedok !== undefined){ const list = [...document.querySelectorAll('#xm [data-usedt][aria-pressed="true"]')].map(x => x.dataset.usedt), sh = document.getElementById("usedShop").checked; modalClose();
-    if (b.dataset.usedok === "1" && list.length) { const p = snap(); addUsed(list, 1); dropIngs(list); if (sh) list.forEach(n => { if (!inShop(n)) state.shop.push({ n, from: "", b: false }); }); save(); const y = window.scrollY; route(); window.scrollTo(0, y); toast(`${list.length}개를 냉장고에서 뺐어요.`, "되돌리기", undoTo(p)); }
+    if (b.dataset.usedok === "1" && list.length) { const p = snap(); addUsed(list, 1); dropIngs(list); if (sh) list.forEach(n => { if (!inShop(n)) state.shop.push({ n: shopN(n), from: "", b: false }); }); save(); const y = window.scrollY; route(); window.scrollTo(0, y); toast(`${list.length}개를 냉장고에서 뺐어요.`, "되돌리기", undoTo(p)); }
     else toast("오늘 만든 요리로 기록했어요."); return; }
   if (b.dataset.expauto){ const p = snap(), l = autoExp(); l.forEach(n => { state.exp[n] = addDays(todayStr(), keepDays(n)[0]); }); state.expEst = [...new Set([...state.expEst, ...l])]; save(); route(); toast(`${l.length}개에 어림 날짜를 넣었어요.`, "되돌리기", undoTo(p)); return; }
   if (b.dataset.cookx){ openCookX(+b.dataset.cookx); return; }
@@ -4474,7 +4518,7 @@ document.addEventListener("click", e => {
     updateCounts(); save(); bar(); nav();
   } else if (b.dataset.reset !== undefined){
     const a = b.dataset.reset;
-    if (a === "yes") { try { [LS, BK_LS, BK_OLD].forEach(k => localStorage.removeItem(k)); } catch(e){} TIMERS.forEach(t => toApp({ type: "timer:cancel", id: String(t.id) })); TIMERS = []; renderTimers(); state = Object.assign({ sel: [...SEASON.filter(x => !RARE_SEA.includes(x)), ...EXAMPLE], custom: [], fresh: true, age: 4 }, JSON.parse(DEF_JSON), { exp: Object.create(null) }); mealTab = "all"; resetAsk = false; randName = null; save(); applyDisplay(); nav(); ingTab = null; COURSE = null; pickI = 0; findQ = ""; findCat = ""; location.hash = "home"; route(); window.scrollTo(0,0); }
+    if (a === "yes") { shopAlSend = false; bkPending = null; bkRead++; qaMsg = null; if (tSaved === null && !readTimers()) tSaved = "?"; let ids = TIMERS.map(t => String(t.id)); try { ids = ids.concat((sessionStorage.getItem(TIDS) || "").split(" ").filter(Boolean)); sessionStorage.removeItem(TIDS); } catch(e){} try { [LS, BK_LS, BK_OLD].forEach(k => localStorage.removeItem(k)); } catch(e){} new Set(ids).forEach(id => toApp({ type: "timer:cancel", id })); TIMERS = []; renderTimers(); state = Object.assign({ sel: [...SEASON.filter(x => !RARE_SEA.includes(x)), ...EXAMPLE], custom: [], fresh: true, age: 4 }, JSON.parse(DEF_JSON), { exp: Object.create(null) }); mealTab = "all"; resetAsk = false; randName = null; save(); applyDisplay(); nav(); ingTab = null; COURSE = null; pickI = 0; findQ = ""; findCat = ""; location.hash = "home"; route(); window.scrollTo(0,0); }
     else { resetAsk = a === "ask"; viewSettings(); }
   } else if (b.dataset.undislike !== undefined){
     state.dislike = state.dislike.filter(x => x !== b.dataset.undislike); save(); viewSettings();
@@ -4513,10 +4557,10 @@ document.addEventListener("click", e => {
   } else if (b.dataset.share){
     doShare(b.dataset.share);
   } else if (b.dataset.algall !== undefined || b.dataset.alclr !== undefined){
-    state.allergy = b.dataset.algall !== undefined ? Object.keys(ALLERGY) : []; save();
+    state.allergy = b.dataset.algall !== undefined ? Object.keys(ALLERGY) : []; shopAlSend = false; save();
     document.querySelectorAll("#alBox [data-allergy]").forEach(x => x.setAttribute("aria-pressed", state.allergy.includes(x.dataset.allergy))); bar();
   } else if (b.dataset.allergy){
-    const a = b.dataset.allergy; state.allergy = state.allergy.includes(a) ? state.allergy.filter(x => x !== a) : [...state.allergy, a];
+    const a = b.dataset.allergy; shopAlSend = false; state.allergy = state.allergy.includes(a) ? state.allergy.filter(x => x !== a) : [...state.allergy, a];
     b.setAttribute("aria-pressed", state.allergy.includes(a)); save(); bar();
   } else if (b.dataset.plan){
     const d = +b.dataset.plan, n = b.dataset.pname, day = state.plan[d];
@@ -4555,11 +4599,11 @@ document.addEventListener("click", e => {
     extCat = b.dataset.extcat || null; extShown = 12; renderExt();
     const box = document.getElementById("extBox"); if (box) box.scrollIntoView({block: "start", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth"});
   } else if (b.dataset.shop){
-    if (!inShop(b.dataset.shop)) state.shop.push({n: b.dataset.shop, from: b.dataset.from || "", b: false}); save(); const y = window.scrollY; route(); window.scrollTo(0, y); if (HASH() !== "shop") toast(`${b.dataset.shop}${josa(b.dataset.shop, "을/를")} 장보기에 담았어요.`, "보기", () => goTo("shop"));
+    if (!inShop(b.dataset.shop)) state.shop.push({n: shopN(b.dataset.shop), from: b.dataset.from || "", b: false}); save(); const y = window.scrollY; route(); window.scrollTo(0, y); if (HASH() !== "shop") toast(`${b.dataset.shop}${josa(b.dataset.shop, "을/를")} 장보기에 담았어요.`, "보기", () => goTo("shop"));
   } else if (b.dataset.shopall){
-    const l = b.dataset.shopall.split(","); l.forEach(n => { if (!inShop(n)) state.shop.push({n, from: b.dataset.from || "", b: false}); }); save(); route(); toast(`재료 ${l.length}개를 장보기에 담았어요.`, "보기", () => goTo("shop"));
+    const l = b.dataset.shopall.split(","); l.forEach(n => { if (!inShop(n)) state.shop.push({n: shopN(n), from: b.dataset.from || "", b: false}); }); save(); route(); toast(`재료 ${l.length}개를 장보기에 담았어요.`, "보기", () => goTo("shop"));
   } else if (b.dataset.unshop){
-    const p = snap(); state.shop = state.shop.filter(x => x.n !== b.dataset.unshop); save(); route(); toast(`${b.dataset.unshop}${josa(b.dataset.unshop, "을/를")} 장보기에서 뺐어요.`, "되돌리기", undoTo(p));
+    const p = snap(); state.shop = state.shop.filter(x => x.n !== shopN(b.dataset.unshop)); save(); route(); toast(`${b.dataset.unshop}${josa(b.dataset.unshop, "을/를")} 장보기에서 뺐어요.`, "되돌리기", undoTo(p));
   } else if (b.hasAttribute("data-stock")){
     const got = state.shop.filter(x => x.b).length; if (state.shop.some(x => x.b && !SEASON.includes(canon(x.n)))) dropExample();
     state.shop.filter(x => x.b).forEach(x => { const n = canon(x.n); expFresh(n); expFresh(x.n); if (KNOWN.includes(n)) { if (!state.sel.includes(n)) state.sel.push(n); } else if (!state.custom.includes(x.n)) state.custom.push(x.n.slice(0, 12)); });
@@ -4587,7 +4631,7 @@ document.addEventListener("click", e => {
     startTimer(+b.dataset.timer, b.dataset.label);
   } else if (b.dataset.tpause){
     const t = TIMERS.find(x => String(x.id) === b.dataset.tpause);
-    if (t) { if (t.paused) { t.end = Date.now() + t.left*1000; t.paused = false; toApp({ type: "timer:start", id: String(t.id), seconds: Math.max(1, Math.round(t.left)), label: t.label }); } else { t.paused = true; t.at = Date.now(); toApp({ type: "timer:cancel", id: String(t.id) }); } }
+    if (t) { if (t.paused) { t.end = Date.now() + t.left*1000; t.paused = false; bookTimer(t); } else { t.paused = true; t.at = Date.now(); toApp({ type: "timer:cancel", id: String(t.id) }); } }
     renderTimers();
   } else if (b.dataset.tclose){
     toApp({ type: "timer:cancel", id: b.dataset.tclose });
@@ -4645,7 +4689,7 @@ document.addEventListener("change", e => {
   if (e.target.hasAttribute && e.target.hasAttribute("data-fit")) { state.fit = e.target.checked; save(); applyDisplay(); return; }
   if (e.target.hasAttribute && e.target.hasAttribute("data-iflat")) { state.iflat = e.target.checked; save(); reIngredients(); return; }
   if (e.target.hasAttribute && e.target.hasAttribute("data-alnone")) {
-    state.alnone = e.target.checked; save();
+    state.alnone = e.target.checked; shopAlSend = false; save();
     const box = document.getElementById("alBox"), hd = document.getElementById("alH"), sub = document.getElementById("alSub");
     document.querySelectorAll("#alAll button").forEach(b => { b.disabled = state.alnone; });
     if (box) { box.classList.toggle("off", state.alnone); box.querySelectorAll("button").forEach(b => { b.disabled = state.alnone; }); }
@@ -4670,7 +4714,7 @@ document.addEventListener("submit", e => {
     return;
   }
   if (e.target.id === "shopForm") {
-    e.preventDefault(); const v = document.getElementById("shopAdd").value, l = parseMulti(v).map(x => x.n).filter(n => n && !isCho(n)), add = l.filter(n => !inShop(n));
+    e.preventDefault(); const v = document.getElementById("shopAdd").value, l = [...new Set(parseMulti(v).map(x => shopN(x.n)))].filter(n => n && !isCho(n)), add = l.filter(n => !inShop(n));
     if (!l.length) { toast("살 것의 이름을 써 주세요."); return; }
     add.forEach(n => state.shop.push({ n, from: "", b: false })); save(); route(); const i = document.getElementById("shopAdd"); if (i) i.focus();
     toast(add.length ? `${add.join(", ")} 담았어요.` : "이미 담겨 있어요."); return;
