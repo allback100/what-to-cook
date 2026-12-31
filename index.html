@@ -48,7 +48,10 @@ html[data-wide] .app{max-width:1120px;padding-left:24px;padding-right:24px}
 html[data-wide] .grid:not(.one){grid-template-columns:repeat(auto-fill,minmax(210px,1fr))}
 html[data-wide] .tiles{grid-template-columns:repeat(auto-fill,minmax(92px,1fr))}
 html[data-wide] .bar-in{max-width:1072px}
-html[data-wide] #view article,html[data-wide] #view .detailw{max-width:760px;margin-left:auto;margin-right:auto}
+html[data-wide] #view article{max-width:760px;margin-left:auto;margin-right:auto}
+/* 태블릿 가로처럼 더 넓으면 긴 화면(요리·라면·설정)을 두 칸으로 */
+html[data-wide="2"] #view .two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 16px;align-items:start;max-width:none}
+html[data-wide="2"] .two .hero .art{aspect-ratio:2/1}
 html{scroll-padding-bottom:calc(110px + var(--dock, 0px))}
 
 /* 머리 */
@@ -861,8 +864,7 @@ html[data-wide] .buygrid{grid-template-columns:repeat(auto-fill,minmax(190px,1fr
 .quick button{border:0;border-radius:var(--r-card);background:var(--surface);box-shadow:var(--sh-card);min-height:82px;padding:8px 2px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;font-size:13px;font-weight:700}
 .hstat{display:grid;grid-template-columns:repeat(3,1fr);width:100%;border:0;border-radius:var(--r-l);background:color-mix(in srgb,var(--ok) 12%,var(--surface));margin:16px 0 0;padding:12px 6px}
 .hstat span{display:flex;flex-direction:column;align-items:center;font-size:12.5px;color:var(--muted);font-weight:600;line-height:1.35}.hstat b{font-size:20px;color:var(--ink);font-weight:800}
-html[data-mid] .pickart .art{aspect-ratio:auto;height:148px}   /* 사진이 화면을 다 차지해 버튼이 메뉴 아래로 밀리지 않게 */
-html[data-mid] .hplan+.pick{display:grid;grid-template-columns:2fr 3fr}html[data-mid] .hplan+.pick .pickart>:first-child{position:absolute;inset:0;width:100%;height:100%}html[data-mid] .hplan+.pick .pickart .art{height:100%}   /* 오늘 식단이 위에 있어도 버튼이 메뉴 위에 보이게 */
+html[data-mid] .pick{display:grid;grid-template-columns:2fr 3fr}html[data-mid] .pickart>:first-child{position:absolute;inset:0;width:100%;height:100%}html[data-mid] .pickart .art{aspect-ratio:auto;height:100%}   /* 사진을 옆에 두어 오늘 식단이 있든 없든 버튼이 메뉴 위에 보이게 */
 html[data-wide] .pick{display:grid;grid-template-columns:1fr 1fr}html[data-wide] .pickart .art{height:100%;aspect-ratio:auto;min-height:240px}
 
 /* 냉장고 화면: 설정 두 칸 한 줄, 분류 2줄 고정 */
@@ -1631,7 +1633,7 @@ const DEF_JSON = JSON.stringify(DEF);
 let state = Object.assign({ sel: [...SEASON.filter(x => !RARE_SEA.includes(x)), ...EXAMPLE], custom: [], fresh: true, age: 4 }, JSON.parse(DEF_JSON), { exp: Object.create(null) });
 // 저장된 값은 형식이 깨져 있을 수 있으니 항목마다 검사해서 쓸 수 있는 것만 살린다
 const RN = {"달걀":"계란","요구르트":"요거트","토르티야":"또띠아","머스터드":"머스타드","프라이":"후라이"};
-const shopN = n => Object.hasOwn(RN, n) ? RN[n] : n;   // 장보기에 적는 이름. 담을 때와 다시 열 때가 같아야 한다
+const shopN = n => typeof RN[n] === "string" ? RN[n] : n;   // 장보기에 적는 이름. 담을 때와 다시 열 때가 같아야 한다
 function clean(s){
   /* 예전 재료 이름 바꾸기(달걀→계란 등)는 재료 이름 칸에만 적용한다. 메모·요리 이름 같은 글은 건드리지 않는다 */
   try {
@@ -1663,17 +1665,18 @@ function clean(s){
   out.used = Array.isArray(s.used) ? s.used.filter(x => isObj(x) && typeof x.n === "string" && x.n && /^\d{4}-\d{2}-\d{2}$/.test(x.d) && (x.k === 0 || x.k === 1)).slice(-500).map(x => ({ n: x.n.slice(0, 20), d: x.d, k: x.k })) : [];
   out.start = STARTS.some(x => x[0] === s.start) ? s.start : "home";
   out.expOn = s.expOn !== false; out.expNoti = s.expNoti === true; out.expHour = EXP_HOURS.some(x => x[0] === s.expHour) ? s.expHour : 17; out.exp = Object.create(null);   /* 'constructor' 같은 이름을 넣어도 기본 속성과 겹치지 않게 */
-  const expName = k => { const n = typeof k === "string" ? k.replace(/달걀|요구르트|토르티야|머스터드|프라이/g, m => ({"달걀":"계란","요구르트":"요거트","토르티야":"또띠아","머스터드":"머스타드","프라이":"후라이"})[m]) : k; return Object.hasOwn(moved, n) ? moved[n] : n; };
+  const expName = k => { const n = typeof k === "string" ? k.replace(/달걀|요구르트|토르티야|머스터드|프라이/g, m => ({"달걀":"계란","요구르트":"요거트","토르티야":"또띠아","머스터드":"머스타드","프라이":"후라이"})[m]) : k; return typeof moved[n] === "string" ? moved[n] : n; };
   const from = Object.create(null);   // 두 재료가 한 이름으로 합쳐지면 더 이른 날짜를 남긴다
   if (isObj(s.exp)) for (const [k, v] of Object.entries(s.exp)) if (typeof k === "string" && k.length <= 20 && typeof v === "string" && /^\d{4}-\d{2}-\d{2}$/.test(v) && !isNaN(Date.parse(v + "T00:00:00Z")) && new Date(v + "T00:00:00Z").toISOString().slice(0, 10) === v && Object.keys(out.exp).length < 300) { const n = expName(k); if (!(n in out.exp) || v < out.exp[n]) { out.exp[n] = v; from[n] = k; } }
   out.expEst = [...new Set(strs(s.expEst).filter(k => from[expName(k)] === k).map(expName))];   // 앱이 어림잡아 넣은 날짜(직접 고치면 빠진다)
   return out;
 }
-try { const s = JSON.parse(localStorage.getItem(LS)); if (s && typeof s === "object" && !Array.isArray(s)) state = clean(s); } catch(e){}
+let loadBad = false;   // 저장된 내용을 못 읽었으면 켜자마자 예시로 덮어쓰지 않는다
+try { const s = JSON.parse(localStorage.getItem(LS)); if (s && typeof s === "object" && !Array.isArray(s)) state = clean(s); } catch(e){ loadBad = true; }
 const hot = window.claude && window.claude.hot;
 if (hot && hot.data && typeof hot.data === "object" && Array.isArray(hot.data.sel)) state = clean(hot.data);
 if (hot && hot.snapshot) hot.snapshot(() => state);
-try { if (localStorage.getItem(LS) !== null) { const {fresh, ...keep} = state; if (fresh) keep.fresh = true; localStorage.setItem(LS, JSON.stringify(keep)); } } catch(e){}
+try { if (!loadBad && localStorage.getItem(LS) !== null) { const {fresh, ...keep} = state; if (fresh) keep.fresh = true; localStorage.setItem(LS, JSON.stringify(keep)); } } catch(e){}
 const ZOOM = [1, 1.15, 1.3, 0.9];   // 3 = 작게 (옛 저장값 0·1·2는 그대로)
 /* 안드로이드 앱과 주고받기: 앱 안에서 열렸을 때만 동작하고, 답을 기다리지 않는다 (예전 앱 버전에서는 아무 일도 하지 않음) */
 function toApp(msg){ try { const b = window.ReactNativeWebView; if (b && typeof b.postMessage === "function") { b.postMessage(JSON.stringify(msg)); return true; } } catch(e){} return false; }
@@ -1688,7 +1691,7 @@ function sendTheme(){
 }
 function applyDisplay(){ const d = document.documentElement; d.setAttribute("data-fs", state.fs); if (state.theme === "auto") d.removeAttribute("data-theme"); else d.setAttribute("data-theme", state.theme); const z = Math.round(ZOOM[state.fs] * screenScale() * 100) / 100; d.style.zoom = z === 1 ? "" : z; d.setAttribute("data-sc", Math.round(screenScale() * 100));
   const vw = Math.min(window.innerWidth || 1e4, (window.screen && screen.width) || 1e4);
-  if (vw / (z || 1) >= 600) d.setAttribute("data-wide", ""); else d.removeAttribute("data-wide");   // 넓은 화면 배치
+  if (vw / (z || 1) >= 600) d.setAttribute("data-wide", vw / z >= 780 ? "2" : ""); else d.removeAttribute("data-wide");   // 넓은 화면 배치
   const lw = vw / (z || 1); if (lw >= 460 && lw < 600) d.setAttribute("data-mid", ""); else d.removeAttribute("data-mid");   // 폴드 펼침처럼 한 줄이지만 폭이 넓은 화면
   if (lw < 330) d.setAttribute("data-nw", "2"); else if (lw < 365) d.setAttribute("data-nw", "1"); else d.removeAttribute("data-nw");   // 글자를 키웠거나 좁은 폰: 배율을 뺀 실제 폭으로 판단
   sendTheme(); }
@@ -1728,7 +1731,7 @@ function screenScale(){
 }
 let scW = 0;
 let wideW = 0;
-window.addEventListener("resize", () => { const v = Math.round(screenScale() * 100), w = Math.round(window.innerWidth / 50); if (v !== scW || w !== wideW) { scW = v; wideW = w; applyDisplay(); } });
+window.addEventListener("resize", () => { const v = Math.round(screenScale() * 100), w = window.innerWidth; if (v !== scW || w !== wideW) { scW = v; wideW = w; applyDisplay(); } });
 try { const mq = window.matchMedia && matchMedia("(prefers-color-scheme: dark)"); if (mq) (mq.addEventListener ? mq.addEventListener("change", sendTheme) : mq.addListener(sendTheme)); } catch(e){}
 applyDisplay();
 function save(){ if (toastAct) hideToast(); state.expEst = state.expEst.filter(n => state.exp[n]); let ok = true; try{ localStorage.setItem(LS, JSON.stringify(keepOf())); }catch(e){ ok = false; } saveUI(ok); notiSoon(); return ok; }
@@ -2855,7 +2858,7 @@ function viewExt(seq){
   const {mine, cus} = myIngs(), sc = scoreExt(x, mine, cus);
   const keepList = extKeep(x);
   $view.innerHTML = `${back}
-    <article>
+    <article class="two"><div>
       <div class="hero">${extImg(x)}
         <div class="hero-b"><div class="titlerow"><h2>${esc(x.n)}</h2><button type="button" class="favbtn" data-fav="${key}" aria-pressed="${fav}">${fav ? "♥ 즐겨찾기" : "♡ 즐겨찾기"}</button></div>
           ${log.length ? `<span class="made">지난번 만든 날 ${md(log[log.length-1])}(${daysAgo(log[log.length-1])}) · ${log.length}번 만들었어요</span>` : ""}
@@ -2870,7 +2873,7 @@ function viewExt(seq){
       ${x.i.length ? `<section class="block"><h3>재료</h3><ul class="ing">${x.i.map(row).join("")}</ul>
         ${miss.length ? `<button type="button" class="ghost" data-shopall="${esc(miss.join(","))}" data-from="${esc(x.n)}">없는 재료 ${miss.length}개 장보기에 담기</button>` : ""}
         ${x.d ? `<details class="amtbox" open><summary>정확한 분량 보기</summary><p class="extamt">${esc(x.d)}</p></details>` : ""}</section>` : ""}
-      
+      </div><div>
       <section class="block"><h3>만드는 순서</h3>
         <ol class="how">${x.m.map((st, i) => { const al = alStep(st); return `<li><span>${al.html}${alNoteHtml(al)}${stepTimers(st, `${x.n} ${i+1}단계`)}</span></li>`; }).join("")}</ol>
         <button type="button" class="cta wide" data-made="${key}">${log.includes(today()) ? "✓ 오늘 만들었어요 (누르면 취소)" : "다 만들었어요, 기록하기"}</button></section>
@@ -2899,7 +2902,7 @@ function viewExt(seq){
           <button type="button" class="sbtn" data-fav="${key}" aria-pressed="${fav}">${fav ? "♥ 내 요리에 저장됨" : "♡ 내 요리에 저장"}</button>
         </div>
         <p class="note" id="shareMsg" aria-live="polite"></p></details>
-    </article>`;
+    </div></article>`;
   refreshShareText();
 }
 function alSummary(mine){
@@ -3066,7 +3069,7 @@ function viewRecipe(id){
   const keepList = (keepItems.length ? keepItems : r.main.filter(n => KEEP[n]));
   $view.innerHTML = `
     ${backBtn()}
-    <article>
+    <article class="two"><div>
       <div class="hero">${art(r.art, r.name, "big")}
         <div class="hero-b"><div class="titlerow"><h2>${r.name}</h2><button type="button" class="favbtn" data-fav="${r.name}" aria-pressed="${fav}">${fav ? "♥ 즐겨찾기" : "♡ 즐겨찾기"}</button></div>
           ${log.length ? `<span class="made">지난번 만든 날 ${md(log[log.length-1])}(${daysAgo(log[log.length-1])}) · ${log.length}번 만들었어요</span>` : ""}
@@ -3083,7 +3086,7 @@ function viewRecipe(id){
         ${am["물"] ? `<p class="sub">그 밖에</p><ul class="ing"><li class="row water">${icon("물")}<span class="row-n">물</span><span class="row-a">${A("물")}</span><span></span></li></ul>` : ""}
         ${missAll.length ? `<button type="button" class="ghost" data-shopall="${missAll.join(",")}" data-from="${r.name}">없는 재료 ${missAll.length}개 장보기에 담기</button>` : ""}
         <p class="note">1큰술 = 밥숟가락 하나(15ml), 1작은술 = 찻숟가락 하나(5ml), 1컵 = 200ml</p></section>
-      
+      </div><div>
       <section class="block"><div class="ingtop"><h3>만드는 순서</h3><button type="button" class="tbtn dark" data-cook="${r.id}">요리 모드로 보기</button></div>
         ${canScale && state.serv !== BASE_SERV ? `<p class="agenote">순서 글은 2인분 기준이에요. ${state.serv}인분 양은 각 단계 바로 위에 적어 두었어요.</p>` : ""}
         <ol class="how">${r.steps.map((s, i) => { const al = alStep(s, r); return `<li><span>${stepServHtml(s, r)}${al.html}${alNoteHtml(al)}${stepTimers(s, `${r.name} ${i+1}단계`)}</span></li>`; }).join("")}</ol>
@@ -3117,7 +3120,7 @@ function viewRecipe(id){
           <button type="button" class="sbtn" data-fav="${r.name}" aria-pressed="${fav}">${fav ? "♥ 내 요리에 저장됨" : "♡ 내 요리에 저장"}</button>
         </div>
         <p class="note" id="shareMsg" aria-live="polite"></p></details>
-    </article>`;
+    </div></article>`;
   refreshShareText();
 }
 
@@ -3448,6 +3451,7 @@ function viewRamenDetail(id){
     <button type="button" class="back" data-go="ramen">← 라면 목록</button>
     <div class="titlerow rtitle">${ui(R_UI[p.s], 44)}<h2>${esc(p.n)}</h2><button type="button" class="favbtn" data-rfav="${p.id}" aria-pressed="${state.rfav.includes(p.id)}">${state.rfav.includes(p.id) ? "♥ 즐겨찾기" : "♡ 즐겨찾기"}</button></div>
     <p class="lead">${esc(st.n)} · 맵기 <span class="rsp">${spice5(p.sp)}</span><br>${esc(p.d)}</p>${ramenAl()}
+    <div class="two"><div>
     <section class="block"><h3>기본 끓이는 법 ${RCS[p.id] ? (RCV[p.id] === 'm' ? '<small>제조사 표기 기준</small>' : '<small>참고 자료 기준</small>') : '<small>정확한 물 양·시간은 봉지 확인</small>'}</h3><ol class="rsteps">${(RCS[p.id] ? RCS[p.id] : p.cup ? RCUP : p.two ? ["짜파게티와 너구리 면을 함께 끓는 물에 넣고 봉지 표기 시간만큼 삶아요.","물을 몇 숟가락만 남기고 따라 버려요.","두 제품의 분말·유성 스프를 취향껏 넣고 센불에서 1분 비벼요."] : RCOOK[st.cook]).map(t => { const z = alStep(t, R_ANY); return `<li>${z.html}${alNoteHtml(z)}</li>`; }).join("")}</ol>
       <p class="note">${RCS[p.id] ? (RCV[p.id] === "m" ? "판매 페이지에 적힌 제조사 조리법 기준이에요. 제품 개정으로 바뀔 수 있으니 봉지와 다르면 봉지를 따르세요." : "기사·블로그 등 참고 자료 기준이라 제조사 표기와 다를 수 있어요. 봉지와 다르면 봉지를 따르세요.") : "이 제품의 정확한 물 양과 시간은 확인하지 못해 일반적인 방법으로 적었어요. 봉지에 적힌 대로 끓이세요."}</p></section>
     ${nutrBlock(p)}
@@ -3455,6 +3459,7 @@ function viewRamenDetail(id){
       ${RYV[p.id] ? `<a class="yt" href="https://www.youtube.com/watch?v=${RYV[p.id][0]}" target="_blank" rel="noopener"><span class="yt-thumb yt-r"><img alt="" loading="lazy" referrerpolicy="no-referrer" src="https://i.ytimg.com/vi/${RYV[p.id][0]}/mqdefault.jpg" onerror="this.remove()"><i aria-hidden="true"></i></span><span class="yt-t"><b class="yt-h">${esc(p.n)} 끓이는 영상 보기</b><small>${RYV[p.id][1] ? esc(RYV[p.id][1]) + " 영상 · " : ""}유튜브가 새 창으로 열려요</small></span></a>` : `<a class="yt" href="${yt(p.n + " 끓이는법")}" target="_blank" rel="noopener"><span class="yt-thumb yt-r"><i aria-hidden="true"></i></span><span class="yt-t"><b class="yt-h">${esc(p.n)} 끓이는 영상 보기</b><small>유튜브 '${esc(p.n)} 끓이는법' 검색 결과가 새 창으로 열려요</small></span></a>`}</section>
     ${f.goods.length ? `<section class="block"><h3>지금 재료로 넣으면 좋은 것</h3><div class="rchips">${rchips(f.goods, "g mine", "✓")}</div></section>` : ""}
     ${f.bads.length ? `<section class="block"><h3>고른 재료 중 빼는 게 좋은 것</h3><div class="rchips">${rchips(f.bads, "b mine", "✕")}</div></section>` : ""}
+    </div><div>
     ${wheat ? "" : `<section class="block"><h3>넣으면 좋은 재료</h3><ul class="rlist">${goodRoles.map(x => row(x, "g", "✓")).join("")}</ul></section>
     <section class="block"><h3>넣지 않는 게 좋은 재료</h3><ul class="rlist">${badRoles.map(x => row(x, "b", "✕")).join("")}</ul></section>`}
     ${combos.length ? `<section class="block"><h3>추천 조합 <small>${combos.filter(x => x.ok).length}/${combos.length}개 가능</small></h3>
@@ -3464,7 +3469,7 @@ function viewRamenDetail(id){
         <ol class="rsteps">${c.steps.map(t => { const z = alStep(t, R_ANY); return `<li>${z.html}${alNoteHtml(z)}</li>`; }).join("")}</ol></details>`).join("")}</section>` : ""}
     <section class="block"><h3>내 메모</h3>
       <textarea data-rmemo="${p.id}" rows="3" maxlength="1000" placeholder="예: 물 480ml로 끓이면 딱 좋음 / 대파는 불 끄고 넣기">${esc(state.rmemo[p.id] || "")}</textarea>
-      <p class="note" id="rmemoSaved" aria-live="polite">${state.rmemo[p.id] ? "저장된 메모예요." : "적으면 자동으로 저장돼요."}</p></section>
+      <p class="note" id="rmemoSaved" aria-live="polite">${state.rmemo[p.id] ? "저장된 메모예요." : "적으면 자동으로 저장돼요."}</p></section></div></div>
     <p class="note">궁합은 일반적인 추천이고 취향에 따라 달라요.</p>`;
 }
 
@@ -3588,6 +3593,7 @@ function viewSettings(){
   const th = [["auto","기기 설정"],["light","밝게"],["dark","어둡게"]], fs = [[3,"작게"],[0,"보통"],[1,"크게"],[2,"아주 크게"]];
   $view.innerHTML = `
     <h2>설정</h2>
+    <div class="two"><div>
     <h3 class="sechd">우리 집 맞춤</h3>
     ${whoMini()}
     <section class="block" id="taste"><h3>내 입맛 맞춤 <small>추천에 바로 반영돼요</small></h3>
@@ -3608,6 +3614,7 @@ function viewSettings(){
     <section class="block"><h3>하루 목표 칼로리</h3>
       <div class="goalrow"><button type="button" data-goal="-100" aria-label="100 줄이기" ${state.goal <= 1000 ? "disabled" : ""}>−</button><b>${state.goal.toLocaleString()} kcal</b><button type="button" data-goal="100" aria-label="100 늘리기" ${state.goal >= 4000 ? "disabled" : ""}>＋</button></div>
       <p class="note">칼로리 계산기에서 목표 대비 얼마나 먹는지 보여줘요. 하루 나트륨 기준은 2,000mg이에요.</p></section>
+    </div><div>
     <h3 class="sechd">화면</h3>
     <section class="block"><h3>첫 화면 <small>앱을 열면 먼저 보일 화면</small></h3>
       <div class="optrow" role="radiogroup" aria-label="첫 화면">${STARTS.map(([k, l]) => `<button type="button" role="radio" aria-checked="${state.start === k}" data-start="${k}">${l}</button>`).join("")}</div>
@@ -3627,8 +3634,9 @@ function viewSettings(){
       ${fbLink('<span aria-hidden="true">✉</span> 메일로 의견 보내기', "cta wide fbbtn")}
       <p class="note">메일 앱이 열리지 않으면 <b>${FB_MAIL}</b> 로 보내 주세요. <button type="button" class="textbtn" data-copymail>주소 복사</button></p>
       <p class="note" id="fbMsg" aria-live="polite"></p></section>
-    <section class="block resetbox"><h3>초기화</h3>${resetAsk ? `<p class="note" role="alert">즐겨찾기, 만든 기록, 메모, 식단, 장보기, 칼로리 계산기, 알레르기·입맛 설정과 화면 설정이 모두 지워지고 되돌릴 수 없어요. 정말 초기화할까요?</p><div class="sharegrid"><button type="button" class="sbtn" data-reset="no">취소</button><button type="button" class="cta" data-reset="yes">전체 초기화</button></div>` : `<p class="note">이 기기에 저장된 모든 설정과 기록을 처음 상태로 되돌려요.</p><button type="button" class="ghost" data-reset="ask">앱 전체 초기화</button>`}</section>`;
+    <section class="block resetbox"><h3>초기화</h3>${resetAsk ? `<p class="note" role="alert">즐겨찾기, 만든 기록, 메모, 식단, 장보기, 칼로리 계산기, 알레르기·입맛 설정과 화면 설정이 모두 지워지고 되돌릴 수 없어요. 정말 초기화할까요?</p><div class="sharegrid"><button type="button" class="sbtn" data-reset="no">취소</button><button type="button" class="cta" data-reset="yes">전체 초기화</button></div>` : `<p class="note">이 기기에 저장된 모든 설정과 기록을 처음 상태로 되돌려요.</p><button type="button" class="ghost" data-reset="ask">앱 전체 초기화</button>`}</section></div></div>`;
 }
+const setAgain = q => { viewSettings(); const f = document.querySelector(q + '[aria-checked="true"]'); if (f) f.focus(); };   // 다시 그린 뒤에도 고른 단추를 놓치지 않게 (한 칸↔두 칸으로 바뀌면 자리가 옮겨진다)
 const mealUnit = r => SERV[r.name] ? "1회분" : "1인분";
 function mealSum(items){
   const t = { grp: {g:0,m:0,v:0,o:0,d:0,f:0} };
@@ -4523,11 +4531,11 @@ document.addEventListener("click", e => {
   } else if (b.dataset.undislike !== undefined){
     state.dislike = state.dislike.filter(x => x !== b.dataset.undislike); save(); viewSettings();
   } else if (b.dataset.tmax !== undefined){
-    state.tmax = +b.dataset.tmax; save(); viewSettings();
+    state.tmax = +b.dataset.tmax; save(); setAgain("[data-tmax]");
   } else if (b.dataset.setth !== undefined){
-    state.theme = b.dataset.setth; save(); applyDisplay(); viewSettings();
+    state.theme = b.dataset.setth; save(); applyDisplay(); setAgain("[data-setth]");
   } else if (b.dataset.setfs !== undefined){
-    state.fs = +b.dataset.setfs; save(); applyDisplay(); viewSettings();
+    state.fs = +b.dataset.setfs; save(); applyDisplay(); setAgain("[data-setfs]");
   } else if (b.dataset.rtab !== undefined){
     ramenTab = ["i", "f"].includes(b.dataset.rtab) ? b.dataset.rtab : "p"; viewRamen();
   } else if (b.dataset.rhave !== undefined){
