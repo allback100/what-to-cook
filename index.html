@@ -2229,7 +2229,7 @@ function readTimers(){   // 읽었으면 true. 그사이 켠 타이머는 그대
   tSaved = raw || ""; try { l = JSON.parse(raw || "[]"); } catch (e) {}
   const now = Date.now(); if (!Array.isArray(l)) l = [];
   const on = new Set(TIMERS.map(t => String(t.id)));
-  TIMERS = TIMERS.concat(l.filter(t => t && typeof t === "object" && !on.has(String(t.id)) && /^[\w.-]{1,40}$/.test(String(t.id)) && t.total > 0 && t.total <= 86400 && Number.isFinite(t.end)).slice(0, 12).map(t => {
+  TIMERS = TIMERS.concat(l.filter(t => t && typeof t === "object" && !on.has(String(t.id)) && /^[\w.-]{1,40}$/.test(String(t.id)) && t.total > 0 && t.total <= 86400 && Number.isFinite(t.end)).map(t => {
     const paused = t.paused === true && !t.done, over = !paused && (t.done === true || t.end <= now);
     return { id: String(t.id), label: String(t.label || "요리 타이머").slice(0, 80), total: +t.total, end: +t.end, paused, done: over, left: over ? 0 : paused ? Math.min(+t.total, Math.max(1, +t.left || 1)) : Math.ceil((t.end - now) / 1000), at: +t.at || now };
   }).filter(t => t.left <= t.total && (t.paused ? now - t.at < 864e5 : now - t.end < 216e5)));   // 멈춘 것은 하루, 끝난 것은 6시간까지만
@@ -3510,7 +3510,7 @@ function expNotices(now = new Date()){
   const by = {}, put = (d, k, n) => { (by[d] = by[d] || [[], []])[k].push(n); };
   expItems().forEach(n => { const v = state.exp[n]; if (!v) return; put(v, 0, n); put(addDays(v, -1), 1, n); });
   const list = a => a.slice(0, 3).join("·") + (a.length > 3 ? ` 외 ${a.length - 3}개` : "");
-  return Object.keys(by).sort().filter(d => new Date(`${d}T${String(state.expHour).padStart(2, "0")}:00:00`) > now).slice(0, 30).map(d => {
+  return Object.keys(by).sort().filter(d => new Date(`${d}T${String(state.expHour).padStart(2, "0")}:00:00`) > now).slice(0, 40).map(d => {   // 40: 앱이 한 번에 받는 날짜 수. 넘는 것은 다음에 앱을 열 때 예약된다
     const [t, m] = by[d];
     return { d, h: state.expHour, t: t.length ? `${list(t)} 오늘까지예요` : `${list(m)} 내일까지예요`, b: `${t.length && m.length ? `${list(m)} 내일까지예요. ` : ""}눌러서 남은 재료를 확인하세요.` };
   });
@@ -3518,7 +3518,7 @@ function expNotices(now = new Date()){
 function notiSync(ask){
   clearTimeout(notiT); if (!canNoti()) return;
   const items = expNotices(), key = JSON.stringify(items); if (!ask && key === notiKey) return;
-  notiKey = key; toApp({ type: "expiry:sync", ask: !!ask, items });
+  if (toApp({ type: "expiry:sync", ask: !!ask, items })) notiKey = key;   // 못 보냈으면 다음에 다시 보낸다
 }
 function notiDraw(){ const h = HASH(), y = window.scrollY; if (h === "settings") viewSettings(); else if (h === "expiry") viewExpiry(); else return; window.scrollTo(0, y); }
 function notiOn(on){ state.expNoti = on; notiNo = false; save(); notiSync(on); notiDraw(); }
@@ -3585,7 +3585,16 @@ function expDecide(yes, eaten){
     addUsed(late, eaten ? 1 : 0); dropIngs(late); save(); route(); toast(`${late.length}개를 냉장고에서 뺐어요.`); }
   d.remove();
 }
-document.addEventListener("visibilitychange", () => { if (!document.hidden) expCheck(); notiSync(); });   // 앱을 나가기 직전에도 알림 예약을 맞춘다
+let viewDay = todayStr();   // 켜 둔 채 날이 바뀌면 D-1 같은 표시를 새로 그린다
+document.addEventListener("visibilitychange", () => {
+  if (!document.hidden) {
+    if (viewDay !== todayStr() && ![...document.querySelectorAll("#qaAdd,#expQ")].some(i => i.value)) {   // 쓰던 글이 있으면 지우지 않고 다음에
+      viewDay = todayStr(); if (["", "home", "expiry"].includes(HASH())) { const y = window.scrollY; route(); window.scrollTo(0, y); }
+    }
+    expCheck();
+  }
+  notiSync();   // 앱을 나가기 직전에도 알림 예약을 맞춘다
+});
 document.addEventListener("keydown", e => { if (e.key === "Escape" && document.getElementById("expAsk")) expDecide(false); });
 
 function viewSettings(){

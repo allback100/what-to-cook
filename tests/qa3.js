@@ -146,9 +146,20 @@ const { serve, open, reporter, chromium, go, RICH } = require('./lib');
     t.ok(r.join('|') === `undefined|고래밥|우유|${ymd(3)}|고래밥|true`, 'N25·N26 옛 브라우저에서도 저장 내용이 그대로이고 첫 화면이 열린다 ' + r);
     await p.addInitScript(() => localStorage.setItem('naengteol-v1', '{깨진 글')); await p.reload(); await p.waitForSelector('#view *'); t.ok(await p.evaluate(() => localStorage.getItem('naengteol-v1')) === '{깨진 글', 'N25 못 읽은 저장 내용을 켜자마자 덮어쓰지 않는다');
   });
-  step('N27', {}, async p => { const w = async x => { await p.setViewportSize({ width: x, height: 900 }); await p.waitForTimeout(150); return p.evaluate(() => document.documentElement.getAttribute('data-wide')); }; const r = [await w(1020), await w(1000), await w(1020)]; t.ok(r.join('|') === '2||2', 'N27 폭이 조금만 바뀌어도 두 칸·한 칸이 맞게 바뀐다 ' + r); }, { w: 1020, h: 900 });
+  step('N27', {}, async p => { const w = async x => { await p.setViewportSize({ width: x, height: 900 }); const want = x > 1010 ? '2' : null; await p.waitForFunction(v => document.documentElement.getAttribute('data-wide') === v, want, { timeout: 3000 }).catch(() => {}); return p.evaluate(() => document.documentElement.getAttribute('data-wide')); }; const r = [await w(1020), await w(1000), await w(1020)]; t.ok(r.join('|') === '2||2', 'N27 폭이 조금만 바뀌어도 두 칸·한 칸이 맞게 바뀐다 ' + r); }, { w: 1020, h: 900 });
   for (const [w, h] of [[1024, 768], [390, 800]]) step('N28', {}, async p => { await go(p, 'settings');
     for (const q of ['[data-setfs="2"]', '[data-setth="dark"]', '[data-tmax="15"]']) { await p.click(q); await p.waitForTimeout(100); const r = await p.evaluate(q => { const f = document.querySelector(q), b = f.getBoundingClientRect(); return [document.activeElement === f, b.top >= 0, b.bottom <= document.getElementById('topnav').getBoundingClientRect().top + 1]; }, q); t.ok(r.every(Boolean), `N28 ${w} ${q} 고른 단추가 초점을 지키고 화면에 보인다 ${r}`); } }, { w, h });
+  // 9차 점검(GPT) 1~4번
+  step('P01', {}, async p => { await p.evaluate(() => { for (let i = 0; i < 13; i++) startTimer(600, '타이머' + i); }); await p.reload(); await p.waitForSelector('#view *'); const n = await p.evaluate(() => TIMERS.length); t.ok(n === 13, 'P01 타이머 13개를 켜고 다시 열어도 모두 남는다 ' + n); });
+  step('P02', { expOn: true, expNoti: true }, async p => {
+    const r = await p.evaluate(() => { state.custom = []; for (let i = 0; i < 16; i++) { state.custom.push('재료' + i); state.exp['재료' + i] = addDays(todayStr(), 2 + i * 2); } const n = expNotices().length;
+      let fail = true; const sent = []; window.__APP_CAN_EXPIRY = true; window.ReactNativeWebView = { postMessage: m => { if (fail) throw Error('x'); const j = JSON.parse(m); if (j.type === 'expiry:sync') sent.push(j.items.length); } };
+      notiSync(); fail = false; notiSync(); notiSync(); return [n, sent.join()]; });
+    t.ok(r.join('|') === '32|32', 'P02 이틀 간격 재료 16개도 모두 예약하고, P03 못 보낸 알림은 한 번만 다시 보낸다 ' + r);
+  });
+  step('P04', { expOn: true, sel: ['두부'], exp: { 두부: ymd(1) } }, async p => { await go(p, 'expiry'); const tx = () => p.evaluate(() => document.querySelector('[data-exprow="두부"] small').textContent); const a = await tx();
+    await p.evaluate(() => { const D = Date; window.Date = class extends D { constructor(...x) { super(...(x.length ? x : [D.now() + 864e5])); } static now() { return D.now() + 864e5; } }; document.getElementById('expQ').value = '두'; document.dispatchEvent(new Event('visibilitychange')); }); t.ok(await p.evaluate(() => document.getElementById('expQ').value) === '두', 'P05 날이 바뀌어도 쓰던 글은 남는다');
+    await p.evaluate(() => { document.getElementById('expQ').value = ''; document.dispatchEvent(new Event('visibilitychange')); }); const b = await tx(); t.ok(/D-1/.test(a) && /오늘까지/.test(b), 'P04 날이 바뀐 뒤 돌아오면 남은 날을 새로 보여준다 ' + [a, b]); });
   await Promise.all([0, 1].map(async () => { for (let j = jobs.shift(); j; j = jobs.shift()) await j(); }));
   t.done(); await b.close(); s.close();
 })();
